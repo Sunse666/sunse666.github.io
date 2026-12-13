@@ -3,7 +3,7 @@ import Icon from "./Icon.astro";
 import { SITE, SOCIALS } from "../consts";
 
 interface Props {
-  /** 项目数、文章数等，展示在卡片下方 */
+  /** Project and post counts shown under the avatar. */
   stats?: { projects: number; posts: number };
 }
 const { stats } = Astro.props;
