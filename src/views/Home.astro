@@ -1,0 +1,135 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CategoryBar from "../components/CategoryBar.astro";
+import PostCard from "../components/PostCard.astro";
+import Icon from "../components/Icon.astro";
+import { SITE } from "../consts";
+import { projectFacets } from "../utils/facets";
+import { TIMELINE } from "../data/timeline";
+import { useTranslations, localePath } from "../i18n/utils";
+import type { Lang } from "../i18n/ui";
+import { getPosts } from "../i18n/content";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const posts = await getPosts(lang);
+const facets = await projectFacets(lang);
+
+const featured = projects.filter((p) => p.data.featured);
+const covers = ["green", "blue", "purple", "amber"] as const;
+
+const timeline = TIMELINE.map((item) => ({
+  date: item.date,
+  text: item.text[lang],
+  href: localePath(item.href, lang),
+  pinned: item.pinned,
+}));
+
+const days = Math.max(1, Math.floor((Date.now() - new Date(SITE.since).valueOf()) / 86400000));
+const langs = [...new Set(projects.flatMap((p) => p.data.lang.split(" / ")))];
+const featuredCount = projects.filter((p) => p.data.featured).length;
+const withRepo = projects.filter((p) => p.data.repo).length;
+
+const stats = [
+  { icon: "folder", label: t("stats.projects"), value: projects.length },
+  { icon: "layers", label: t("stats.categories"), value: facets.categories.length },
+  { icon: "code", label: t("stats.stacks"), value: langs.length },
+  { icon: "star", label: t("stats.featured"), value: featuredCount },
+  { icon: "github", label: t("stats.openSource"), value: withRepo },
+  { icon: "clock", label: t("stats.uptime"), value: `${days} ${t("stats.days")}` },
+];
+
+const day = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+---
+
+<BaseLayout
+  lang={lang}
+  active="nav.home"
+  bannerTitle={SITE.title}
+  bannerSubtitle={t("site.subtitle")}
+  bannerVariant="home"
+  timeline={timeline}
+  stats={stats}
+  profileStats={{ projects: projects.length, posts: posts.length }}
+  categories={facets.categories}
+  tags={facets.tags}
+  calendarMarks={facets.calendarMarks}
+>
+  <CategoryBar
+    lang={lang}
+    home={{ href: localePath("/", lang), active: true }}
+    items={[
+      { label: t("home.allProjects"), count: projects.length, href: localePath("/projects", lang) },
+      ...facets.categories,
+    ]}
+    moreHref={localePath("/projects", lang)}
+  />
+
+  <section class="list">
+    {featured.map((p, i) => (
+      <PostCard
+        lang={lang}
+        title={p.data.title}
+        description={p.data.summary}
+        href={localePath(`/projects/${p.id}/`, lang)}
+        date={p.data.updated ? day(p.data.updated) : undefined}
+        category={facets.categoryLabel(p.data.category)}
+        tags={[p.data.lang]}
+        pinned
+        cover={covers[i % covers.length]}
+      />
+    ))}
+
+    {projects
+      .filter((p) => !p.data.featured)
+      .map((p, i) => (
+        <PostCard
+          lang={lang}
+          title={p.data.title}
+          description={p.data.summary}
+          href={localePath(`/projects/${p.id}/`, lang)}
+          date={p.data.updated ? day(p.data.updated) : undefined}
+          category={facets.categoryLabel(p.data.category)}
+          tags={[p.data.lang]}
+          cover={covers[(i + 2) % covers.length]}
+        />
+      ))}
+  </section>
+
+  <a class="all-btn" href={localePath("/projects", lang)}>
+    <span>{t("home.viewAll", { count: projects.length })}</span>
+    <span class="arrow"><Icon name="arrow" size={15} /></span>
+  </a>
+</BaseLayout>
+
+<style>
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+  .all-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius);
+    border: 1px dashed var(--line);
+    font-size: 0.86rem;
+    color: var(--muted);
+    transition: color 0.18s, border-color 0.18s, background 0.18s;
+  }
+  .all-btn:hover {
+    color: var(--primary);
+    border-color: var(--primary-line);
+    background: var(--primary-soft);
+  }
+</style>

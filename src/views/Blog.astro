@@ -1,0 +1,107 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CategoryBar from "../components/CategoryBar.astro";
+import PostCard from "../components/PostCard.astro";
+import { projectFacets } from "../utils/facets";
+import { getPosts, postSlug } from "../i18n/content";
+import { formatDate } from "../utils/readingTime";
+import { useTranslations, localePath } from "../i18n/utils";
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const posts = await getPosts(lang);
+const facets = await projectFacets(lang);
+
+const tagCount = new Map<string, number>();
+for (const p of posts) for (const tag of p.data.tags) tagCount.set(tag, (tagCount.get(tag) ?? 0) + 1);
+
+const covers = ["green", "blue", "purple", "amber"] as const;
+---
+
+<BaseLayout
+  lang={lang}
+  title={t("blog.title")}
+  active="nav.blog"
+  bannerTitle={t("blog.title")}
+  bannerSubtitle={posts.length > 0 ? t("blog.subtitle", { count: posts.length }) : t("blog.subtitleEmpty")}
+  profileStats={{ projects: facets.total, posts: posts.length }}
+  categories={facets.categories}
+  tags={facets.tags}
+  calendarMarks={facets.calendarMarks}
+  rightbar={false}
+>
+  <CategoryBar
+    lang={lang}
+    home={{ href: localePath("/", lang) }}
+    items={[
+      { label: t("blog.all"), count: posts.length, href: localePath("/blog", lang), active: true },
+      ...[...tagCount.entries()].map(([tag, n]) => ({
+        label: tag,
+        count: n,
+        href: `#${encodeURIComponent(tag)}`,
+      })),
+    ]}
+  />
+
+  {posts.length > 0 ? (
+    <section class="list">
+      {posts.map((p, i) => (
+        <PostCard
+          lang={lang}
+          title={p.data.title}
+          description={p.data.description}
+          href={localePath(`/blog/${postSlug(p.id)}/`, lang)}
+          date={formatDate(p.data.pubDate)}
+          category={p.data.tags[0] ?? t("blog.fallbackCategory")}
+          tags={p.data.tags}
+          cover={covers[i % covers.length]}
+        />
+      ))}
+    </section>
+  ) : (
+    <div class="empty card">
+      <h2>{t("blog.emptyTitle")}</h2>
+      <p>{t("blog.emptyBody")}</p>
+      <a class="btn" href={localePath("/projects", lang)}>{t("blog.emptyAction")}</a>
+    </div>
+  )}
+</BaseLayout>
+
+<style>
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+  .empty {
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+  .empty h2 {
+    font-size: 1.05rem;
+    font-weight: 620;
+    margin-bottom: 0.5rem;
+  }
+  .empty p {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 0.84rem;
+    transition: background 0.18s;
+  }
+  .btn:hover {
+    background: var(--tint-strong);
+  }
+</style>

@@ -1,23 +1,38 @@
 import { getCollection } from "astro:content";
+import { ui } from "../i18n/ui";
+import { postSlug, postLang } from "../i18n/content";
 
+/** One index per locale so the client search can link to the right tree. */
 export async function GET() {
   const projects = await getCollection("projects");
-  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
 
   const index = [
     ...projects.map((p) => ({
-      type: "Project",
+      type: ui.zh["search.typeProject"],
       title: p.data.title,
       desc: p.data.summary,
       href: `/projects/${p.id}/`,
       keywords: [p.data.category, p.data.lang, ...p.data.summary.split(/\s+/)].join(" "),
+      lang: "zh",
+    })),
+    ...projects.map((p) => ({
+      type: ui.en["search.typeProject"],
+      title: p.data.title,
+      desc: p.data.summary,
+      href: `/en/projects/${p.id}/`,
+      keywords: [p.data.category, p.data.lang, ...p.data.summary.split(/\s+/)].join(" "),
+      lang: "en",
     })),
     ...posts.map((p) => ({
-      type: "Post",
+      type: ui[postLang(p.id)]["search.typePost"],
       title: p.data.title,
       desc: p.data.description,
-      href: `/blog/${p.id}/`,
+      href: postLang(p.id) === "en" ? `/en/blog/${postSlug(p.id)}/` : `/blog/${postSlug(p.id)}/`,
       keywords: [p.data.title, p.data.description, ...p.data.tags].join(" "),
+      lang: postLang(p.id),
     })),
   ];
 

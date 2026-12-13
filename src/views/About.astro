@@ -1,0 +1,194 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import Icon from "../components/Icon.astro";
+import { SITE, SOCIALS } from "../consts";
+import { projectFacets, anchorId as anchorIdOf } from "../utils/facets";
+import { useTranslations, localePath } from "../i18n/utils";
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const all = await getCollection("projects");
+const facets = await projectFacets(lang);
+
+const langs = new Map<string, number>();
+for (const p of all) for (const l of p.data.lang.split(" / ")) langs.set(l, (langs.get(l) ?? 0) + 1);
+const topLangs = [...langs.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+
+const cats = new Map<string, number>();
+for (const p of all) cats.set(p.data.category, (cats.get(p.data.category) ?? 0) + 1);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t("about.title")}
+  active="nav.about"
+  bannerTitle={t("about.title")}
+  bannerSubtitle={t("site.subtitle")}
+  profileStats={{ projects: all.length, posts: 0 }}
+  categories={facets.categories}
+  tags={facets.tags}
+  calendarMarks={facets.calendarMarks}
+  rightbar={false}
+>
+  <article class="card detail">
+    <div class="prose">
+      <p>{t("about.p1", { author: SITE.author })}</p>
+      <p>{t("about.p2")}</p>
+      <p>{t("about.p3")}</p>
+      <p>{t("about.p4")}</p>
+    </div>
+  </article>
+
+  <section class="card block">
+    <div class="card-title">{t("about.stacks")}</div>
+    <div class="bars">
+      {topLangs.map(([l, n]) => (
+        <div class="bar-row">
+          <span class="lname">{l}</span>
+          <div class="track"><div class="fill" style={`width:${(n / all.length) * 100}%`}></div></div>
+          <b>{n}</b>
+        </div>
+      ))}
+    </div>
+    <div class="cat-list">
+      {[...cats.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([raw, n]) => (
+          <a class="cat-chip" href={`${localePath("/projects", lang)}#${anchorIdOf(raw)}`}>
+            {facets.categoryLabel(raw)}<b>{n}</b>
+          </a>
+        ))}
+    </div>
+  </section>
+
+  <section class="card block">
+    <div class="card-title">{t("about.contact")}</div>
+    <div class="links">
+      {SOCIALS.map((s) => (
+        <a href={s.href} rel={s.href.startsWith("http") ? "noopener" : undefined}>
+          <span class="ico"><Icon name={s.icon} size={15} /></span>
+          {s.label}
+          <Icon name="arrow" size={13} />
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .detail {
+    padding: 1.6rem 1.5rem;
+  }
+  .block {
+    padding: 1.2rem 1.3rem;
+  }
+  .bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr) 1.6rem;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.78rem;
+  }
+  .lname {
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .track {
+    height: 6px;
+    border-radius: 99px;
+    background: var(--tint);
+    overflow: hidden;
+  }
+  .fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--primary), oklch(0.82 0.14 var(--hue)));
+  }
+  .bar-row b {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--dim);
+    text-align: right;
+  }
+  .cat-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.2rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line-soft);
+  }
+  .cat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.76rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    background: var(--tint);
+    color: var(--muted);
+    transition: color 0.18s, background 0.18s;
+  }
+  .cat-chip b {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--primary);
+  }
+  .cat-chip:hover {
+    color: var(--fg);
+    background: var(--primary-soft);
+  }
+  .links {
+    display: flex;
+    flex-direction: column;
+  }
+  .links a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px dashed var(--line-soft);
+    font-size: 0.85rem;
+    color: var(--muted);
+    transition: color 0.18s;
+  }
+  .links a:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .links a > svg {
+    margin-left: auto;
+    color: var(--dim);
+    transition: transform 0.18s, color 0.18s;
+  }
+  .links a:hover {
+    color: var(--primary);
+  }
+  .links a:hover > svg {
+    transform: translateX(3px);
+    color: var(--primary);
+  }
+  .ico {
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 6px;
+    background: var(--tint);
+    color: var(--dim);
+  }
+</style>

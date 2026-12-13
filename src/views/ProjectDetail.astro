@@ -1,0 +1,116 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { projectFacets } from "../utils/facets";
+import { formatDate } from "../utils/readingTime";
+import { useTranslations, localePath } from "../i18n/utils";
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  project: CollectionEntry<"projects">;
+}
+const { lang, project } = Astro.props;
+const t = useTranslations(lang);
+
+const { Content } = await render(project);
+const { embed, demo, repo, lang: stack, category, updated } = project.data;
+const runUrl = embed ?? demo;
+
+const all = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const idx = all.findIndex((p) => p.id === project.id);
+const prev = idx > 0 ? all[idx - 1] : undefined;
+const next = idx < all.length - 1 ? all[idx + 1] : undefined;
+const facets = await projectFacets(lang);
+
+---
+
+<BaseLayout
+  lang={lang}
+  title={project.data.title}
+  description={project.data.summary}
+  active="nav.projects"
+  bannerTitle={project.data.title}
+  bannerSubtitle={project.data.summary}
+  profileStats={{ projects: all.length, posts: 0 }}
+  rightbar={false}
+>
+
+  <article class="card detail">
+    <div class="head">
+      <div class="meta">
+        <span class="chip"><Icon name="layers" size={12} />{facets.categoryLabel(category)}</span>
+        <span class="chip"><Icon name="code" size={12} />{stack}</span>
+        {updated && (
+          <span class="chip">
+            <Icon name="calendar" size={12} />{t("projects.updated", { date: formatDate(updated) })}
+          </span>
+        )}
+      </div>
+      {(runUrl || repo) && (
+        <div class="acts">
+          {runUrl && (
+            <a class="btn primary" href={runUrl} target="_blank" rel="noopener">
+              {embed ? t("projects.runFullscreen") : t("projects.liveDemo")}<Icon name="external" size={13} />
+            </a>
+          )}
+          {repo && (
+            <a class="btn" href={repo} target="_blank" rel="noopener">
+              <Icon name="github" size={14} />{t("projects.source")}
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+
+    {embed && (
+      <section class="stage">
+        <div class="stage-bar">
+          <span class="dot" />
+          <span class="stage-title">{project.data.title}</span>
+          <a class="open" href={embed} target="_blank" rel="noopener">
+            {t("projects.openTab")}<Icon name="external" size={12} />
+          </a>
+        </div>
+        <div class="frame-box">
+          <iframe
+            src={embed}
+            title={t("projects.demoTitle", { title: project.data.title })}
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            allowfullscreen
+          />
+        </div>
+      </section>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {repo && (
+      <div class="repo-foot">
+        <a href={repo} target="_blank" rel="noopener">
+          <Icon name="github" size={15} />
+          {t("projects.viewOnGitHub")} <span>{repo.replace("https://github.com/", "")}</span>
+        </a>
+      </div>
+    )}
+  </article>
+
+  <nav class="pager">
+    {prev ? (
+      <a href={localePath(`/projects/${prev.id}/`, lang)} class="pg">
+        <span>{t("projects.prev")}</span>
+        <strong>{prev.data.title}</strong>
+      </a>
+    ) : <span />}
+    {next ? (
+      <a href={localePath(`/projects/${next.id}/`, lang)} class="pg right">
+        <span>{t("projects.next")}</span>
+        <strong>{next.data.title}</strong>
+      </a>
+    ) : <span />}
+  </nav>
+</BaseLayout>
