@@ -66,7 +66,7 @@
     try { localStorage.setItem(HUE_KEY, v); } catch {}
   }
 
-  // 初始化状态
+  // Sync controls with the stored theme.
   setMode(root.dataset.theme === "dark" ? "dark" : "light");
   const savedHue = localStorage.getItem(HUE_KEY);
   const currentHue = savedHue ?? getComputedStyle(root).getPropertyValue("--hue").trim() ?? "165";
