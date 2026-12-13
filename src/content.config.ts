@@ -18,22 +18,22 @@ const projects = defineCollection({
   loader: glob({ base: "./src/content/projects", pattern: "**/*.md" }),
   schema: z.object({
     title: z.string(),
-    /** 一句话说清这是什么，列表和首页都用它 */
+    /** One-line description used by lists and the home page. */
     summary: z.string(),
-    /** 主要实现语言 */
+    /** Primary implementation language. */
     lang: z.string(),
-    /** 分组：Windows 桌面 / Android / 开发工具 / 基础库 / 网络服务 */
+    /** Grouping shown on the projects page. */
     category: z.string(),
     repo: z.url().optional(),
-    /** 「在线演示」按钮的地址 */
+    /** URL behind the live demo button. */
     demo: z.url().optional(),
-    /** 可在详情页 iframe 内嵌的地址 */
+    /** URL embedded in the detail page iframe. */
     embed: z.url().optional(),
-    /** 首页是否展示 */
+    /** Whether the project appears on the home page. */
     featured: z.boolean().default(false),
-    /** 排序，小的在前 */
+    /** Sort order, lower first. */
     order: z.number().default(99),
-    /** 最后更新时间 */
+    /** Last update date. */
     updated: z.coerce.date().optional(),
   }),
 });
