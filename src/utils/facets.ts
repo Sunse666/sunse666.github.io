@@ -6,11 +6,7 @@ export interface Facet {
   href: string;
 }
 
-/**
- * 分类名的锚点 id。
- * 中文分类直接当 id 会带空格（如 "Windows 桌面"），跨浏览器行为不一致，
- * 统一转成 cat-<UTF-8 hex>，保证生成的 id 与链接完全对得上。
- */
+/** Stable anchor id for a category; hex keeps ids free of spaces. */
 export function anchorId(label: string): string {
   const bytes = new TextEncoder().encode(label);
   let hex = "";
@@ -18,7 +14,7 @@ export function anchorId(label: string): string {
   return `cat-${hex}`;
 }
 
-/** 项目分类与语言标签，供各页侧栏复用 */
+/** Category, tag and calendar data shared by the sidebars. */
 export async function projectFacets() {
   const projects = await getCollection("projects");
 
