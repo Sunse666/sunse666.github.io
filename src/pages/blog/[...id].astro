@@ -47,13 +47,13 @@ const facets = await projectFacets();
   <nav class="pager">
     {older ? (
       <a href={`/blog/${older.id}/`} class="pg">
-        <span>更早</span>
+        <span>Older</span>
         <strong>{older.data.title}</strong>
       </a>
     ) : <span />}
     {newer ? (
       <a href={`/blog/${newer.id}/`} class="pg right">
-        <span>更新</span>
+        <span>Newer</span>
         <strong>{newer.data.title}</strong>
       </a>
     ) : <span />}
