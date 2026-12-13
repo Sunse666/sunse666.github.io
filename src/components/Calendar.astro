@@ -1,29 +1,39 @@
 ---
+import type { Lang } from "../i18n/ui";
+
 interface Props {
   /** Days with content, formatted YYYY-MM-DD. */
   marks?: string[];
+  lang: Lang;
 }
-const { marks = [] } = Astro.props;
+const { marks = [], lang } = Astro.props;
 ---
 
 <div class="cal card">
   <div class="cal-head">
-    <button type="button" id="cal-prev" aria-label="Previous month">
+    <button type="button" id="cal-prev" aria-label={lang === "en" ? "Previous month" : "上个月"}>
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
     </button>
     <strong id="cal-title">—</strong>
-    <button type="button" id="cal-next" aria-label="Next month">
+    <button type="button" id="cal-next" aria-label={lang === "en" ? "Next month" : "下个月"}>
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg>
     </button>
   </div>
-  <div class="week"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+  {lang === "en" ? (
+    <div class="week"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+  ) : (
+    <div class="week"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+  )}
   <div class="days" id="cal-days"></div>
 </div>
 
 <script type="application/json" id="cal-marks" set:html={JSON.stringify(marks)}></script>
+<script type="application/json" id="cal-lang" set:html={JSON.stringify(lang)}></script>
 
 <script>
   const marksRaw = document.getElementById("cal-marks")?.textContent ?? "[]";
+  const langRaw = document.getElementById("cal-lang")?.textContent ?? "\"zh\"";
+  const isEn = JSON.parse(langRaw) === "en";
   const marks = new Set<string>(JSON.parse(marksRaw) as string[]);
   const days = document.getElementById("cal-days");
   const title = document.getElementById("cal-title");
@@ -45,7 +55,7 @@ const { marks = [] } = Astro.props;
     if (!days || !title) return;
     const y = view.getFullYear();
     const m = view.getMonth();
-    title.textContent = `${y}-${pad(m + 1)}`;
+    title.textContent = isEn ? `${y}-${pad(m + 1)}` : `${y}年${m + 1}月`;
 
     const first = new Date(y, m, 1).getDay();
     const total = new Date(y, m + 1, 0).getDate();

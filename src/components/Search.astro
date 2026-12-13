@@ -1,5 +1,13 @@
 ---
 import Icon from "./Icon.astro";
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <div class="search-modal" id="search-modal" hidden>
@@ -10,14 +18,19 @@ import Icon from "./Icon.astro";
       <input
         type="search"
         id="search-input"
-        placeholder="Search projects, posts, stacks…"
+        placeholder={t("search.placeholder")}
         autocomplete="off"
         spellcheck="false"
       />
       <kbd>Esc</kbd>
     </div>
-    <div class="results" id="search-results">
-      <p class="hint">Type to start searching</p>
+    <div
+      class="results"
+      id="search-results"
+      data-hint={t("search.hint")}
+      data-empty={t("search.empty")}
+    >
+      <p class="hint">{t("search.hint")}</p>
     </div>
   </div>
 </div>
@@ -27,6 +40,9 @@ import Icon from "./Icon.astro";
   const input = document.getElementById("search-input") as HTMLInputElement | null;
   const results = document.getElementById("search-results");
   const openBtns = [document.getElementById("search-open")];
+
+  const hint = results?.dataset.hint ?? "Type to start searching";
+  const empty = results?.dataset.empty ?? "No results found";
 
   type Item = { type: string; title: string; desc: string; href: string; keywords: string };
   let data: Item[] | null = null;
@@ -41,7 +57,7 @@ import Icon from "./Icon.astro";
   function render(list: Item[], query: string) {
     if (!results) return;
     if (list.length === 0) {
-      results.innerHTML = `<p class="hint">No results for "${query}"</p>`;
+      results.innerHTML = `<p class="hint">${empty}: "${query}"</p>`;
       return;
     }
     results.innerHTML = list
@@ -61,7 +77,7 @@ import Icon from "./Icon.astro";
   async function run(query: string) {
     const q = query.trim().toLowerCase();
     if (!q) {
-      if (results) results.innerHTML = '<p class="hint">Type to start searching</p>';
+      if (results) results.innerHTML = `<p class="hint">${hint}</p>`;
       return;
     }
     const all = await load();
