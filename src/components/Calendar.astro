@@ -8,15 +8,15 @@ const { marks = [] } = Astro.props;
 
 <div class="cal card">
   <div class="cal-head">
-    <button type="button" id="cal-prev" aria-label="上个月">
+    <button type="button" id="cal-prev" aria-label="Previous month">
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
     </button>
     <strong id="cal-title">—</strong>
-    <button type="button" id="cal-next" aria-label="下个月">
+    <button type="button" id="cal-next" aria-label="Next month">
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg>
     </button>
   </div>
-  <div class="week"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+  <div class="week"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
   <div class="days" id="cal-days"></div>
 </div>
 
@@ -45,7 +45,7 @@ const { marks = [] } = Astro.props;
     if (!days || !title) return;
     const y = view.getFullYear();
     const m = view.getMonth();
-    title.textContent = `${y}年${m + 1}月`;
+    title.textContent = `${y}-${pad(m + 1)}`;
 
     const first = new Date(y, m, 1).getDay();
     const total = new Date(y, m + 1, 0).getDate();
