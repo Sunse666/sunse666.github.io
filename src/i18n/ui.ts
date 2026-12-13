@@ -122,6 +122,21 @@ const zh = {
   "about.stacks": "技术分布",
   "about.contact": "联系",
 
+  "cal.prev": "上个月",
+  "cal.next": "下个月",
+  "cal.week": "日,一,二,三,四,五,六",
+  "cal.title": "{year}年{month}月",
+  "nav.badge.zh": "中",
+  "nav.badge.en": "EN",
+  "readingTime.empty": "1 分钟",
+  "readingTime.value": "{minutes} 分钟",
+
+  "category.windows": "Windows 桌面",
+  "category.dev": "开发工具",
+  "category.core": "基础库",
+  "category.network": "网络服务",
+  "category.android": "Android",
+
   "error.title": "404 页面未找到",
   "error.lead": "链接可能过期了，或者地址打错了一个字母。",
   "error.home": "回首页",
@@ -242,6 +257,21 @@ const en: Record<keyof typeof zh, string> = {
     "One long-running interest is input methods. Sprime is a Rime-based Android IME; four-code schemes have never had a good phone frontend.",
   "about.stacks": "Stack breakdown",
   "about.contact": "Contact",
+
+  "cal.prev": "Previous month",
+  "cal.next": "Next month",
+  "cal.week": "S,M,T,W,T,F,S",
+  "cal.title": "{year}-{month}",
+  "nav.badge.zh": "中",
+  "nav.badge.en": "EN",
+  "readingTime.empty": "1 min",
+  "readingTime.value": "{minutes} min",
+
+  "category.windows": "Windows Desktop",
+  "category.dev": "Dev Tooling",
+  "category.core": "Core Library",
+  "category.network": "Network Service",
+  "category.android": "Android",
 
   "error.title": "404 page not found",
   "error.lead": "The link may have expired, or the address has a typo.",

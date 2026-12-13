@@ -59,7 +59,7 @@ const otherHref = other === "zh" ? path : `/en${path}`;
         aria-label={t("nav.switch")}
         title={languages[other]}
       >
-        {other === "en" ? "EN" : "中"}
+        {t(`nav.badge.${other}`)}
       </a>
       <a class="icon-btn" href="https://github.com/Sunse666" target="_blank" rel="noopener" aria-label="GitHub">
         <Icon name="github" size={16} />

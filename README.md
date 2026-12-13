@@ -25,8 +25,8 @@ The site is bilingual. Chinese lives at `/`, English at `/en/`.
 Adding a string means adding the key to both tables in `ui.ts`; missing keys fall back to the key name.
 
 **Article content is not translated.** Project markdown under `src/content/projects/` stays in Chinese;
-only the interface, chrome and navigation switch language. Category names get an English label via the
-`CATEGORY_EN` map in `src/utils/facets.ts`.
+only the interface, chrome and navigation switch language. Category names get an English label from the
+`CATEGORY_KEY` map in `src/utils/facets.ts`, resolved against the same dictionary.
 
 ### Adding an English post
 
@@ -92,7 +92,7 @@ feeds both locales.
 title: Quera
 summary: One line describing what it is; used by lists and cards
 lang: C# / .NET 8 WPF
-category: Windows 桌面        # free-form; new categories appear in the filter bar
+category: Windows 桌面        # raw category; new ones appear in the filter bar
 repo: https://github.com/Sunse666/Quera
 demo: https://example.com     # optional
 embed: https://example.com    # optional; renders an iframe on the detail page

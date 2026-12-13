@@ -1,5 +1,6 @@
 import { getCollection } from "astro:content";
 import { defaultLang, type Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
 
 export interface Facet {
   label: string;
@@ -7,17 +8,19 @@ export interface Facet {
   href: string;
 }
 
-/** Category names are authored in Chinese; the English pages translate them. */
-const CATEGORY_EN: Record<string, string> = {
-  "Windows 桌面": "Windows Desktop",
-  Android: "Android",
-  开发工具: "Dev Tooling",
-  基础库: "Core Library",
-  网络服务: "Network Service",
+/** Raw Chinese category names map to a stable dictionary key. */
+const CATEGORY_KEY: Record<string, string> = {
+  "Windows 桌面": "category.windows",
+  Android: "category.android",
+  开发工具: "category.dev",
+  基础库: "category.core",
+  网络服务: "category.network",
 };
 
 export function categoryLabel(category: string, lang: Lang): string {
-  return lang === defaultLang ? category : (CATEGORY_EN[category] ?? category);
+  if (lang === defaultLang) return category;
+  const key = CATEGORY_KEY[category];
+  return key ? useTranslations(lang)(key) : category;
 }
 
 /** Stable anchor id for a category; hex keeps ids free of spaces. */
