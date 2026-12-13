@@ -23,14 +23,14 @@ interface Props {
   bannerTitle?: string;
   bannerSubtitle?: string;
   bannerVariant?: "home" | "page";
-  /** 右侧栏：动态与统计 */
+  /** Right column: timeline and stats. */
   timeline?: { date: string; text: string; href?: string; pinned?: boolean }[];
   stats?: { icon: string; label: string; value: string | number }[];
   profileStats?: { projects: number; posts: number };
   categories?: { label: string; count: number; href: string }[];
   tags?: { label: string; count: number; href: string }[];
   calendarMarks?: string[];
-  /** 是否显示左侧边栏 */
+  /** Toggle the left sidebar. */
   sidebar?: boolean;
   rightbar?: boolean;
 }
@@ -72,7 +72,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
     <meta name="theme-color" content="#e9f1ed" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#080f0c" media="(prefers-color-scheme: dark)" />
     <script is:inline>
-      // 首屏同步设置主题，避免闪白/闪黑
+      // Apply the stored theme before paint to avoid a flash.
       (() => {
         try {
           const saved = localStorage.getItem("theme");
@@ -190,7 +190,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
       margin-top: -3.5rem;
       padding: 0 0.85rem;
     }
-    /* 手机上内容优先，个人信息和其他卡片排到后面 */
+    /* Content first on phones; profile cards move below. */
     .col-main {
       order: 1;
     }
