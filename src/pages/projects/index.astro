@@ -74,11 +74,11 @@ const facets = await projectFacets();
     box.hidden = false;
     label.textContent = kw;
     const lower = kw.toLowerCase();
-    // 只保留命中的卡片
+    // Keep only matching cards.
     document.querySelectorAll<HTMLElement>(".list .post").forEach((card) => {
       if (!card.textContent?.toLowerCase().includes(lower)) card.remove();
     });
-    // 移除空的分组
+    // Drop groups left without cards.
     document.querySelectorAll<HTMLElement>(".group").forEach((g) => {
       if (!g.querySelector(".post")) g.remove();
     });
