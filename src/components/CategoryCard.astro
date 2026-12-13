@@ -1,12 +1,14 @@
 ---
 interface Props {
   items: { label: string; count: number; href: string }[];
+  lang: Lang;
 }
-const { items } = Astro.props;
+const { items, lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <div class="cats card">
-  <div class="card-title">Categories</div>
+  <div class="card-title">{t("card.categories")}</div>
   <ul>
     {items.map((it) => (
       <li>

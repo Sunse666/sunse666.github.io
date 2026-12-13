@@ -1,13 +1,21 @@
 ---
 import { ANNOUNCEMENT } from "../consts";
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <div class="ann card" id="announcement">
-  <div class="card-title">{ANNOUNCEMENT.title}</div>
+  <div class="card-title">{t("card.notice")}</div>
   <p class="body">{ANNOUNCEMENT.body}</p>
   <div class="foot">
     <a href={ANNOUNCEMENT.link.href}>{ANNOUNCEMENT.link.label}</a>
-    <button type="button" aria-label="Dismiss notice" data-close>
+    <button type="button" aria-label={t("action.dismiss")} data-close>
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>

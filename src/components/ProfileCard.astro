@@ -1,12 +1,16 @@
 ---
 import Icon from "./Icon.astro";
 import { SITE, SOCIALS } from "../consts";
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
 
 interface Props {
   /** Project and post counts shown under the avatar. */
   stats?: { projects: number; posts: number };
+  lang: Lang;
 }
-const { stats } = Astro.props;
+const { stats, lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <aside class="profile card">
@@ -25,8 +29,8 @@ const { stats } = Astro.props;
 
   {stats && (
     <div class="mini-stats">
-      <div><b>{stats.projects}</b><span>Projects</span></div>
-      <div><b>{stats.posts}</b><span>Posts</span></div>
+      <div><b>{stats.projects}</b><span>{t("label.projects")}</span></div>
+      <div><b>{stats.posts}</b><span>{t("label.posts")}</span></div>
     </div>
   )}
 </aside>

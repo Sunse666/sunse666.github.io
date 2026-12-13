@@ -1,21 +1,29 @@
 ---
 import Icon from "./Icon.astro";
 import { SITE } from "../consts";
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <div class="info card">
-  <div class="card-title">Site info</div>
+  <div class="card-title">{t("card.info")}</div>
   <ul>
     <li>
-      <span class="label"><Icon name="layers" size={13} />Build</span>
+      <span class="label"><Icon name="layers" size={13} />{t("label.build")}</span>
       <b>{SITE.buildPlatform}</b>
     </li>
     <li>
-      <span class="label"><Icon name="code" size={13} />Version</span>
+      <span class="label"><Icon name="code" size={13} />{t("label.version")}</span>
       <b>{SITE.version}</b>
     </li>
     <li>
-      <span class="label"><Icon name="star" size={13} />License</span>
+      <span class="label"><Icon name="star" size={13} />{t("label.license")}</span>
       <b>{SITE.license}</b>
     </li>
   </ul>

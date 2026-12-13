@@ -1,5 +1,7 @@
 ---
 import Icon from "./Icon.astro";
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
 
 interface Item {
   date: string;
@@ -9,18 +11,20 @@ interface Item {
 }
 interface Props {
   items: Item[];
+  lang: Lang;
 }
-const { items } = Astro.props;
+const { items, lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <div class="tl card">
-  <div class="card-title">Latest activity</div>
+  <div class="card-title">{t("card.timeline")}</div>
   <ul>
     {items.map((it) => (
       <li>
         <div class="head">
           <span class="date"><Icon name="clock" size={12} />{it.date}</span>
-          {it.pinned && <em class="pin">Pinned</em>}
+          {it.pinned && <em class="pin">{t("label.pinned")}</em>}
         </div>
         {it.href ? <a class="text" href={it.href}>{it.text}</a> : <p class="text">{it.text}</p>}
       </li>

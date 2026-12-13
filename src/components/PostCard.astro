@@ -1,5 +1,7 @@
 ---
 import Icon from "./Icon.astro";
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
 
 interface Props {
   title: string;
@@ -11,8 +13,10 @@ interface Props {
   pinned?: boolean;
   /** Decorative gradient shown on the right of the card. */
   cover?: "green" | "blue" | "purple" | "amber";
+  lang: Lang;
 }
-const { title, description, href, date, category, tags = [], pinned, cover = "green" } = Astro.props;
+const { title, description, href, date, category, tags = [], pinned, cover = "green", lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <a class={`post card cover-${cover}`} href={href}>
@@ -20,7 +24,7 @@ const { title, description, href, date, category, tags = [], pinned, cover = "gr
     <h2 class="title">{title}</h2>
 
     <div class="meta">
-      {pinned && <span class="chip pin"><Icon name="star" size={12} />Pinned</span>}
+      {pinned && <span class="chip pin"><Icon name="star" size={12} />{t("label.pinned")}</span>}
       {date && <span class="chip"><Icon name="calendar" size={12} />{date}</span>}
       {category && <span class="chip"><Icon name="note" size={12} />{category}</span>}
     </div>

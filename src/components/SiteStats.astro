@@ -1,5 +1,7 @@
 ---
 import Icon from "./Icon.astro";
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
 
 interface Stat {
   icon: string;
@@ -8,12 +10,14 @@ interface Stat {
 }
 interface Props {
   stats: Stat[];
+  lang: Lang;
 }
-const { stats } = Astro.props;
+const { stats, lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <div class="stats card">
-  <div class="card-title">Site stats</div>
+  <div class="card-title">{t("card.stats")}</div>
   <ul>
     {stats.map((s) => (
       <li>

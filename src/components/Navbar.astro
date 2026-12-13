@@ -1,28 +1,44 @@
 ---
 import Icon from "./Icon.astro";
-
-import { NAV, SITE } from "../consts";
+import { SITE } from "../consts";
+import { languages, type Lang } from "../i18n/ui";
+import { localePath, useTranslations } from "../i18n/utils";
 
 interface Props {
   active: string;
+  lang: Lang;
 }
-const { active } = Astro.props;
+const { active, lang } = Astro.props;
+const t = useTranslations(lang);
+
+const items = [
+  { href: "/", key: "nav.home", icon: "home" },
+  { href: "/projects", key: "nav.projects", icon: "folder" },
+  { href: "/blog", key: "nav.blog", icon: "note" },
+  { href: "/archive", key: "nav.archive", icon: "layers" },
+  { href: "/about", key: "nav.about", icon: "user" },
+].map((item) => ({ ...item, href: localePath(item.href, lang), label: t(item.key) }));
+
+// Swap the leading locale segment while keeping the current page.
+const path = Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/";
+const other: Lang = lang === "en" ? "zh" : "en";
+const otherHref = other === "zh" ? path : `/en${path}`;
 ---
 
 <header class="nav-wrap">
   <nav class="nav card">
-    <a class="brand" href="/">
+    <a class="brand" href={localePath("/", lang)}>
       <span class="brand-mark"><Icon name="code" size={17} /></span>
       <span class="brand-text">{SITE.title}</span>
     </a>
 
     <ul class="menu">
-      {NAV.map((item) => (
+      {items.map((item) => (
         <li>
           <a
             href={item.href}
-            class:list={[{ on: active === item.href }]}
-            aria-current={active === item.href ? "page" : undefined}
+            class:list={[{ on: active === item.key }]}
+            aria-current={active === item.key ? "page" : undefined}
           >
             <Icon name={item.icon} size={15} />
             <span>{item.label}</span>
@@ -32,17 +48,26 @@ const { active } = Astro.props;
     </ul>
 
     <div class="tools">
-      <button class="search-btn" type="button" id="search-open" aria-label="Search">
+      <button class="search-btn" type="button" id="search-open" aria-label={t("nav.search")}>
         <Icon name="search" size={15} />
-        <span>Search</span>
+        <span>{t("nav.search")}</span>
       </button>
+      <a
+        class="lang-btn"
+        href={otherHref}
+        hreflang={other}
+        aria-label={t("nav.switch")}
+        title={languages[other]}
+      >
+        {other === "en" ? "EN" : "中"}
+      </a>
       <a class="icon-btn" href="https://github.com/Sunse666" target="_blank" rel="noopener" aria-label="GitHub">
         <Icon name="github" size={16} />
       </a>
       <a class="icon-btn" href="/rss.xml" aria-label="RSS">
         <Icon name="rss" size={16} />
       </a>
-      <button class="icon-btn" type="button" id="theme-open" aria-label="Appearance">
+      <button class="icon-btn" type="button" id="theme-open" aria-label={t("nav.appearance")}>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3.2"/>
           <path d="M19.4 15a1.6 1.6 0 0 0 .32 1.77l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.47V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1.05-1.47 1.6 1.6 0 0 0-1.77.32l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.6 1.6 0 0 0 .32-1.77 1.6 1.6 0 0 0-1.47-.97H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.47-1.05 1.6 1.6 0 0 0-.32-1.77l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.6 1.6 0 0 0 1.77.32H9a1.6 1.6 0 0 0 .97-1.47V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 .97 1.47 1.6 1.6 0 0 0 1.77-.32l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.6 1.6 0 0 0-.32 1.77V9a1.6 1.6 0 0 0 1.47.97H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.47.97z"/>
@@ -91,13 +116,11 @@ const { active } = Astro.props;
     border-radius: 8px;
     background: var(--primary-soft);
     color: var(--primary);
+    transition: background 0.2s, color 0.2s;
   }
   .brand:hover .brand-mark {
     background: var(--primary);
     color: var(--on-primary);
-  }
-  .brand-mark {
-    transition: background 0.2s, color 0.2s;
   }
 
   .menu {
@@ -146,6 +169,24 @@ const { active } = Astro.props;
   .search-btn:hover {
     border-color: var(--primary-line);
     color: var(--muted);
+  }
+  .lang-btn {
+    display: grid;
+    place-items: center;
+    min-width: 2.1rem;
+    height: 2.1rem;
+    padding: 0 0.4rem;
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    transition: color 0.18s, background 0.18s;
+  }
+  .lang-btn:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
   }
   .icon-btn {
     display: grid;

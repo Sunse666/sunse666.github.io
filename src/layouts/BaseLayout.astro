@@ -15,8 +15,11 @@ import Search from "../components/Search.astro";
 import ThemePanel from "../components/ThemePanel.astro";
 import BackToTop from "../components/BackToTop.astro";
 import { SITE } from "../consts";
+import { defaultLang, type Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
 
 interface Props {
+  lang: Lang;
   title?: string;
   description?: string;
   active?: string;
@@ -36,8 +39,9 @@ interface Props {
 }
 
 const {
+  lang,
   title,
-  description = SITE.description,
+  description,
   active = "",
   bannerTitle,
   bannerSubtitle,
@@ -52,12 +56,15 @@ const {
   rightbar = true,
 } = Astro.props;
 
-const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE.subtitle}`;
+const t = useTranslations(lang);
+const siteDescription = description ?? t("site.description");
+const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${t("site.subtitle")}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
+const ogLocale = lang === "en" ? "en_US" : "zh_CN";
 ---
 
 <!doctype html>
-<html lang={SITE.locale}>
+<html lang={lang === "en" ? "en" : "zh-CN"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -65,9 +72,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <link rel="alternate" hreflang="zh-CN" href={new URL(Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/", Astro.site ?? SITE.url)} />
+    <link rel="alternate" hreflang="en" href={new URL(`/en${Astro.url.pathname.replace(/^\/en(?=\/|$)/, "")}`, Astro.site ?? SITE.url)} />
 
     <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={siteDescription} />
     <meta name="author" content={SITE.author} />
     <meta name="theme-color" content="#e9f1ed" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#080f0c" media="(prefers-color-scheme: dark)" />
@@ -89,30 +98,30 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={siteDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={SITE.title} />
     <meta property="og:image" content={new URL("/og.jpg", Astro.site ?? SITE.url)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={ogLocale} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={new URL("/og.jpg", Astro.site ?? SITE.url)} />
 
     <slot name="head" />
   </head>
   <body>
-    <Navbar active={active} />
+    <Navbar active={active} lang={lang} />
     <Banner title={bannerTitle} subtitle={bannerSubtitle} variant={bannerVariant} />
 
     <div class="grid">
       {sidebar && (
         <div class="col-left">
-          <ProfileCard stats={profileStats} />
-          <Announcement />
-          <MusicPlayer />
-          {categories.length > 0 && <CategoryCard items={categories} />}
-          {tags.length > 0 && <TagCloud tags={tags} />}
+          <ProfileCard stats={profileStats} lang={lang} />
+          <Announcement lang={lang} />
+          <MusicPlayer lang={lang} />
+          {categories.length > 0 && <CategoryCard items={categories} lang={lang} />}
+          {tags.length > 0 && <TagCloud tags={tags} lang={lang} />}
         </div>
       )}
 
@@ -122,20 +131,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
 
       {rightbar && (
         <div class="col-right">
-          {timeline.length > 0 && <Timeline items={timeline} />}
-          {stats.length > 0 && <SiteStats stats={stats} />}
-          <SiteInfo />
-          <Calendar marks={calendarMarks} />
+          {timeline.length > 0 && <Timeline items={timeline} lang={lang} />}
+          {stats.length > 0 && <SiteStats stats={stats} lang={lang} />}
+          <SiteInfo lang={lang} />
+          <Calendar marks={calendarMarks} lang={lang} />
         </div>
       )}
     </div>
 
-    <Search />
-    <ThemePanel />
-    <BackToTop />
+    <Search lang={lang} />
+    <ThemePanel lang={lang} />
+    <BackToTop lang={lang} />
 
     <footer class="site-foot">
-      <p>© {new Date().getFullYear()} {SITE.author} · Built with Astro · Hosted on GitHub Pages</p>
+      <p>© {new Date().getFullYear()} {SITE.author} · {t("footer.built")}</p>
     </footer>
   </body>
 </html>
