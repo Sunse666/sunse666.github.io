@@ -18,10 +18,10 @@ const facets = await projectFacets();
 ---
 
 <BaseLayout
-  title="项目"
+  title="Projects"
   active="/projects"
-  bannerTitle="项目"
-  bannerSubtitle={`${projects.length} 个开源项目，分 ${groups.size} 类`}
+  bannerTitle="Projects"
+  bannerSubtitle={`${projects.length} open-source projects across ${groups.size} categories`}
   profileStats={{ projects: projects.length, posts: 0 }}
   categories={facets.categories}
   tags={facets.tags}
@@ -29,14 +29,14 @@ const facets = await projectFacets();
   rightbar={false}
 >
   <div class="filter" id="filter" hidden>
-    <span>筛选：<b id="filter-kw"></b></span>
-    <button type="button" id="filter-clear" aria-label="清除筛选">清除 ✕</button>
+    <span>Filter: <b id="filter-kw"></b></span>
+    <button type="button" id="filter-clear" aria-label="Clear filter">Clear ✕</button>
   </div>
 
   <CategoryBar
     home={{ href: "/" }}
     items={[
-      { label: "全部", count: projects.length, href: "/projects", active: true },
+      { label: "All", count: projects.length, href: "/projects", active: true },
       ...[...cats.entries()].map(([c, n]) => ({ label: c, count: n, href: `#${anchorId(c)}` })),
     ]}
   />
