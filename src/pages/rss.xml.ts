@@ -19,6 +19,6 @@ export async function GET(context: APIContext) {
       link: `/blog/${post.id}/`,
       categories: post.data.tags,
     })),
-    customData: "<language>zh-cn</language>",
+    customData: "<language>en</language>",
   });
 }
