@@ -45,7 +45,7 @@ for (const e of entries) {
 }
 const years = [...byYear.keys()].sort((a, b) => b - a);
 
-// Top 10 标签（分类 + 语言 + 文章标签）
+// Top ten tags across categories, languages and post tags.
 const tagCount = new Map<string, number>();
 for (const e of entries) for (const t of e.tags) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
 const topTags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
