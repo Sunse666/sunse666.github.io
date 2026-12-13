@@ -1,33 +1,37 @@
 ---
 title: Mix
-summary: 基于 Tauri 2 + WebView2 的 Chromium 内核浏览器，带标签分组、命令面板和主题系统。
+summary: A Chromium-based browser built on Tauri 2 and WebView2, with tab groups, a command palette and a theme system.
 lang: Rust / TypeScript
-category: Windows 桌面
+category: Windows Desktop
 repo: https://github.com/Sunse666/MixByWebview2
 order: 8
 updated: 2026-12-01
 ---
 
-用系统的 WebView2 当渲染内核，省掉自己打包整个 Chromium 的体积，但把浏览器该有的东西补全。
+It uses the system WebView2 as the rendering core, which avoids bundling an entire Chromium,
+while filling in everything a browser should have.
 
-## 浏览
+## Browsing
 
-多标签、多窗口、无痕；标签分组（`Ctrl+Shift+G`）、固定标签、撤销关闭（`Ctrl+Shift+T`）；
-标签搜索（`Ctrl+Shift+A`）和悬停预览缩略图；后台标签挂起省内存，白名单域名不挂起；
-侧边栏放书签、下载和历史；会话恢复、全屏、页内查找。
+Multiple tabs and windows, private mode; tab groups (`Ctrl+Shift+G`), pinned tabs, reopen closed
+tabs (`Ctrl+Shift+T`); tab search (`Ctrl+Shift+A`) and hover previews; background tabs are
+suspended to save memory unless their domain is allowlisted; a sidebar holds bookmarks, downloads and
+history; session restore, fullscreen and find in page.
 
-## 数据
+## Data
 
-历史和书签都是本地 JSON 文件，可以直接看和改。下载记录、站点权限、按站点缩放各自独立。
+History and bookmarks are plain local JSON files you can read and edit directly. Downloads, site
+permissions and per-site zoom are tracked independently.
 
-## 扩展与脚本
+## Extensions and scripts
 
-把解压好的扩展文件夹放进 `crx/`，用户脚本放进 `javascript/`。扩展页能看到 WebView2
-真实的加载状态——这点比很多套壳浏览器诚实。
+Drop unpacked extension folders into `crx/` and user scripts into `javascript/`. The extensions page
+shows WebView2's real loading state, which is more honest than most wrapper browsers.
 
-## 个性化
+## Personalization
 
-9 个颜色加圆角、字号的组合，实时预览，可导入导出。页内翻译点工具栏的「文」原地替换正文，
-再点一次还原。界面中英双语。
+Nine color presets combined with corner radius and font size, previewed live and importable or
+exportable. In-page translation replaces the body text in place from the "文" button in the toolbar,
+and a second click restores it. The interface is bilingual.
 
-支持注册为默认浏览器、配置备份与恢复。
+It can register itself as the default browser, and supports configuration backup and restore.

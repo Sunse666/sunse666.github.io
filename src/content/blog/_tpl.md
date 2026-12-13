@@ -1,22 +1,22 @@
 ---
-title: 文章标题
-description: 一句话摘要，会出现在列表和 <meta description> 里。
+title: Post title
+description: One-line summary used by the list and the <meta description> tag.
 pubDate: 2026-01-01
 # updatedDate: 2026-01-02
-tags: ["主题"]
+tags: ["topic"]
 draft: true
 ---
 
-这里是正文，用 Markdown 写。
+This is the body, written in Markdown.
 
-## 小节标题
+## Section heading
 
-正文段落。
+Body paragraph.
 
 ```js
-// 代码块会自动高亮
+// Code blocks are highlighted automatically
 console.log("hello");
 ```
 
-写完把 `draft` 改成 `false`，文件名会变成 URL：`_tpl.md` → `/blog/_tpl/`。
-建议先把文件重命名成有意义的 slug。
+When you are done, set `draft` to `false`. The filename becomes the URL: `_tpl.md` → `/blog/_tpl/`.
+Rename the file to a meaningful slug first.

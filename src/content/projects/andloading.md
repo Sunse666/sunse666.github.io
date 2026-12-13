@@ -1,6 +1,6 @@
 ---
 title: Andloading
-summary: Android 端的下载助手，Kotlin + Compose 实现。
+summary: Android download assistant built with Kotlin and Compose.
 lang: Kotlin / Jetpack Compose
 category: Android
 repo: https://github.com/Sunse666/Andloading
@@ -8,5 +8,5 @@ order: 15
 updated: 2026-10-06
 ---
 
-Android 下载管理工具。界面用 Jetpack Compose 写，Material 3 风格，
-支持后台下载与进度通知。
+An Android download manager. The UI is written in Jetpack Compose following Material 3,
+with background downloads and progress notifications.
