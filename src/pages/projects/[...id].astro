@@ -34,18 +34,18 @@ const next = idx < all.length - 1 ? all[idx + 1] : undefined;
       <div class="meta">
         <span class="chip"><Icon name="layers" size={12} />{category}</span>
         <span class="chip"><Icon name="code" size={12} />{lang}</span>
-        {updated && <span class="chip"><Icon name="calendar" size={12} />{formatDate(updated)} 更新</span>}
+        {updated && <span class="chip"><Icon name="calendar" size={12} />Updated {formatDate(updated)}</span>}
       </div>
       {(runUrl || repo) && (
         <div class="acts">
           {runUrl && (
             <a class="btn primary" href={runUrl} target="_blank" rel="noopener">
-              {embed ? "全屏运行" : "在线演示"}<Icon name="external" size={13} />
+              {embed ? "Run fullscreen" : "Live demo"}<Icon name="external" size={13} />
             </a>
           )}
           {repo && (
             <a class="btn" href={repo} target="_blank" rel="noopener">
-              <Icon name="github" size={14} />源码
+              <Icon name="github" size={14} />Source
             </a>
           )}
         </div>
@@ -57,10 +57,10 @@ const next = idx < all.length - 1 ? all[idx + 1] : undefined;
         <div class="stage-bar">
           <span class="dot" />
           <span class="stage-title">{project.data.title}</span>
-          <a class="open" href={embed} target="_blank" rel="noopener">在独立标签页打开<Icon name="external" size={12} /></a>
+          <a class="open" href={embed} target="_blank" rel="noopener">Open in a new tab<Icon name="external" size={12} /></a>
         </div>
         <div class="frame-box">
-          <iframe src={embed} title={`${project.data.title} 在线演示`} loading="lazy" referrerpolicy="no-referrer" allowfullscreen />
+          <iframe src={embed} title={`${project.data.title} live demo`} loading="lazy" referrerpolicy="no-referrer" allowfullscreen />
         </div>
       </section>
     )}
@@ -73,7 +73,7 @@ const next = idx < all.length - 1 ? all[idx + 1] : undefined;
       <div class="repo-foot">
         <a href={repo} target="_blank" rel="noopener">
           <Icon name="github" size={15} />
-          在 GitHub 上查看 <span>{repo.replace("https://github.com/", "")}</span>
+          View on GitHub <span>{repo.replace("https://github.com/", "")}</span>
         </a>
       </div>
     )}
@@ -82,13 +82,13 @@ const next = idx < all.length - 1 ? all[idx + 1] : undefined;
   <nav class="pager">
     {prev ? (
       <a href={`/projects/${prev.id}/`} class="pg">
-        <span>上一个</span>
+        <span>Previous</span>
         <strong>{prev.data.title}</strong>
       </a>
     ) : <span />}
     {next ? (
       <a href={`/projects/${next.id}/`} class="pg right">
-        <span>下一个</span>
+        <span>Next</span>
         <strong>{next.data.title}</strong>
       </a>
     ) : <span />}
