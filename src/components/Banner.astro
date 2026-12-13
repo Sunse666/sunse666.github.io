@@ -1,0 +1,117 @@
+---
+import { SITE } from "../consts";
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  variant?: "home" | "page";
+}
+const { title, subtitle, variant = "home" } = Astro.props;
+// 有自定义横幅图时才用图，否则走 CSS 渐变（跟随色相）
+const customImage = SITE.bannerImage;
+---
+
+<section class={`banner ${variant}`}>
+  {customImage ? (
+    <img class="banner-img" src={customImage} alt="" aria-hidden="true" />
+  ) : (
+    <div class="banner-grad" aria-hidden="true"></div>
+  )}
+  <div class="banner-veil"></div>
+  <div class="banner-text">
+    {title && <h1>{title}</h1>}
+    {subtitle && <p>{subtitle}</p>}
+  </div>
+  <div class="banner-fade"></div>
+</section>
+
+<style>
+  .banner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+  .banner.home {
+    height: min(44vh, 380px);
+  }
+  .banner.page {
+    height: min(28vh, 230px);
+  }
+  .banner.page ~ .grid {
+    margin-top: -5.5rem;
+  }
+  .banner.page .banner-text {
+    inset: 0 0 6rem;
+  }
+
+  .banner-img,
+  .banner-grad {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .banner-img {
+    object-fit: cover;
+  }
+  /* 三个色相相邻的柔和光斑，全部由 --hue 推导 */
+  .banner-grad {
+    background:
+      radial-gradient(60% 110% at 18% 8%, oklch(0.85 0.11 var(--hue) / 0.85), transparent 70%),
+      radial-gradient(55% 100% at 82% 0%, oklch(0.86 0.1 calc(var(--hue) + 55) / 0.7), transparent 70%),
+      radial-gradient(70% 120% at 55% 110%, oklch(0.88 0.08 calc(var(--hue) - 45) / 0.6), transparent 72%),
+      oklch(0.96 0.012 var(--hue));
+  }
+  :global([data-theme="dark"]) .banner-grad {
+    background:
+      radial-gradient(60% 110% at 18% 8%, oklch(0.42 0.1 var(--hue) / 0.95), transparent 70%),
+      radial-gradient(55% 100% at 82% 0%, oklch(0.4 0.09 calc(var(--hue) + 55) / 0.8), transparent 70%),
+      radial-gradient(70% 120% at 55% 110%, oklch(0.38 0.08 calc(var(--hue) - 45) / 0.7), transparent 72%),
+      oklch(0.17 0.014 var(--hue));
+  }
+
+  /* 遮罩跟着页面背景走（--banner-veil 是半透明的 --bg），深色模式无需另写一份 */
+  .banner-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent 55%,
+      var(--banner-veil) 80%,
+      var(--bg) 100%
+    );
+  }
+
+  .banner-text {
+    position: absolute;
+    inset: 0 0 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    text-align: center;
+    padding: 0 1.5rem;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 4.4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--banner-fg);
+  }
+  p {
+    font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+    color: var(--banner-sub);
+    letter-spacing: 0.02em;
+  }
+  .banner-fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 40%;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+    pointer-events: none;
+  }
+</style>

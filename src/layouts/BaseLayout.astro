@@ -1,0 +1,205 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Banner from "../components/Banner.astro";
+import ProfileCard from "../components/ProfileCard.astro";
+import Announcement from "../components/Announcement.astro";
+import MusicPlayer from "../components/MusicPlayer.astro";
+import CategoryCard from "../components/CategoryCard.astro";
+import TagCloud from "../components/TagCloud.astro";
+import Timeline from "../components/Timeline.astro";
+import SiteStats from "../components/SiteStats.astro";
+import SiteInfo from "../components/SiteInfo.astro";
+import Calendar from "../components/Calendar.astro";
+import Search from "../components/Search.astro";
+import ThemePanel from "../components/ThemePanel.astro";
+import BackToTop from "../components/BackToTop.astro";
+import { SITE } from "../consts";
+
+interface Props {
+  title?: string;
+  description?: string;
+  active?: string;
+  bannerTitle?: string;
+  bannerSubtitle?: string;
+  bannerVariant?: "home" | "page";
+  /** 右侧栏：动态与统计 */
+  timeline?: { date: string; text: string; href?: string; pinned?: boolean }[];
+  stats?: { icon: string; label: string; value: string | number }[];
+  profileStats?: { projects: number; posts: number };
+  categories?: { label: string; count: number; href: string }[];
+  tags?: { label: string; count: number; href: string }[];
+  calendarMarks?: string[];
+  /** 是否显示左侧边栏 */
+  sidebar?: boolean;
+  rightbar?: boolean;
+}
+
+const {
+  title,
+  description = SITE.description,
+  active = "",
+  bannerTitle,
+  bannerSubtitle,
+  bannerVariant = "page",
+  timeline = [],
+  stats = [],
+  profileStats,
+  categories = [],
+  tags = [],
+  calendarMarks = [],
+  sidebar = true,
+  rightbar = true,
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE.subtitle}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
+---
+
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <meta name="theme-color" content="#e9f1ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#080f0c" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // 首屏同步设置主题，避免闪白/闪黑
+      (() => {
+        try {
+          const saved = localStorage.getItem("theme");
+          const mode = saved === "dark" ? "dark" : "light";
+          document.documentElement.dataset.theme = mode;
+          document.documentElement.style.colorScheme = mode;
+          const hue = localStorage.getItem("theme-hue");
+          if (hue) document.documentElement.style.setProperty("--hue", hue);
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:image" content={new URL("/og.jpg", Astro.site ?? SITE.url)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={new URL("/og.jpg", Astro.site ?? SITE.url)} />
+
+    <slot name="head" />
+  </head>
+  <body>
+    <Navbar active={active} />
+    <Banner title={bannerTitle} subtitle={bannerSubtitle} variant={bannerVariant} />
+
+    <div class="grid">
+      {sidebar && (
+        <div class="col-left">
+          <ProfileCard stats={profileStats} />
+          <Announcement />
+          <MusicPlayer />
+          {categories.length > 0 && <CategoryCard items={categories} />}
+          {tags.length > 0 && <TagCloud tags={tags} />}
+        </div>
+      )}
+
+      <main class="col-main">
+        <slot />
+      </main>
+
+      {rightbar && (
+        <div class="col-right">
+          {timeline.length > 0 && <Timeline items={timeline} />}
+          {stats.length > 0 && <SiteStats stats={stats} />}
+          <SiteInfo />
+          <Calendar marks={calendarMarks} />
+        </div>
+      )}
+    </div>
+
+    <Search />
+    <ThemePanel />
+    <BackToTop />
+
+    <footer class="site-foot">
+      <p>© {new Date().getFullYear()} {SITE.author} · 用 Astro 构建 · 托管于 GitHub Pages</p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .grid {
+    max-width: var(--page-width);
+    margin: -5.5rem auto 0;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: var(--sidebar) minmax(0, 1fr) var(--sidebar);
+    gap: var(--gap);
+    align-items: start;
+    position: relative;
+    z-index: 10;
+  }
+  .col-left,
+  .col-right {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    align-self: start;
+  }
+  .col-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+
+  .site-foot {
+    max-width: var(--page-width);
+    margin: 3rem auto 0;
+    padding: 1.5rem 1rem 2.5rem;
+    border-top: 1px solid var(--line-soft);
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--dim);
+  }
+
+  @media (max-width: 1200px) {
+    .grid {
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    }
+    .col-right {
+      display: none;
+    }
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+      margin-top: -3.5rem;
+      padding: 0 0.85rem;
+    }
+    /* 手机上内容优先，个人信息和其他卡片排到后面 */
+    .col-main {
+      order: 1;
+    }
+    .col-left {
+      order: 2;
+    }
+    .col-right {
+      order: 3;
+      display: flex;
+    }
+  }
+</style>

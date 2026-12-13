@@ -1,0 +1,66 @@
+---
+import Icon from "./Icon.astro";
+
+interface Stat {
+  icon: string;
+  label: string;
+  value: string | number;
+}
+interface Props {
+  stats: Stat[];
+}
+const { stats } = Astro.props;
+---
+
+<div class="stats card">
+  <div class="card-title">站点统计</div>
+  <ul>
+    {stats.map((s) => (
+      <li>
+        <span class="label"><Icon name={s.icon} size={13} />{s.label}</span>
+        <b>{s.value}</b>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .stats {
+    padding: 1.1rem 1.15rem;
+  }
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--line-soft);
+    font-size: 0.82rem;
+  }
+  li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  li:first-child {
+    padding-top: 0;
+  }
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--muted);
+  }
+  .label :global(svg) {
+    color: var(--dim);
+  }
+  b {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--fg-strong);
+  }
+</style>

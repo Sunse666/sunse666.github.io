@@ -1,0 +1,211 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<div class="search-modal" id="search-modal" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="panel">
+    <div class="input-row">
+      <Icon name="search" size={17} />
+      <input
+        type="search"
+        id="search-input"
+        placeholder="搜索项目、文章、技术栈…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <kbd>Esc</kbd>
+    </div>
+    <div class="results" id="search-results">
+      <p class="hint">输入关键字开始搜索</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById("search-modal") as HTMLElement | null;
+  const input = document.getElementById("search-input") as HTMLInputElement | null;
+  const results = document.getElementById("search-results");
+  const openBtns = [document.getElementById("search-open")];
+
+  type Item = { type: string; title: string; desc: string; href: string; keywords: string };
+  let data: Item[] | null = null;
+
+  async function load(): Promise<Item[]> {
+    if (data) return data;
+    const res = await fetch("/search-index.json");
+    data = (await res.json()) as Item[];
+    return data;
+  }
+
+  function render(list: Item[], query: string) {
+    if (!results) return;
+    if (list.length === 0) {
+      results.innerHTML = `<p class="hint">没有找到与「${query}」相关的内容</p>`;
+      return;
+    }
+    results.innerHTML = list
+      .map(
+        (it) => `
+      <a class="hit" href="${it.href}">
+        <span class="type">${it.type}</span>
+        <div class="hit-body">
+          <strong>${it.title}</strong>
+          <p>${it.desc}</p>
+        </div>
+      </a>`
+      )
+      .join("");
+  }
+
+  async function run(query: string) {
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      if (results) results.innerHTML = '<p class="hint">输入关键字开始搜索</p>';
+      return;
+    }
+    const all = await load();
+    const hits = all
+      .map((it) => {
+        const hay = (it.title + " " + it.desc + " " + it.keywords).toLowerCase();
+        let score = 0;
+        if (it.title.toLowerCase().includes(q)) score += 10;
+        if (it.desc.toLowerCase().includes(q)) score += 3;
+        if (hay.includes(q)) score += 1;
+        return { it, score };
+      })
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8)
+      .map((x) => x.it);
+    render(hits, query);
+  }
+
+  function open() {
+    if (!modal || !input) return;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    input.value = "";
+    input.focus();
+    void load();
+  }
+
+  function close() {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  openBtns.forEach((b) => b?.addEventListener("click", open));
+  modal?.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", close));
+  input?.addEventListener("input", (e) => run((e.target as HTMLInputElement).value));
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      open();
+    }
+    if (e.key === "Escape") close();
+  });
+</script>
+
+<style>
+  .search-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: start center;
+    padding-top: 12vh;
+  }
+  .search-modal[hidden] {
+    display: none;
+  }
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    background: oklch(0.3 0.02 var(--hue) / 0.28);
+    backdrop-filter: blur(6px);
+  }
+  .panel {
+    position: relative;
+    width: min(38rem, calc(100vw - 2rem));
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--card);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  .input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--line-soft);
+    color: var(--dim);
+  }
+  .input-row input {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--fg);
+    font-size: 0.92rem;
+    font-family: inherit;
+  }
+  .input-row input::placeholder {
+    color: var(--dim);
+  }
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    padding: 0.12rem 0.35rem;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    color: var(--dim);
+  }
+  .results {
+    max-height: 52vh;
+    overflow-y: auto;
+    padding: 0.5rem;
+  }
+  .hint {
+    padding: 1.4rem 1rem;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--dim);
+  }
+  .hit {
+    display: flex;
+    gap: 0.7rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .hit:hover {
+    background: var(--tint);
+  }
+  .type {
+    flex: none;
+    font-size: 0.64rem;
+    padding: 0.12rem 0.4rem;
+    border-radius: 4px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    height: fit-content;
+    margin-top: 0.2rem;
+  }
+  .hit-body strong {
+    display: block;
+    font-size: 0.87rem;
+    font-weight: 600;
+    color: var(--fg-strong);
+  }
+  .hit-body p {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 0.12rem;
+    line-height: 1.55;
+  }
+</style>

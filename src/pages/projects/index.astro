@@ -1,0 +1,120 @@
+---
+import { projectFacets, anchorId } from "../../utils/facets";
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CategoryBar from "../../components/CategoryBar.astro";
+import PostCard from "../../components/PostCard.astro";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const cats = new Map<string, number>();
+for (const p of projects) cats.set(p.data.category, (cats.get(p.data.category) ?? 0) + 1);
+const groups = new Map<string, typeof projects>();
+for (const p of projects) {
+  if (!groups.has(p.data.category)) groups.set(p.data.category, []);
+  groups.get(p.data.category)!.push(p);
+}
+const covers = ["green", "blue", "purple", "amber"] as const;
+const facets = await projectFacets();
+---
+
+<BaseLayout
+  title="项目"
+  active="/projects"
+  bannerTitle="项目"
+  bannerSubtitle={`${projects.length} 个开源项目，分 ${groups.size} 类`}
+  profileStats={{ projects: projects.length, posts: 0 }}
+  categories={facets.categories}
+  tags={facets.tags}
+  calendarMarks={facets.calendarMarks}
+  rightbar={false}
+>
+  <div class="filter" id="filter" hidden>
+    <span>筛选：<b id="filter-kw"></b></span>
+    <button type="button" id="filter-clear" aria-label="清除筛选">清除 ✕</button>
+  </div>
+
+  <CategoryBar
+    home={{ href: "/" }}
+    items={[
+      { label: "全部", count: projects.length, href: "/projects", active: true },
+      ...[...cats.entries()].map(([c, n]) => ({ label: c, count: n, href: `#${anchorId(c)}` })),
+    ]}
+  />
+
+  {[...groups.entries()].map(([category, list]) => (
+    <section class="group" id={anchorId(category)}>
+      <h2 class="group-title">
+        {category}
+        <b>{list.length}</b>
+      </h2>
+      <div class="list">
+        {list.map((p, i) => (
+          <PostCard
+            title={p.data.title}
+            description={p.data.summary}
+            href={`/projects/${p.id}/`}
+            date={p.data.updated ? `${p.data.updated.getFullYear()}-${String(p.data.updated.getMonth() + 1).padStart(2, "0")}-${String(p.data.updated.getDate()).padStart(2, "0")}` : undefined}
+            category={p.data.category}
+            tags={[p.data.lang]}
+            cover={covers[i % covers.length]}
+          />
+        ))}
+      </div>
+    </section>
+  ))}
+</BaseLayout>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const kw = params.get("q");
+  const box = document.getElementById("filter");
+  const label = document.getElementById("filter-kw");
+
+  if (kw && box && label) {
+    box.hidden = false;
+    label.textContent = kw;
+    const lower = kw.toLowerCase();
+    // 只保留命中的卡片
+    document.querySelectorAll<HTMLElement>(".list .post").forEach((card) => {
+      if (!card.textContent?.toLowerCase().includes(lower)) card.remove();
+    });
+    // 移除空的分组
+    document.querySelectorAll<HTMLElement>(".group").forEach((g) => {
+      if (!g.querySelector(".post")) g.remove();
+    });
+    document.getElementById("filter-clear")?.addEventListener("click", () => {
+      location.href = "/projects/";
+    });
+  }
+</script>
+
+<style>
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    scroll-margin-top: calc(var(--navbar-h) + 1rem);
+  }
+  .group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 620;
+    padding-left: 0.15rem;
+  }
+  .group-title b {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--primary);
+    padding: 0.05rem 0.4rem;
+    border-radius: 4px;
+    background: var(--primary-soft);
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+</style>

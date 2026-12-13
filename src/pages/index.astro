@@ -1,0 +1,155 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CategoryBar from "../components/CategoryBar.astro";
+import PostCard from "../components/PostCard.astro";
+import Icon from "../components/Icon.astro";
+import { SITE } from "../consts";
+import { anchorId } from "../utils/facets";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const cats = new Map<string, number>();
+for (const p of projects) cats.set(p.data.category, (cats.get(p.data.category) ?? 0) + 1);
+
+// 首页列表：项目 + 文章混排，置顶的排前面
+const featured = projects.filter((p) => p.data.featured);
+
+const covers = ["green", "blue", "purple", "amber"] as const;
+
+const timeline = [
+  {
+    date: "2026-12-01",
+    text: "Mix 更新：标签分组、命令面板与 9 套主题。",
+    href: "/projects/mixbywebview2/",
+    pinned: true,
+  },
+  { date: "2026-10-27", text: "Selinga 加入 AI 视觉翻译，框选结果可直接交给大模型。", href: "/projects/selinga/" },
+  { date: "2026-10-06", text: "Andloading 首个版本发布。", href: "/projects/andloading/" },
+  { date: "2026-08-16", text: "Vimina 的 DSH 插件完成，26 个 GUI 工具接入模型。", href: "/projects/vimina-plugin/" },
+];
+
+const days = Math.max(
+  1,
+  Math.floor((Date.now() - new Date(SITE.since).valueOf()) / 86400000)
+);
+
+const langs = [...new Set(projects.flatMap((p) => p.data.lang.split(" / ")))];
+
+const categoryList = [...cats.entries()]
+  .sort((a, b) => b[1] - a[1])
+  .map(([c, n]) => ({ label: c, count: n, href: `/projects#${anchorId(c)}` }));
+
+const langCount = new Map<string, number>();
+for (const p of projects) for (const l of p.data.lang.split(" / ")) langCount.set(l, (langCount.get(l) ?? 0) + 1);
+const tagList = [...langCount.entries()]
+  .sort((a, b) => b[1] - a[1])
+  .map(([l, n]) => ({ label: l, count: n, href: `/projects/?q=${encodeURIComponent(l)}` }));
+
+const pad2 = (n: number) => String(n).padStart(2, "0");
+const calendarMarks = projects
+  .filter((p) => p.data.updated)
+  .map((p) => {
+    const d = p.data.updated!;
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  });
+const withOffline = projects.filter((p) => p.data.repo).length;
+const featuredCount = projects.filter((p) => p.data.featured).length;
+
+const stats = [
+  { icon: "folder", label: "项目", value: projects.length },
+  { icon: "layers", label: "分类", value: cats.size },
+  { icon: "code", label: "技术栈", value: langs.length },
+  { icon: "star", label: "精选", value: featuredCount },
+  { icon: "github", label: "开源", value: withOffline },
+  { icon: "clock", label: "运营", value: `${days} 天` },
+];
+---
+
+<BaseLayout
+  active="/"
+  bannerTitle={SITE.title}
+  bannerSubtitle={SITE.subtitle}
+  bannerVariant="home"
+  timeline={timeline}
+  stats={stats}
+  profileStats={{ projects: projects.length, posts: posts.length }}
+  categories={categoryList}
+  tags={tagList}
+  calendarMarks={calendarMarks}
+>
+  <CategoryBar
+    home={{ href: "/", active: true }}
+    items={[
+      { label: "全部项目", count: projects.length, href: "/projects" },
+      ...[...cats.entries()].map(([c, n]) => ({
+        label: c,
+        count: n,
+        href: `/projects#${anchorId(c)}`,
+      })),
+    ]}
+    moreHref="/projects"
+  />
+
+  <section class="list">
+    {featured.map((p, i) => (
+      <PostCard
+        title={p.data.title}
+        description={p.data.summary}
+        href={`/projects/${p.id}/`}
+        date={p.data.updated ? `${p.data.updated.getFullYear()}-${String(p.data.updated.getMonth() + 1).padStart(2, "0")}-${String(p.data.updated.getDate()).padStart(2, "0")}` : undefined}
+        category={p.data.category}
+        tags={[p.data.lang]}
+        pinned
+        cover={covers[i % covers.length]}
+      />
+    ))}
+
+    {projects
+      .filter((p) => !p.data.featured)
+      .map((p, i) => (
+        <PostCard
+          title={p.data.title}
+          description={p.data.summary}
+          href={`/projects/${p.id}/`}
+          date={p.data.updated ? `${p.data.updated.getFullYear()}-${String(p.data.updated.getMonth() + 1).padStart(2, "0")}-${String(p.data.updated.getDate()).padStart(2, "0")}` : undefined}
+          category={p.data.category}
+          tags={[p.data.lang]}
+          cover={covers[(i + 2) % covers.length]}
+        />
+      ))}
+  </section>
+
+  <a class="all-btn" href="/projects">
+    <span>查看全部 {projects.length} 个项目</span>
+    <span class="arrow"><Icon name="arrow" size={15} /></span>
+  </a>
+</BaseLayout>
+
+<style>
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+  .all-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius);
+    border: 1px dashed var(--line);
+    font-size: 0.86rem;
+    color: var(--muted);
+    transition: color 0.18s, border-color 0.18s, background 0.18s;
+  }
+  .all-btn:hover {
+    color: var(--primary);
+    border-color: var(--primary-line);
+    background: var(--primary-soft);
+  }
+</style>

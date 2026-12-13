@@ -1,0 +1,196 @@
+---
+import { projectFacets, anchorId } from "../utils/facets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import Icon from "../components/Icon.astro";
+import { SITE, SOCIALS } from "../consts";
+
+const all = await getCollection("projects");
+const cats = new Map<string, number>();
+for (const p of all) cats.set(p.data.category, (cats.get(p.data.category) ?? 0) + 1);
+
+const langs = new Map<string, number>();
+for (const p of all) for (const l of p.data.lang.split(" / ")) langs.set(l, (langs.get(l) ?? 0) + 1);
+const topLangs = [...langs.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+
+const facets = await projectFacets();
+---
+
+<BaseLayout
+  title="关于"
+  active="/about"
+  bannerTitle="关于"
+  bannerSubtitle={SITE.subtitle}
+  profileStats={{ projects: all.length, posts: 0 }}
+  categories={facets.categories}
+  tags={facets.tags}
+  calendarMarks={facets.calendarMarks}
+  rightbar={false}
+>
+  <article class="card detail">
+    <div class="prose">
+      <p>
+        我是 {SITE.author}。主要方向是 Windows 桌面开发——窗口管理、启动器、输入法、
+        界面自动化这一类贴着系统走的东西，同时也做 Android 应用和一些底层库。
+      </p>
+      <p>
+        偏好原生实现。<strong>能不用 WebView 就不用</strong>，能不为一个小功能引入一整套框架就不引入。
+        这不是教条，是因为这类工具对启动速度、常驻内存和系统集成度的要求，往往比界面的可塑性更重要。
+        Quera 用 WPF 手写而不是套浏览器，Dwalia 直接操作 Win32 的窗口句柄，CjForm 更是把控件全部自绘——
+        都是同一个判断。
+      </p>
+      <p>
+        另一条线是<strong>给 AI 做工具</strong>。Vimina 把 Windows 的控件树转成结构化文本，
+        让模型不需要视觉模型也能操作 GUI；Selinga 把 OCR 和大模型接在屏幕任意一个矩形上。
+        这类项目的共同点是：把一个原本需要人眼和鼠标的操作，变成一条可编程的调用。
+      </p>
+      <p>
+        还有一个持续很久的兴趣是输入法。Sprime 是基于 Rime 的 Android 输入法，
+        四码方案在手机上一直缺一个好用的前端。
+      </p>
+    </div>
+  </article>
+
+  <section class="card block">
+    <div class="card-title">技术分布</div>
+    <div class="bars">
+      {topLangs.map(([l, n]) => (
+        <div class="bar-row">
+          <span class="lname">{l}</span>
+          <div class="track"><div class="fill" style={`width:${(n / all.length) * 100}%`}></div></div>
+          <b>{n}</b>
+        </div>
+      ))}
+    </div>
+    <div class="cat-list">
+      {[...cats.entries()].sort((a, b) => b[1] - a[1]).map(([c, n]) => (
+        <a class="cat-chip" href={`/projects#${anchorId(c)}`}>{c}<b>{n}</b></a>
+      ))}
+    </div>
+  </section>
+
+  <section class="card block">
+    <div class="card-title">联系</div>
+    <div class="links">
+      {SOCIALS.map((s) => (
+        <a href={s.href} rel={s.href.startsWith("http") ? "noopener" : undefined}>
+          <span class="ico"><Icon name={s.icon} size={15} /></span>
+          {s.label}
+          <Icon name="arrow" size={13} />
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .detail {
+    padding: 1.6rem 1.5rem;
+  }
+  .block {
+    padding: 1.2rem 1.3rem;
+  }
+  .bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr) 1.6rem;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.78rem;
+  }
+  .lname {
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .track {
+    height: 6px;
+    border-radius: 99px;
+    background: var(--tint);
+    overflow: hidden;
+  }
+  .fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--primary), oklch(0.82 0.14 var(--hue)));
+  }
+  .bar-row b {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--dim);
+    text-align: right;
+  }
+  .cat-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.2rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line-soft);
+  }
+  .cat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.76rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    background: var(--tint);
+    color: var(--muted);
+    transition: color 0.18s, background 0.18s;
+  }
+  .cat-chip b {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--primary);
+  }
+  .cat-chip:hover {
+    color: var(--fg);
+    background: var(--primary-soft);
+  }
+  .links {
+    display: flex;
+    flex-direction: column;
+  }
+  .links a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px dashed var(--line-soft);
+    font-size: 0.85rem;
+    color: var(--muted);
+    transition: color 0.18s;
+  }
+  .links a:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .links a > svg {
+    margin-left: auto;
+    color: var(--dim);
+    transition: transform 0.18s, color 0.18s;
+  }
+  .links a:hover {
+    color: var(--primary);
+  }
+  .links a:hover > svg {
+    transform: translateX(3px);
+    color: var(--primary);
+  }
+  .ico {
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 6px;
+    background: var(--tint);
+    color: var(--dim);
+  }
+</style>

@@ -1,0 +1,98 @@
+---
+import Icon from "./Icon.astro";
+
+interface Item {
+  label: string;
+  count?: number;
+  href: string;
+  active?: boolean;
+  icon?: string;
+}
+interface Props {
+  home?: { href: string; active?: boolean };
+  items: Item[];
+  moreHref?: string;
+}
+const { home, items, moreHref } = Astro.props;
+---
+
+<div class="bar card">
+  {home && (
+    <a class:list={["pill home", { on: home.active }]} href={home.href} aria-label="首页">
+      <Icon name="home" size={16} />
+    </a>
+  )}
+  {items.map((it) => (
+    <a class:list={["pill", { on: it.active }]} href={it.href}>
+      {it.icon && <Icon name={it.icon} size={13} />}
+      {it.label}
+      {it.count !== undefined && <b>{it.count}</b>}
+    </a>
+  ))}
+  {moreHref && (
+    <a class="more" href={moreHref}>
+      更多<Icon name="arrow" size={13} />
+    </a>
+  )}
+</div>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 2.5rem), transparent 100%);
+  }
+  .bar::-webkit-scrollbar {
+    display: none;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: none;
+    padding: 0.38rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    transition: color 0.18s, background 0.18s;
+  }
+  .pill:hover {
+    color: var(--fg);
+    background: var(--tint);
+  }
+  .pill.on {
+    color: var(--on-primary);
+    background: var(--primary);
+  }
+  .pill.on b {
+    color: var(--on-primary);
+    opacity: 0.7;
+  }
+  .pill.home {
+    padding: 0.42rem 0.6rem;
+  }
+  .pill b {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--dim);
+  }
+  .more {
+    margin-left: auto;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.38rem 0.7rem;
+    font-size: 0.78rem;
+    color: var(--dim);
+    transition: color 0.18s;
+  }
+  .more:hover {
+    color: var(--primary);
+  }
+</style>

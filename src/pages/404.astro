@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { projectFacets } from "../utils/facets";
+
+const facets = await projectFacets();
+---
+
+<BaseLayout
+  title="404"
+  bannerTitle="404 页面未找到"
+  bannerSubtitle=""
+  profileStats={{ projects: facets.total, posts: 0 }}
+  rightbar={false}
+>
+  <div class="card empty">
+    <p class="lead">链接可能过期了，或者地址打错了一个字母。</p>
+    <div class="acts">
+      <a class="btn primary" href="/">回首页</a>
+      <a class="btn" href="/projects">看看项目</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .empty {
+    padding: 3.5rem 1.5rem;
+    text-align: center;
+  }
+  .lead {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+  }
+  .acts {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+  }
+  .btn {
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.84rem;
+  }
+  .btn.primary {
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    color: var(--primary);
+  }
+</style>

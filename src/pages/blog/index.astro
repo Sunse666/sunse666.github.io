@@ -1,0 +1,94 @@
+---
+import { projectFacets } from "../../utils/facets";
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CategoryBar from "../../components/CategoryBar.astro";
+import PostCard from "../../components/PostCard.astro";
+import { formatDate } from "../../utils/readingTime";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const tagCount = new Map<string, number>();
+for (const p of posts) for (const t of p.data.tags) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
+
+const covers = ["green", "blue", "purple", "amber"] as const;
+const facets = await projectFacets();
+---
+
+<BaseLayout
+  title="文章"
+  active="/blog"
+  bannerTitle="文章"
+  bannerSubtitle={posts.length > 0 ? `${posts.length} 篇` : "偶尔写一些实现细节"}
+  profileStats={{ projects: facets.total, posts: posts.length }}
+  categories={facets.categories}
+  tags={facets.tags}
+  calendarMarks={facets.calendarMarks}
+  rightbar={false}
+>
+  <CategoryBar
+    home={{ href: "/" }}
+    items={[
+      { label: "全部", count: posts.length, href: "/blog", active: true },
+      ...[...tagCount.entries()].map(([t, n]) => ({ label: t, count: n, href: `#${encodeURIComponent(t)}` })),
+    ]}
+  />
+
+  {posts.length > 0 ? (
+    <section class="list">
+      {posts.map((p, i) => (
+        <PostCard
+          title={p.data.title}
+          description={p.data.description}
+          href={`/blog/${p.id}/`}
+          date={formatDate(p.data.pubDate)}
+          category={p.data.tags[0] ?? "随笔"}
+          tags={p.data.tags}
+          cover={covers[i % covers.length]}
+        />
+      ))}
+    </section>
+  ) : (
+    <div class="empty card">
+      <h2>还没有文章</h2>
+      <p>目前这个站主要用来放项目。等有想写的东西，会出现在这里。</p>
+      <a class="btn" href="/projects">先看看项目 →</a>
+    </div>
+  )}
+</BaseLayout>
+
+<style>
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+  .empty {
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+  .empty h2 {
+    font-size: 1.05rem;
+    font-weight: 620;
+    margin-bottom: 0.5rem;
+  }
+  .empty p {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 0.84rem;
+    transition: background 0.18s;
+  }
+  .btn:hover {
+    background: var(--tint-strong);
+  }
+</style>

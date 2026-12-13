@@ -1,0 +1,53 @@
+---
+interface Props {
+  items: { label: string; count: number; href: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="cats card">
+  <div class="card-title">分类</div>
+  <ul>
+    {items.map((it) => (
+      <li>
+        <a href={it.href}>
+          <span class="name">{it.label}</span>
+          <b>{it.count}</b>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .cats {
+    padding: 1.1rem 1.15rem 0.8rem;
+  }
+  ul {
+    list-style: none;
+  }
+  li + li {
+    border-top: 1px dashed var(--line-soft);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.55rem 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+    transition: color 0.18s;
+  }
+  a:hover {
+    color: var(--primary);
+  }
+  b {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.06rem 0.42rem;
+    border-radius: 5px;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+</style>

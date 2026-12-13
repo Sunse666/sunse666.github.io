@@ -1,0 +1,145 @@
+---
+interface Props {
+  /** 有内容的日子，格式 YYYY-MM-DD */
+  marks?: string[];
+}
+const { marks = [] } = Astro.props;
+---
+
+<div class="cal card">
+  <div class="cal-head">
+    <button type="button" id="cal-prev" aria-label="上个月">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
+    </button>
+    <strong id="cal-title">—</strong>
+    <button type="button" id="cal-next" aria-label="下个月">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg>
+    </button>
+  </div>
+  <div class="week"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+  <div class="days" id="cal-days"></div>
+</div>
+
+<script type="application/json" id="cal-marks" set:html={JSON.stringify(marks)}></script>
+
+<script>
+  const marksRaw = document.getElementById("cal-marks")?.textContent ?? "[]";
+  const marks = new Set<string>(JSON.parse(marksRaw) as string[]);
+  const days = document.getElementById("cal-days");
+  const title = document.getElementById("cal-title");
+
+  const today = new Date();
+  // 默认停在这个月；若本月没有任何标记，则停在最新有标记的那个月
+  const nowKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`;
+  const latest = [...marks].sort().pop();
+  let view =
+    latest && !latest.startsWith(nowKey)
+      ? new Date(Number(latest.slice(0, 4)), Number(latest.slice(5, 7)) - 1, 1)
+      : new Date(today.getFullYear(), today.getMonth(), 1);
+
+  function pad(n: number) {
+    return String(n).padStart(2, "0");
+  }
+
+  function render() {
+    if (!days || !title) return;
+    const y = view.getFullYear();
+    const m = view.getMonth();
+    title.textContent = `${y}年${m + 1}月`;
+
+    const first = new Date(y, m, 1).getDay();
+    const total = new Date(y, m + 1, 0).getDate();
+    days.innerHTML = "";
+
+    for (let i = 0; i < first; i++) {
+      const s = document.createElement("span");
+      s.className = "pad";
+      days.appendChild(s);
+    }
+    for (let d = 1; d <= total; d++) {
+      const key = `${y}-${pad(m + 1)}-${pad(d)}`;
+      const el = document.createElement("span");
+      el.textContent = String(d);
+      if (marks.has(key)) el.classList.add("has");
+      if (y === today.getFullYear() && m === today.getMonth() && d === today.getDate()) {
+        el.classList.add("today");
+      }
+      days.appendChild(el);
+    }
+  }
+
+  document.getElementById("cal-prev")?.addEventListener("click", () => {
+    view = new Date(view.getFullYear(), view.getMonth() - 1, 1);
+    render();
+  });
+  document.getElementById("cal-next")?.addEventListener("click", () => {
+    view = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+    render();
+  });
+
+  render();
+</script>
+
+<style>
+  .cal {
+    padding: 1rem 1.1rem 1.15rem;
+  }
+  .cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+  }
+  .cal-head strong {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--fg-strong);
+  }
+  .cal-head button {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 6px;
+    color: var(--dim);
+    transition: color 0.18s, background 0.18s;
+  }
+  .cal-head button:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .week,
+  .days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+  }
+  .week span {
+    text-align: center;
+    font-size: 0.64rem;
+    color: var(--dim);
+    padding-bottom: 0.35rem;
+  }
+  .days span {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    border-radius: 5px;
+  }
+  .days .pad {
+    background: none;
+  }
+  .days .has {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .days .today {
+    outline: 1.5px solid var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+  }
+</style>

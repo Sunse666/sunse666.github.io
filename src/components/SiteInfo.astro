@@ -1,0 +1,61 @@
+---
+import Icon from "./Icon.astro";
+import { SITE } from "../consts";
+---
+
+<div class="info card">
+  <div class="card-title">站点信息</div>
+  <ul>
+    <li>
+      <span class="label"><Icon name="layers" size={13} />构建平台</span>
+      <b>{SITE.buildPlatform}</b>
+    </li>
+    <li>
+      <span class="label"><Icon name="code" size={13} />站点版本</span>
+      <b>{SITE.version}</b>
+    </li>
+    <li>
+      <span class="label"><Icon name="star" size={13} />内容许可</span>
+      <b>{SITE.license}</b>
+    </li>
+  </ul>
+</div>
+
+<style>
+  .info {
+    padding: 1.1rem 1.15rem;
+  }
+  ul {
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--line-soft);
+    font-size: 0.8rem;
+  }
+  li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  li:first-child {
+    padding-top: 0;
+  }
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--muted);
+  }
+  .label :global(svg) {
+    color: var(--dim);
+  }
+  b {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--fg-strong);
+  }
+</style>
