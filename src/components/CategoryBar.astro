@@ -18,7 +18,7 @@ const { home, items, moreHref } = Astro.props;
 
 <div class="bar card">
   {home && (
-    <a class:list={["pill home", { on: home.active }]} href={home.href} aria-label="首页">
+    <a class:list={["pill home", { on: home.active }]} href={home.href} aria-label="Home">
       <Icon name="home" size={16} />
     </a>
   )}
@@ -31,7 +31,7 @@ const { home, items, moreHref } = Astro.props;
   ))}
   {moreHref && (
     <a class="more" href={moreHref}>
-      更多<Icon name="arrow" size={13} />
+      More<Icon name="arrow" size={13} />
     </a>
   )}
 </div>
