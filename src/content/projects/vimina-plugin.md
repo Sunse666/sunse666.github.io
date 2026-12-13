@@ -1,22 +1,21 @@
 ---
 title: dsh-vimina
-summary: A plugin that registers Vimina's GUI automation capabilities as native DSH tools, exposing 26 model-visible tools.
+summary: 把 Vimina 的 GUI 自动化能力注册成 DSH 原生工具的插件，共 26 个模型可见工具。
 lang: TypeScript
-category: Dev Tooling
+category: 开发工具
 repo: https://github.com/Sunse666/dsh-vimina
 order: 13
 updated: 2026-08-16
 ---
 
-A host plugin for [Vimina](/projects/vimina/). It drives the resident `Vimina.exe serve` process over
-stdio, mapping each line-delimited JSON-RPC method onto a tool in `ctx.tools`.
+[Vimina](/projects/vimina/) 的宿主插件。通过 stdio 驱动 `Vimina.exe serve` 的常驻服务，
+把行分隔 JSON-RPC 的每个方法映射成 `ctx.tools` 上的一个工具。
 
-## Tool groups
+## 工具分类
 
-- **Window / scan**: list windows, scan the foreground window, scan by title, find controls by name, find the control at a coordinate, activate a window
-- **Click and input**: label click, coordinate click, background click, text input, key press
-- **Scripts**: run and control the VMA engine
-- **Screenshots**: full screen or a given region
+- **窗口 / 扫描**：列窗口、扫前台窗口、按标题扫描、按名称查控件、查坐标处控件、激活窗口
+- **点击与输入**：标签点击、坐标点击、后台点击、文本输入、按键
+- **脚本**：VMA 引擎的执行与控制
+- **截图**：全屏或指定区域
 
-That is 26 model-visible tools in total, so a model can operate the Windows UI by reading the
-control tree instead of looking at screenshots.
+一共 26 个模型可见的工具。这样模型操作 Windows 界面时不需要看截图，直接读控件树。

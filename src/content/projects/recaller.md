@@ -1,14 +1,13 @@
 ---
 title: Recaller
-summary: A self-hosted frontend and backend record tool that starts with a single docker-compose command.
+summary: 带前后端的自托管记录工具，用 docker-compose 一条命令起服务。
 lang: Vue / Python
-category: Network Service
+category: 网络服务
 repo: https://github.com/Sunse666/Recaller
 order: 14
 updated: 2026-06-26
 ---
 
-A self-hosted service with separated frontend and backend. The repository ships a
-`docker-compose.yml`, so `docker compose up` is all it takes to run.
+前后端分离的自托管服务。仓库里带了 `docker-compose.yml`，`docker compose up` 即可运行。
 
-Data lives in `data/` and survives container restarts. The frontend is Vue and the backend is Python.
+数据放在 `data/` 目录，容器重启不丢。前端是 Vue，后端是 Python。
