@@ -1,4 +1,13 @@
 dist/
 .astro/
 node_modules/
+
+# OS and editor
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# Env and logs
+.env
+.env.*
+*.log
