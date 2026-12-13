@@ -7,16 +7,16 @@ const facets = await projectFacets();
 
 <BaseLayout
   title="404"
-  bannerTitle="404 页面未找到"
+  bannerTitle="404 page not found"
   bannerSubtitle=""
   profileStats={{ projects: facets.total, posts: 0 }}
   rightbar={false}
 >
   <div class="card empty">
-    <p class="lead">链接可能过期了，或者地址打错了一个字母。</p>
+    <p class="lead">The link may have expired, or the address has a typo.</p>
     <div class="acts">
-      <a class="btn primary" href="/">回首页</a>
-      <a class="btn" href="/projects">看看项目</a>
+      <a class="btn primary" href="/">Back home</a>
+      <a class="btn" href="/projects">Browse projects</a>
     </div>
   </div>
 </BaseLayout>
