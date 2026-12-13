@@ -1,9 +1,9 @@
-/* ── 令牌：亮色为默认，深色通过 data-theme 覆盖 ───────────
-   调色板取自 Firefly 的 oklch 体系（hue 驱动，明度/彩度分档） */
+/* ── tokens ────────────────────────────────────────────
+   Light by default; dark overrides via data-theme. */
 :root {
   --hue: 165;
 
-  /* 亮色 */
+  /* light */
   --bg: oklch(0.95 0.01 var(--hue));
   --bg-soft: oklch(0.92 0.015 var(--hue));
   --card: #ffffff;
@@ -47,7 +47,7 @@
   --navbar-h: 3.75rem;
 }
 
-/* 深色：Firefly 原版数值 */
+/* dark */
 [data-theme="dark"] {
   --bg: oklch(0.16 0.014 var(--hue));
   --bg-soft: oklch(0.19 0.015 var(--hue));
@@ -151,7 +151,7 @@ button {
   background: var(--dim);
 }
 
-/* ── 卡片 ─────────────────────────────────────────────── */
+/* ── card ────────────────────────────────────────────── */
 .card {
   background: var(--card);
   border: 1px solid var(--line-soft);
@@ -240,8 +240,8 @@ button {
   font-size: 1em;
   border-radius: 0;
 }
-/* 双主题代码块：shiki 把浅色写进内联 style，深色放进 --shiki-dark* 变量，
-   这里在深色模式下把变量换上去，否则代码块始终是白底 */
+/* Shiki writes light colors inline and dark ones to --shiki-dark*;
+   swap them in dark mode or code blocks stay white. */
 [data-theme="dark"] :where(.astro-code-themes) {
   background: var(--shiki-dark-bg) !important;
   color: var(--shiki-dark) !important;
