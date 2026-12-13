@@ -23,13 +23,13 @@ const covers = ["green", "blue", "purple", "amber"] as const;
 const timeline = [
   {
     date: "2026-12-01",
-    text: "Mix 更新：标签分组、命令面板与 9 套主题。",
+    text: "Mix update: tab groups, a command palette and 9 themes.",
     href: "/projects/mixbywebview2/",
     pinned: true,
   },
-  { date: "2026-10-27", text: "Selinga 加入 AI 视觉翻译，框选结果可直接交给大模型。", href: "/projects/selinga/" },
-  { date: "2026-10-06", text: "Andloading 首个版本发布。", href: "/projects/andloading/" },
-  { date: "2026-08-16", text: "Vimina 的 DSH 插件完成，26 个 GUI 工具接入模型。", href: "/projects/vimina-plugin/" },
+  { date: "2026-10-27", text: "Selinga adds AI vision translation for any selected region.", href: "/projects/selinga/" },
+  { date: "2026-10-06", text: "First release of Andloading.", href: "/projects/andloading/" },
+  { date: "2026-08-16", text: "The Vimina DSH plugin ships 26 GUI tools to the model.", href: "/projects/vimina-plugin/" },
 ];
 
 const days = Math.max(
@@ -60,12 +60,12 @@ const withOffline = projects.filter((p) => p.data.repo).length;
 const featuredCount = projects.filter((p) => p.data.featured).length;
 
 const stats = [
-  { icon: "folder", label: "项目", value: projects.length },
-  { icon: "layers", label: "分类", value: cats.size },
-  { icon: "code", label: "技术栈", value: langs.length },
-  { icon: "star", label: "精选", value: featuredCount },
-  { icon: "github", label: "开源", value: withOffline },
-  { icon: "clock", label: "运营", value: `${days} 天` },
+  { icon: "folder", label: "Projects", value: projects.length },
+  { icon: "layers", label: "Categories", value: cats.size },
+  { icon: "code", label: "Stacks", value: langs.length },
+  { icon: "star", label: "Featured", value: featuredCount },
+  { icon: "github", label: "Open source", value: withOffline },
+  { icon: "clock", label: "Uptime", value: `${days} days` },
 ];
 ---
 
@@ -84,7 +84,7 @@ const stats = [
   <CategoryBar
     home={{ href: "/", active: true }}
     items={[
-      { label: "全部项目", count: projects.length, href: "/projects" },
+      { label: "All projects", count: projects.length, href: "/projects" },
       ...[...cats.entries()].map(([c, n]) => ({
         label: c,
         count: n,
@@ -124,7 +124,7 @@ const stats = [
   </section>
 
   <a class="all-btn" href="/projects">
-    <span>查看全部 {projects.length} 个项目</span>
+    <span>View all {projects.length} projects</span>
     <span class="arrow"><Icon name="arrow" size={15} /></span>
   </a>
 </BaseLayout>
