@@ -7,7 +7,7 @@ interface Props {
   variant?: "home" | "page";
 }
 const { title, subtitle, variant = "home" } = Astro.props;
-// 有自定义横幅图时才用图，否则走 CSS 渐变（跟随色相）
+// Use the custom image when set, otherwise the hue-driven CSS gradient.
 const customImage = SITE.bannerImage;
 ---
 
@@ -54,7 +54,7 @@ const customImage = SITE.bannerImage;
   .banner-img {
     object-fit: cover;
   }
-  /* 三个色相相邻的柔和光斑，全部由 --hue 推导 */
+  /* Soft blobs derived from --hue; no image needed. */
   .banner-grad {
     background:
       radial-gradient(60% 110% at 18% 8%, oklch(0.85 0.11 var(--hue) / 0.85), transparent 70%),
@@ -70,7 +70,7 @@ const customImage = SITE.bannerImage;
       oklch(0.17 0.014 var(--hue));
   }
 
-  /* 遮罩跟着页面背景走（--banner-veil 是半透明的 --bg），深色模式无需另写一份 */
+  /* Fade follows the page background, so dark mode needs no override. */
   .banner-veil {
     position: absolute;
     inset: 0;
