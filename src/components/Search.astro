@@ -10,14 +10,14 @@ import Icon from "./Icon.astro";
       <input
         type="search"
         id="search-input"
-        placeholder="搜索项目、文章、技术栈…"
+        placeholder="Search projects, posts, stacks…"
         autocomplete="off"
         spellcheck="false"
       />
       <kbd>Esc</kbd>
     </div>
     <div class="results" id="search-results">
-      <p class="hint">输入关键字开始搜索</p>
+      <p class="hint">Type to start searching</p>
     </div>
   </div>
 </div>
@@ -41,7 +41,7 @@ import Icon from "./Icon.astro";
   function render(list: Item[], query: string) {
     if (!results) return;
     if (list.length === 0) {
-      results.innerHTML = `<p class="hint">没有找到与「${query}」相关的内容</p>`;
+      results.innerHTML = `<p class="hint">No results for "${query}"</p>`;
       return;
     }
     results.innerHTML = list
@@ -61,7 +61,7 @@ import Icon from "./Icon.astro";
   async function run(query: string) {
     const q = query.trim().toLowerCase();
     if (!q) {
-      if (results) results.innerHTML = '<p class="hint">输入关键字开始搜索</p>';
+      if (results) results.innerHTML = '<p class="hint">Type to start searching</p>';
       return;
     }
     const all = await load();
