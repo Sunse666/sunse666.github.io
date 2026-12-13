@@ -9,7 +9,7 @@ interface Props {
   category?: string;
   tags?: string[];
   pinned?: boolean;
-  /** 卡片右侧的装饰图区 */
+  /** Decorative gradient shown on the right of the card. */
   cover?: "green" | "blue" | "purple" | "amber";
 }
 const { title, description, href, date, category, tags = [], pinned, cover = "green" } = Astro.props;
