@@ -5,8 +5,8 @@
   <div class="backdrop" data-close></div>
   <div class="panel card">
     <div class="head">
-      <div class="card-title">外观</div>
-      <button type="button" class="x" data-close aria-label="关闭">
+      <div class="card-title">Appearance</div>
+      <button type="button" class="x" data-close aria-label="Close">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
@@ -14,31 +14,31 @@
     <div class="row-seg">
       <button type="button" data-mode="light" class="seg">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
-        浅色
+        Light
       </button>
       <button type="button" data-mode="dark" class="seg">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8z"/></svg>
-        深色
+        Dark
       </button>
     </div>
 
     <div class="hue">
       <div class="hue-label">
-        <span>主题色</span>
+        <span>Accent hue</span>
         <b id="hue-val">165</b>
       </div>
-      <input id="hue-slider" type="range" min="0" max="360" step="1" value="165" aria-label="主题色相" />
+      <input id="hue-slider" type="range" min="0" max="360" step="1" value="165" aria-label="Accent hue" />
       <div class="presets">
-        <button type="button" data-hue="140" style="--c:oklch(.7 .14 140)" aria-label="森绿"></button>
-        <button type="button" data-hue="165" style="--c:oklch(.7 .14 165)" aria-label="青绿"></button>
-        <button type="button" data-hue="200" style="--c:oklch(.7 .14 200)" aria-label="天蓝"></button>
-        <button type="button" data-hue="260" style="--c:oklch(.7 .14 260)" aria-label="紫罗兰"></button>
-        <button type="button" data-hue="320" style="--c:oklch(.7 .14 320)" aria-label="玫红"></button>
-        <button type="button" data-hue="20" style="--c:oklch(.7 .14 20)" aria-label="琥珀"></button>
+        <button type="button" data-hue="140" style="--c:oklch(.7 .14 140)" aria-label="Forest"></button>
+        <button type="button" data-hue="165" style="--c:oklch(.7 .14 165)" aria-label="Teal"></button>
+        <button type="button" data-hue="200" style="--c:oklch(.7 .14 200)" aria-label="Sky"></button>
+        <button type="button" data-hue="260" style="--c:oklch(.7 .14 260)" aria-label="Violet"></button>
+        <button type="button" data-hue="320" style="--c:oklch(.7 .14 320)" aria-label="Rose"></button>
+        <button type="button" data-hue="20" style="--c:oklch(.7 .14 20)" aria-label="Amber"></button>
       </div>
     </div>
 
-    <p class="tip">所有颜色都由色相推导，改一个值整套配色跟着变。</p>
+    <p class="tip">Every color is derived from the hue, so one value restyles the whole palette.</p>
   </div>
 </div>
 
