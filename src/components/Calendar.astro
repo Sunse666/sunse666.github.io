@@ -1,6 +1,6 @@
 ---
 interface Props {
-  /** 有内容的日子，格式 YYYY-MM-DD */
+  /** Days with content, formatted YYYY-MM-DD. */
   marks?: string[];
 }
 const { marks = [] } = Astro.props;
@@ -29,7 +29,7 @@ const { marks = [] } = Astro.props;
   const title = document.getElementById("cal-title");
 
   const today = new Date();
-  // 默认停在这个月；若本月没有任何标记，则停在最新有标记的那个月
+  // Open the current month, or the newest marked month when this one is empty.
   const nowKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`;
   const latest = [...marks].sort().pop();
   let view =
