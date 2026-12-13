@@ -1,11 +1,11 @@
 export const SITE = {
   title: "Sunse666",
-  subtitle: "Windows 桌面工具 · 系统级开发",
+  subtitle: "Windows desktop tools and systems work",
   description:
-    "写 Windows 桌面工具、系统级自动化，也做 Android 应用和一些底层库。这里是做过的东西的清单。",
+    "I build Windows desktop tools and systems automation, along with Android apps and lower-level libraries. This is the list of what I have shipped.",
   url: "https://sunse666.github.io",
   author: "Sunse666",
-  locale: "zh-CN",
+  locale: "en",
   avatar: "/avatar.png",
   ogImage: "/og.jpg",
   /** Banner image path (e.g. "/banner.jpg"); empty falls back to the hue gradient. */
@@ -18,11 +18,11 @@ export const SITE = {
 };
 
 export const NAV = [
-  { href: "/", label: "首页", icon: "home" },
-  { href: "/projects", label: "项目", icon: "folder" },
-  { href: "/blog", label: "文章", icon: "note" },
-  { href: "/archive", label: "归档", icon: "layers" },
-  { href: "/about", label: "关于", icon: "user" },
+  { href: "/", label: "Home", icon: "home" },
+  { href: "/projects", label: "Projects", icon: "folder" },
+  { href: "/blog", label: "Blog", icon: "note" },
+  { href: "/archive", label: "Archive", icon: "layers" },
+  { href: "/about", label: "About", icon: "user" },
 ];
 
 export const SOCIALS = [
@@ -33,9 +33,9 @@ export const SOCIALS = [
 ];
 
 export const ANNOUNCEMENT = {
-  title: "公告",
-  body: "这里是我的个人项目站，收录了 15 个开源项目：Windows 桌面工具、Android 应用、开发工具和底层库。大部分源码在 GitHub 上可以直接查看。",
-  link: { href: "/projects", label: "浏览全部项目" },
+  title: "Notice",
+  body: "This is my personal project site, collecting 15 open-source projects: Windows desktop tools, Android apps, developer tooling and core libraries. Most of the source is readable on GitHub.",
+  link: { href: "/projects", label: "Browse all projects" },
 };
 
 /** Sidebar player track; audio files live in public/music/. */
