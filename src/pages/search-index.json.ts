@@ -6,14 +6,14 @@ export async function GET() {
 
   const index = [
     ...projects.map((p) => ({
-      type: "项目",
+      type: "Project",
       title: p.data.title,
       desc: p.data.summary,
       href: `/projects/${p.id}/`,
       keywords: [p.data.category, p.data.lang, ...p.data.summary.split(/\s+/)].join(" "),
     })),
     ...posts.map((p) => ({
-      type: "文章",
+      type: "Post",
       title: p.data.title,
       desc: p.data.description,
       href: `/blog/${p.id}/`,
