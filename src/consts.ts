@@ -8,9 +8,9 @@ export const SITE = {
   locale: "zh-CN",
   avatar: "/avatar.png",
   ogImage: "/og.jpg",
-  /** 想用自己的横幅图就填路径（如 "/banner.jpg"），留空则用跟随色相的 CSS 渐变 */
+  /** Banner image path (e.g. "/banner.jpg"); empty falls back to the hue gradient. */
   bannerImage: "",
-  /** 建站时间 */
+  /** Site launch date, used for the uptime stat. */
   since: "2026-05-01",
   version: "v1.0.0",
   buildPlatform: "GitHub Pages",
@@ -27,7 +27,7 @@ export const NAV = [
 
 export const SOCIALS = [
   { href: "https://github.com/Sunse666", label: "GitHub", icon: "github" },
-  // 想公开邮箱就取消下面这行注释并改成真实地址
+  // Uncomment to expose a public email address.
   // { href: "mailto:you@example.com", label: "Email", icon: "mail" },
   { href: "/rss.xml", label: "RSS", icon: "rss" },
 ];
@@ -38,7 +38,7 @@ export const ANNOUNCEMENT = {
   link: { href: "/projects", label: "浏览全部项目" },
 };
 
-/** 侧栏音乐播放器曲目，音频文件放在 public/music/ */
+/** Sidebar player track; audio files live in public/music/. */
 export const MUSIC = {
   title: "Ambient No.1",
   artist: "Sunse666",
