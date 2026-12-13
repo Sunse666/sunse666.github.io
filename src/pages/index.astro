@@ -15,7 +15,7 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
 const cats = new Map<string, number>();
 for (const p of projects) cats.set(p.data.category, (cats.get(p.data.category) ?? 0) + 1);
 
-// 首页列表：项目 + 文章混排，置顶的排前面
+// Home list: featured projects first.
 const featured = projects.filter((p) => p.data.featured);
 
 const covers = ["green", "blue", "purple", "amber"] as const;
