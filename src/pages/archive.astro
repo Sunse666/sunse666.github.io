@@ -8,7 +8,7 @@ const projects = await getCollection("projects");
 const posts = (await getCollection("blog", ({ data }) => !data.draft));
 
 type Entry = {
-  kind: "项目" | "文章";
+  kind: "Project" | "Post";
   title: string;
   desc: string;
   href: string;
@@ -20,7 +20,7 @@ const fmt = (d: Date) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.
 
 const entries: Entry[] = [
   ...projects.map((p) => ({
-    kind: "项目" as const,
+    kind: "Project" as const,
     title: p.data.title,
     desc: p.data.summary,
     href: `/projects/${p.id}/`,
@@ -28,7 +28,7 @@ const entries: Entry[] = [
     tags: [p.data.category, ...p.data.lang.split(" / ")],
   })),
   ...posts.map((p) => ({
-    kind: "文章" as const,
+    kind: "Post" as const,
     title: p.data.title,
     desc: p.data.description,
     href: `/blog/${p.id}/`,
@@ -54,10 +54,10 @@ const maxCount = top10[0]?.[1] ?? 1;
 ---
 
 <BaseLayout
-  title="归档"
+  title="Archive"
   active="/archive"
-  bannerTitle="归档"
-  bannerSubtitle={`${entries.length} 条内容，${topTags.length} 个标签`}
+  bannerTitle="Archive"
+  bannerSubtitle={`${entries.length} entries across ${topTags.length} tags`}
   profileStats={{ projects: projects.length, posts: posts.length }}
   categories={facets.categories}
   tags={facets.tags}
@@ -79,7 +79,7 @@ const maxCount = top10[0]?.[1] ?? 1;
         <li>
           <span class="no">{i + 1}</span>
           <span class="name">#{t}</span>
-          <span class="num">{n} 项</span>
+          <span class="num">{n} items</span>
           <span class="track"><i style={`width:${(n / maxCount) * 100}%`}></i></span>
         </li>
       ))}
@@ -94,7 +94,7 @@ const maxCount = top10[0]?.[1] ?? 1;
           <li>
             <time>{fmt(e.date)}</time>
             <a href={e.href}>
-              <span class="kind" class:list={[{ article: e.kind === "文章" }]}>{e.kind}</span>
+              <span class="kind" class:list={[{ article: e.kind === "Post" }]}>{e.kind}</span>
               <strong>{e.title}</strong>
               <p>{e.desc}</p>
             </a>
