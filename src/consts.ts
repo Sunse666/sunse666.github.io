@@ -1,11 +1,9 @@
+/** Locale independent site facts; all copy lives in src/i18n/ui.ts. */
 export const SITE = {
   title: "Sunse666",
-  subtitle: "Windows desktop tools and systems work",
-  description:
-    "I build Windows desktop tools and systems automation, along with Android apps and lower-level libraries. This is the list of what I have shipped.",
   url: "https://sunse666.github.io",
   author: "Sunse666",
-  locale: "en",
+  locale: "zh-CN",
   avatar: "/avatar.png",
   ogImage: "/og.jpg",
   /** Banner image path (e.g. "/banner.jpg"); empty falls back to the hue gradient. */
@@ -17,14 +15,6 @@ export const SITE = {
   license: "CC BY-NC-SA 4.0",
 };
 
-export const NAV = [
-  { href: "/", label: "Home", icon: "home" },
-  { href: "/projects", label: "Projects", icon: "folder" },
-  { href: "/blog", label: "Blog", icon: "note" },
-  { href: "/archive", label: "Archive", icon: "layers" },
-  { href: "/about", label: "About", icon: "user" },
-];
-
 export const SOCIALS = [
   { href: "https://github.com/Sunse666", label: "GitHub", icon: "github" },
   // Uncomment to expose a public email address.
@@ -32,10 +22,9 @@ export const SOCIALS = [
   { href: "/rss.xml", label: "RSS", icon: "rss" },
 ];
 
+/** Announcement copy lives in src/i18n/ui.ts; only the target is shared. */
 export const ANNOUNCEMENT = {
-  title: "Notice",
-  body: "This is my personal project site, collecting 15 open-source projects: Windows desktop tools, Android apps, developer tooling and core libraries. Most of the source is readable on GitHub.",
-  link: { href: "/projects", label: "Browse all projects" },
+  href: "/projects",
 };
 
 /** Sidebar player track; audio files live in public/music/. */
