@@ -20,7 +20,7 @@ const { title, description, href, date, category, tags = [], pinned, cover = "gr
     <h2 class="title">{title}</h2>
 
     <div class="meta">
-      {pinned && <span class="chip pin"><Icon name="star" size={12} />置顶</span>}
+      {pinned && <span class="chip pin"><Icon name="star" size={12} />Pinned</span>}
       {date && <span class="chip"><Icon name="calendar" size={12} />{date}</span>}
       {category && <span class="chip"><Icon name="note" size={12} />{category}</span>}
     </div>
