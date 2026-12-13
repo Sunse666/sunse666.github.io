@@ -31,7 +31,7 @@ shows WebView2's real loading state, which is more honest than most wrapper brow
 ## Personalization
 
 Nine color presets combined with corner radius and font size, previewed live and importable or
-exportable. In-page translation replaces the body text in place from the "文" button in the toolbar,
-and a second click restores it. The interface is bilingual.
+exportable. In-page translation replaces the body text in place from the translate glyph in the
+toolbar, and a second click restores it. The interface is bilingual.
 
 It can register itself as the default browser, and supports configuration backup and restore.
