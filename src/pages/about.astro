@@ -17,9 +17,9 @@ const facets = await projectFacets();
 ---
 
 <BaseLayout
-  title="关于"
+  title="About"
   active="/about"
-  bannerTitle="关于"
+  bannerTitle="About"
   bannerSubtitle={SITE.subtitle}
   profileStats={{ projects: all.length, posts: 0 }}
   categories={facets.categories}
@@ -30,29 +30,32 @@ const facets = await projectFacets();
   <article class="card detail">
     <div class="prose">
       <p>
-        我是 {SITE.author}。主要方向是 Windows 桌面开发——窗口管理、启动器、输入法、
-        界面自动化这一类贴着系统走的东西，同时也做 Android 应用和一些底层库。
+        I'm {SITE.author}. My main focus is Windows desktop development: window management,
+        launchers, input methods and UI automation, the kind of work that sits close to the
+        system. I also build Android apps and a few lower-level libraries.
       </p>
       <p>
-        偏好原生实现。<strong>能不用 WebView 就不用</strong>，能不为一个小功能引入一整套框架就不引入。
-        这不是教条，是因为这类工具对启动速度、常驻内存和系统集成度的要求，往往比界面的可塑性更重要。
-        Quera 用 WPF 手写而不是套浏览器，Dwalia 直接操作 Win32 的窗口句柄，CjForm 更是把控件全部自绘——
-        都是同一个判断。
+        I prefer native implementations. <strong>Avoid WebView when I can</strong>, and avoid pulling
+        in a whole framework for one small feature. This isn't dogma: for these tools, cold start
+        time, resident memory and system integration usually matter more than a flexible UI.
+        Quera is hand-written in WPF instead of wrapped in a browser, Dwalia drives Win32 window
+        handles directly, and CjForm custom-draws every control. Same judgment each time.
       </p>
       <p>
-        另一条线是<strong>给 AI 做工具</strong>。Vimina 把 Windows 的控件树转成结构化文本，
-        让模型不需要视觉模型也能操作 GUI；Selinga 把 OCR 和大模型接在屏幕任意一个矩形上。
-        这类项目的共同点是：把一个原本需要人眼和鼠标的操作，变成一条可编程的调用。
+        The other thread is <strong>building tools for AI</strong>. Vimina turns the Windows control
+        tree into structured text so a model can drive a GUI without a vision model; Selinga attaches
+        OCR and an LLM to any rectangle on screen. What these share is turning an operation that
+        needed eyes and a mouse into a programmable call.
       </p>
       <p>
-        还有一个持续很久的兴趣是输入法。Sprime 是基于 Rime 的 Android 输入法，
-        四码方案在手机上一直缺一个好用的前端。
+        One long-running interest is input methods. Sprime is a Rime-based Android IME;
+        four-code schemes have never had a good phone frontend.
       </p>
     </div>
   </article>
 
   <section class="card block">
-    <div class="card-title">技术分布</div>
+    <div class="card-title">Stack breakdown</div>
     <div class="bars">
       {topLangs.map(([l, n]) => (
         <div class="bar-row">
@@ -70,7 +73,7 @@ const facets = await projectFacets();
   </section>
 
   <section class="card block">
-    <div class="card-title">联系</div>
+    <div class="card-title">Contact</div>
     <div class="links">
       {SOCIALS.map((s) => (
         <a href={s.href} rel={s.href.startsWith("http") ? "noopener" : undefined}>
