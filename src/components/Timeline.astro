@@ -14,13 +14,13 @@ const { items } = Astro.props;
 ---
 
 <div class="tl card">
-  <div class="card-title">最新动态</div>
+  <div class="card-title">Latest activity</div>
   <ul>
     {items.map((it) => (
       <li>
         <div class="head">
           <span class="date"><Icon name="clock" size={12} />{it.date}</span>
-          {it.pinned && <em class="pin">置顶</em>}
+          {it.pinned && <em class="pin">Pinned</em>}
         </div>
         {it.href ? <a class="text" href={it.href}>{it.text}</a> : <p class="text">{it.text}</p>}
       </li>
