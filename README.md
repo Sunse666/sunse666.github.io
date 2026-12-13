@@ -1,6 +1,7 @@
 # Sunse666 personal site
 
 A three-column project showcase in the Firefly style. Static Astro site deployed to `sunse666.github.io`.
+Chinese is served at the root, English under `/en/`.
 
 ## Development
 
@@ -9,55 +10,47 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # output in dist/
 npm run preview  # preview the build
+npm run check    # astro check + typescript
 ```
 
-## Features
+## Internationalization
 
-**Navigation**: Home / Projects / Blog / Archive / About, plus search (`Ctrl+K`), GitHub, RSS and a light/dark switch in the top right.
+The site is bilingual. Chinese lives at `/`, English at `/en/`.
 
-**Left column**: profile card (counts + socials), dismissible announcement, music player, category card, tag cloud (collapses past 12).
+- `src/i18n/ui.ts` holds every UI string for both locales plus the locale list.
+- `src/i18n/utils.ts` exposes `getLangFromUrl`, `useTranslations` and `localePath`.
+- `src/views/*.astro` are locale-agnostic page bodies; each route file in `src/pages` only picks a `lang`.
+- `src/pages/en/` mirrors the Chinese route tree one level down.
 
-**Right column**: latest activity timeline, site stats, site info, calendar (month paging, marks days with content).
+Adding a string means adding the key to both tables in `ui.ts`; missing keys fall back to the key name.
 
-**Content**: large project cards (date / category / summary / tags / gradient block), category filter bar, `?q=` keyword filtering, archive page (all tags + top 10 bar chart + yearly timeline), previous/next links on detail pages, back to top.
+**Article content is not translated.** Project markdown under `src/content/projects/` stays in Chinese;
+only the interface, chrome and navigation switch language. Category names get an English label via the
+`CATEGORY_EN` map in `src/utils/facets.ts`.
 
-**Detail pages**: projects with an `embed` URL render an iframe demo with a mock window bar and an "open in new tab" escape hatch.
+### Adding an English post
 
-### Layout notes
-
-The side columns are **not sticky**. When the cards are taller than the viewport, `position: sticky`
-pins the lower half off screen and looks truncated, so each column scrolls with the page.
-Below 860px the layout collapses to a single column.
+Put the file under `src/content/blog/en/`. The first path segment selects the locale and is stripped
+from the URL, so `en/hello.md` is served at `/en/blog/hello/`.
 
 ## Structure
 
 ```
 src/
-├─ consts.ts                    site metadata, nav, socials, announcement, music
+├─ consts.ts                    site metadata, socials, announcement, music
 ├─ content.config.ts            content collection schemas
-├─ components/
-│  ├─ Navbar.astro              glass navigation bar with search trigger
-│  ├─ Banner.astro              header banner (gradient or custom image)
-│  ├─ ProfileCard.astro         left: avatar card
-│  ├─ Announcement.astro        left: dismissible notice
-│  ├─ MusicPlayer.astro         left: audio player
-│  ├─ CategoryCard.astro        left: category list
-│  ├─ TagCloud.astro            left: tag cloud
-│  ├─ Timeline.astro            right: latest activity
-│  ├─ SiteStats.astro           right: site statistics
-│  ├─ SiteInfo.astro            right: build metadata
-│  ├─ Calendar.astro            right: month calendar
-│  ├─ CategoryBar.astro         category filter bar
-│  ├─ PostCard.astro            large card (text left, gradient right)
-│  ├─ Search.astro              Cmd/Ctrl+K search overlay
-│  ├─ ThemePanel.astro          appearance panel
-│  ├─ BackToTop.astro           scroll-to-top button
-│  └─ Icon.astro                inline SVG icon set
+├─ i18n/
+│  ├─ ui.ts                     locale list and every UI string
+│  ├─ utils.ts                  translation and path helpers
+│  └─ content.ts                locale aware content queries
+├─ data/timeline.ts             hand-maintained activity feed
+├─ views/                       shared page bodies, one per route
+├─ components/                  navbar, banner, sidebar cards, search, theme panel
 ├─ layouts/BaseLayout.astro     three-column shell
-├─ pages/                       home, projects, blog, archive, about, 404, rss, search index
+├─ pages/                       zh routes at the root, en routes under /en
 ├─ content/projects/            one markdown file per project
 ├─ content/blog/                blog posts
-├─ utils/                       shared facet and reading-time helpers
+├─ utils/                       facet aggregation and reading time
 └─ styles/global.css            design tokens
 ```
 
@@ -76,8 +69,6 @@ Choices are stored in localStorage. Light is the default; the site does not foll
 
 **To change the default hue**: edit `:root { --hue: 165; }` in `src/styles/global.css`.
 
-**Lightness baselines** (values taken from Firefly):
-
 | Token | Light | Dark |
 |---|---|---|
 | `--bg` | `oklch(.95 .01)` | `oklch(.16 .014)` |
@@ -93,35 +84,28 @@ Choices are stored in localStorage. Light is the default; the site does not foll
 
 ## Adding a project
 
-Create a markdown file in `src/content/projects/`; the filename becomes the URL:
+Create a markdown file in `src/content/projects/`; the filename becomes the URL and the same file
+feeds both locales.
 
 ```markdown
 ---
 title: Quera
 summary: One line describing what it is; used by lists and cards
 lang: C# / .NET 8 WPF
-category: Windows desktop      # free-form; new categories appear in the filter bar
+category: Windows 桌面        # free-form; new categories appear in the filter bar
 repo: https://github.com/Sunse666/Quera
-demo: https://example.com      # optional
-embed: https://example.com     # optional; renders an iframe on the detail page
-featured: true                 # true pins it to the home page
+demo: https://example.com     # optional
+embed: https://example.com    # optional; renders an iframe on the detail page
+featured: true                # true pins it to the home page
 order: 1
 updated: 2026-06-09
 ---
 ```
 
-## Statistics
-
-The sidebar "site stats" card is built from the `stats` array in `src/pages/index.astro`
-using real data: project count, category count, stack count, featured count, open-source count
-and days since launch. Uptime is derived from `SITE.since` in `src/consts.ts`.
-
-The activity timeline is a hand-written `timeline` array in `index.astro` — **it needs manual upkeep**,
-because a static site cannot aggregate GitHub activity on its own.
-
 ## Search
 
-`/search-index.json` is generated at build time and scored client side by title, summary and keywords.
+`/search-index.json` is generated at build time and contains entries for both locales; the client
+filters by the current page language and scores by title, summary and keywords.
 Open it with `Ctrl+K` (`⌘K` on Mac) or the search button in the navbar.
 
 ## Deployment
@@ -129,21 +113,8 @@ Open it with `Ctrl+K` (`⌘K` on Mac) or the search button in the navbar.
 Pushing to `main` triggers `.github/workflows/deploy.yml`. On first setup choose
 **Settings → Pages → Source → GitHub Actions**.
 
-### Bundle size
-
-About 846 KB. Mostly 21 HTML files (676 KB total), 31 KB of CSS, a 71 KB avatar,
-21 KB of audio and a 38 KB OG image.
-
-The audio was converted from WAV (388 KB) to MP3 (21 KB), and the avatar was resized from
-400px to 200px (200 KB → 71 KB).
-
-### Launch checklist
-
-The domain already points at `https://sunse666.github.io` in all three places that matter:
-`site` in `astro.config.mjs`, `SITE.url` in `src/consts.ts`, and the sitemap URL in `public/robots.txt`.
-Change them together if the domain moves, or canonical URLs, RSS and the sitemap will drift.
-
-The email entry in `SOCIALS` is commented out; uncomment it and fill in a real address when you want it public.
+Feeds: `/rss.xml` for Chinese, `/en/rss.xml` for English. Both are also linked from the layout as
+`hreflang` alternates.
 
 ### Type checking
 
@@ -155,6 +126,5 @@ needs `@emnapi/runtime` 2.x, but sharp pulls 1.x. Without the pin, `astro check`
 ## Notes
 
 - Astro is pinned to 6.x (local Node is 22.20.0; Astro 7 requires >= 22.23.4)
-- The colored block on each card is a CSS gradient, not an image. To use a project screenshot,
-  change `.cover` in `src/components/PostCard.astro` and put the image in `src/assets/`
+- The colored block on each card is a CSS gradient, not an image
 - Responsive: the right column collapses below 1200px, single column below 860px
