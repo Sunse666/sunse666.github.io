@@ -10,7 +10,7 @@ const rest = tags.slice(shown.length);
 ---
 
 <div class="tags card" id="tagcloud">
-  <div class="card-title">标签</div>
+  <div class="card-title">Tags</div>
   <div class="cloud">
     {shown.map((t) => (
       <a href={t.href} class="tag">
@@ -31,7 +31,7 @@ const rest = tags.slice(shown.length);
   </div>
   {rest.length > 0 && (
     <button type="button" class="more" data-more aria-expanded="false">
-      展开全部 <span>+{rest.length}</span>
+      Show all <span>+{rest.length}</span>
     </button>
   )}
 </div>
@@ -47,7 +47,7 @@ const rest = tags.slice(shown.length);
     const expanded = extra.hidden;
     extra.hidden = !expanded;
     btn.setAttribute("aria-expanded", String(expanded));
-    btn.textContent = expanded ? "收起" : "展开全部";
+    btn.textContent = expanded ? "Show less" : "Show all";
     if (!expanded) {
       const span = document.createElement("span");
       span.textContent = "+" + total;
