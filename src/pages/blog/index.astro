@@ -18,10 +18,10 @@ const facets = await projectFacets();
 ---
 
 <BaseLayout
-  title="文章"
+  title="Blog"
   active="/blog"
-  bannerTitle="文章"
-  bannerSubtitle={posts.length > 0 ? `${posts.length} 篇` : "偶尔写一些实现细节"}
+  bannerTitle="Blog"
+  bannerSubtitle={posts.length > 0 ? `${posts.length} posts` : "Occasional implementation notes"}
   profileStats={{ projects: facets.total, posts: posts.length }}
   categories={facets.categories}
   tags={facets.tags}
@@ -31,7 +31,7 @@ const facets = await projectFacets();
   <CategoryBar
     home={{ href: "/" }}
     items={[
-      { label: "全部", count: posts.length, href: "/blog", active: true },
+      { label: "All", count: posts.length, href: "/blog", active: true },
       ...[...tagCount.entries()].map(([t, n]) => ({ label: t, count: n, href: `#${encodeURIComponent(t)}` })),
     ]}
   />
@@ -44,7 +44,7 @@ const facets = await projectFacets();
           description={p.data.description}
           href={`/blog/${p.id}/`}
           date={formatDate(p.data.pubDate)}
-          category={p.data.tags[0] ?? "随笔"}
+          category={p.data.tags[0] ?? "Notes"}
           tags={p.data.tags}
           cover={covers[i % covers.length]}
         />
@@ -52,9 +52,9 @@ const facets = await projectFacets();
     </section>
   ) : (
     <div class="empty card">
-      <h2>还没有文章</h2>
-      <p>目前这个站主要用来放项目。等有想写的东西，会出现在这里。</p>
-      <a class="btn" href="/projects">先看看项目 →</a>
+      <h2>No posts yet</h2>
+      <p>This site is mostly a project showcase. Anything worth writing will show up here.</p>
+      <a class="btn" href="/projects">Browse projects →</a>
     </div>
   )}
 </BaseLayout>
