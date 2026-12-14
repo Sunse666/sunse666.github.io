@@ -9,7 +9,7 @@ order: 12
 updated: 2026-10-27
 ---
 
-[Selinga](/projects/selinga/) 的分支，截图、OCR、翻译和覆盖层全部同源，改的是**触发路径**。
+[Selinga](../selinga/) 的分支，截图、OCR、翻译和覆盖层全部同源，改的是**触发路径**。
 
 ## 为什么要拆开
 

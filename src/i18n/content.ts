@@ -1,13 +1,6 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { defaultLang, type Lang } from "./ui";
 
-/** Projects are language-neutral; the body may link to other project URLs. */
-export function localizeBody(body: string | undefined, lang: Lang): string {
-  if (!body) return "";
-  if (lang === defaultLang) return body;
-  return body.replace(/\]\(\/projects\/([^/)#]+)\/?\)/g, `](/projects/${lang}/$1/)`);
-}
-
 /** Blog posts live under locale folders when a translation exists. */
 export function postLang(id: string): Lang {
   const [first] = id.split("/");
@@ -26,8 +19,6 @@ export async function getPosts(lang: Lang) {
     .filter((p) => postLang(p.id) === lang)
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
-
-export type Post = CollectionEntry<"blog">;
 
 /** Project title for a locale, falling back to the Chinese original. */
 export function projectTitle(project: CollectionEntry<"projects">, lang: Lang): string {

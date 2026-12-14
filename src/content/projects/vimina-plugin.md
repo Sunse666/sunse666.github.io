@@ -9,7 +9,7 @@ order: 13
 updated: 2026-08-16
 ---
 
-[Vimina](/projects/vimina/) 的宿主插件。通过 stdio 驱动 `Vimina.exe serve` 的常驻服务，
+[Vimina](../vimina/) 的宿主插件。通过 stdio 驱动 `Vimina.exe serve` 的常驻服务，
 把行分隔 JSON-RPC 的每个方法映射成 `ctx.tools` 上的一个工具。
 
 ## 工具分类
