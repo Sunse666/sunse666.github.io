@@ -4,7 +4,15 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   // Root-path site, so no base. Keep in sync with SITE.url in src/consts.ts.
   site: "https://sunse666.github.io",
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      i18n: {
+        // Chinese is served at the root, English under /en/.
+        defaultLocale: "zh",
+        locales: { zh: "zh-CN", en: "en" },
+      },
+    }),
+  ],
   markdown: {
     shikiConfig: {
       themes: { light: "github-light", dark: "github-dark-default" },
