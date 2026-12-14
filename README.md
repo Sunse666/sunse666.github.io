@@ -24,9 +24,9 @@ The site is bilingual. Chinese lives at `/`, English at `/en/`.
 
 Adding a string means adding the key to both tables in `ui.ts`; missing keys fall back to the key name.
 
-**Article content is not translated.** Project markdown under `src/content/projects/` stays in Chinese;
-only the interface, chrome and navigation switch language. Category names get an English label from the
-`CATEGORY_KEY` map in `src/utils/facets.ts`, resolved against the same dictionary.
+**Article bodies are not translated.** Project markdown under `src/content/projects/` keeps its Chinese
+body, but each file carries `titleEn` and `summaryEn` so lists, cards and metadata read in English on
+`/en/`. Category names get an English label from the `CATEGORY_KEY` map in `src/utils/facets.ts`.
 
 ### Adding an English post
 
@@ -91,6 +91,8 @@ feeds both locales.
 ---
 title: Quera
 summary: One line describing what it is; used by lists and cards
+titleEn: Quera                        # optional; shown on /en pages
+summaryEn: One line in English        # optional; falls back to summary
 lang: C# / .NET 8 WPF
 category: Windows 桌面        # raw category; new ones appear in the filter bar
 repo: https://github.com/Sunse666/Quera
