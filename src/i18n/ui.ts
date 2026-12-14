@@ -20,7 +20,6 @@ const zh = {
   "nav.about": "关于",
   "nav.search": "搜索",
   "nav.appearance": "外观设置",
-  "nav.switch": "切换语言",
 
   "footer.built": "用 Astro 构建 · 托管于 GitHub Pages",
 
@@ -158,7 +157,6 @@ const en: Record<keyof typeof zh, string> = {
   "nav.about": "About",
   "nav.search": "Search",
   "nav.appearance": "Appearance",
-  "nav.switch": "Switch language",
 
   "footer.built": "Built with Astro · Hosted on GitHub Pages",
 
