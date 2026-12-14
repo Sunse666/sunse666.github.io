@@ -18,7 +18,7 @@ npm run check    # astro check + typescript
 The site is bilingual. Chinese lives at `/`, English at `/en/`.
 
 - `src/i18n/ui.ts` holds every UI string for both locales plus the locale list.
-- `src/i18n/utils.ts` exposes `getLangFromUrl`, `useTranslations` and `localePath`.
+- `src/i18n/utils.ts` exposes `useTranslations` and `localePath`.
 - `src/views/*.astro` are locale-agnostic page bodies; each route file in `src/pages` only picks a `lang`.
 - `src/pages/en/` mirrors the Chinese route tree one level down.
 
