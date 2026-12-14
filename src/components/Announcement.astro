@@ -1,18 +1,22 @@
 ---
+import { getCollection } from "astro:content";
 import { ANNOUNCEMENT } from "../consts";
 import type { Lang } from "../i18n/ui";
 import { localePath, useTranslations } from "../i18n/utils";
 
 interface Props {
   lang: Lang;
+  /** Project count shown in the notice copy. */
+  projects?: number;
 }
-const { lang } = Astro.props;
+const { lang, projects } = Astro.props;
 const t = useTranslations(lang);
+const total = projects ?? (await getCollection("projects")).length;
 ---
 
 <div class="ann card" id="announcement">
   <div class="card-title">{t("card.notice")}</div>
-  <p class="body">{t("notice.body")}</p>
+  <p class="body">{t("notice.body", { count: total })}</p>
   <div class="foot">
     <a href={localePath(ANNOUNCEMENT.href, lang)}>{t("notice.link")}</a>
     <button type="button" aria-label={t("action.dismiss")} data-close>
