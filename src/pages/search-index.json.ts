@@ -1,6 +1,7 @@
 import { getCollection } from "astro:content";
 import { ui } from "../i18n/ui";
 import { postSlug, postLang } from "../i18n/content";
+import { categoryLabel } from "../utils/facets";
 
 /** One index per locale so the client search can link to the right tree. */
 export async function GET() {
@@ -24,12 +25,10 @@ export async function GET() {
       desc: p.data.summaryEn ?? p.data.summary,
       href: `/en/projects/${p.id}/`,
       keywords: [
-        p.data.category,
+        categoryLabel(p.data.category, "en"),
         p.data.lang,
         p.data.titleEn ?? p.data.title,
         p.data.summaryEn ?? p.data.summary,
-        p.data.title,
-        p.data.summary,
       ].join(" "),
       lang: "en",
     })),
