@@ -4,6 +4,7 @@ export const SITE = {
   url: "https://sunse666.github.io",
   author: "Sunse666",
   avatar: "/avatar.png",
+  ogImage: "/og.jpg",
   /** Banner image path (e.g. "/banner.jpg"); empty falls back to the hue gradient. */
   bannerImage: "",
   /** Site launch date, used for the uptime stat. */
