@@ -115,8 +115,9 @@ Open it with `Ctrl+K` (`⌘K` on Mac) or the search button in the navbar.
 Pushing to `main` triggers `.github/workflows/deploy.yml`. On first setup choose
 **Settings → Pages → Source → GitHub Actions**.
 
-Feeds: `/rss.xml` for Chinese, `/en/rss.xml` for English. Both are also linked from the layout as
-`hreflang` alternates.
+Feeds: `/rss.xml` for Chinese, `/en/rss.xml` for English. Every page carries `hreflang` alternates,
+and the sitemap repeats them as `xhtml:link` entries via the `i18n` option in `astro.config.mjs`
+(`zh` at the root as the default locale, `en` under `/en/`).
 
 ### Type checking
 
