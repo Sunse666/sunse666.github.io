@@ -1,7 +1,6 @@
 ---
 title: JXAU OJ 移动端
 summary: 江西农业大学 OJ 的原生 Android 客户端。纯 Kotlin + Compose，自带代码编辑器。
-titleEn: JXAU OJ Mobile
 summaryEn: A native Android client for the JXAU online judge. Pure Kotlin and Compose, with a built-in code editor.
 lang: Kotlin / Jetpack Compose
 category: Android
