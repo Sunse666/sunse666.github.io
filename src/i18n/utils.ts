@@ -1,11 +1,4 @@
-import { defaultLang, languages, ui, type Lang } from "./ui";
-
-/** Read the locale from the URL, falling back to the default. */
-export function getLangFromUrl(url: URL): Lang {
-  const [, first] = url.pathname.split("/");
-  if (first && first in languages) return first as Lang;
-  return defaultLang;
-}
+import { defaultLang, ui, type Lang } from "./ui";
 
 /** Build a translator for one locale. Placeholders look like {count}. */
 export function useTranslations(lang: Lang) {

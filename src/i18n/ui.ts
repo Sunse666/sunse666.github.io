@@ -106,7 +106,6 @@ const zh = {
   "blog.emptyAction": "先看看项目 →",
   "blog.older": "更早",
   "blog.newer": "更新",
-  "blog.readingTime": "{minutes} 分钟",
 
   "archive.title": "归档",
   "archive.subtitle": "{count} 条内容，{tags} 个标签",
@@ -245,7 +244,6 @@ const en: Record<keyof typeof zh, string> = {
   "blog.emptyAction": "Browse projects →",
   "blog.older": "Older",
   "blog.newer": "Newer",
-  "blog.readingTime": "{minutes} min",
 
   "archive.title": "Archive",
   "archive.subtitle": "{count} entries across {tags} tags",
