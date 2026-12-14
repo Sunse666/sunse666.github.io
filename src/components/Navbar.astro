@@ -64,7 +64,7 @@ const otherHref = other === "zh" ? path : `/en${path}`;
       <a class="icon-btn" href="https://github.com/Sunse666" target="_blank" rel="noopener" aria-label="GitHub">
         <Icon name="github" size={16} />
       </a>
-      <a class="icon-btn" href="/rss.xml" aria-label="RSS">
+      <a class="icon-btn" href={localePath("/rss.xml", lang)} aria-label="RSS">
         <Icon name="rss" size={16} />
       </a>
       <button class="icon-btn" type="button" id="theme-open" aria-label={t("nav.appearance")}>
