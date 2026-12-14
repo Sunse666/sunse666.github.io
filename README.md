@@ -91,7 +91,7 @@ feeds both locales.
 ---
 title: Quera
 summary: One line describing what it is; used by lists and cards
-titleEn: Quera                        # optional; shown on /en pages
+titleEn: Quera                        # optional; only when the name itself is translated
 summaryEn: One line in English        # optional; falls back to summary
 lang: C# / .NET 8 WPF
 category: Windows 桌面        # raw category; new ones appear in the filter bar
