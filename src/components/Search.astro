@@ -45,6 +45,9 @@ const t = useTranslations(lang);
   const currentLang = document.documentElement.lang.startsWith("en") ? "en" : "zh";
   const empty = results?.dataset.empty ?? "No results found";
 
+  const escapeHtml = (value: string) =>
+    value.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch] as string);
+
   type Item = { type: string; title: string; desc: string; href: string; keywords: string; lang: string };
   let data: Item[] | null = null;
 
@@ -58,17 +61,17 @@ const t = useTranslations(lang);
   function render(list: Item[], query: string) {
     if (!results) return;
     if (list.length === 0) {
-      results.innerHTML = `<p class="hint">${empty}: "${query}"</p>`;
+      results.innerHTML = `<p class="hint">${empty}: "${escapeHtml(query)}"</p>`;
       return;
     }
     results.innerHTML = list
       .map(
         (it) => `
-      <a class="hit" href="${it.href}">
-        <span class="type">${it.type}</span>
+      <a class="hit" href="${escapeHtml(it.href)}">
+        <span class="type">${escapeHtml(it.type)}</span>
         <div class="hit-body">
-          <strong>${it.title}</strong>
-          <p>${it.desc}</p>
+          <strong>${escapeHtml(it.title)}</strong>
+          <p>${escapeHtml(it.desc)}</p>
         </div>
       </a>`
       )
