@@ -14,6 +14,7 @@ import Calendar from "../components/Calendar.astro";
 import Search from "../components/Search.astro";
 import ThemePanel from "../components/ThemePanel.astro";
 import BackToTop from "../components/BackToTop.astro";
+import Toc from "../components/Toc.astro";
 import { SITE } from "../consts";
 import type { Lang } from "../i18n/ui";
 import { localePath, useTranslations } from "../i18n/utils";
@@ -36,6 +37,8 @@ interface Props {
   /** Toggle the left sidebar. */
   sidebar?: boolean;
   rightbar?: boolean;
+  /** Markdown headings for the in-page table of contents. */
+  headings?: { depth: number; slug: string; text: string }[];
 }
 
 const {
@@ -54,6 +57,7 @@ const {
   calendarMarks = [],
   sidebar = true,
   rightbar = true,
+  headings = [],
 } = Astro.props;
 
 const t = useTranslations(lang);
@@ -146,12 +150,13 @@ const rssHref = localePath("/rss.xml", lang);
         <slot />
       </main>
 
-      {rightbar && (
+      {(rightbar || headings.length > 0) && (
         <div class="col-right">
-          {timeline.length > 0 && <Timeline items={timeline} lang={lang} />}
-          {stats.length > 0 && <SiteStats stats={stats} lang={lang} />}
-          <SiteInfo lang={lang} />
-          <Calendar marks={calendarMarks} lang={lang} />
+          {headings.length > 0 && <Toc headings={headings} lang={lang} />}
+          {rightbar && timeline.length > 0 && <Timeline items={timeline} lang={lang} />}
+          {rightbar && stats.length > 0 && <SiteStats stats={stats} lang={lang} />}
+          {rightbar && <SiteInfo lang={lang} />}
+          {rightbar && <Calendar marks={calendarMarks} lang={lang} />}
         </div>
       )}
     </div>

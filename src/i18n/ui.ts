@@ -34,6 +34,8 @@ const zh = {
   "card.stats": "站点统计",
   "card.info": "站点信息",
   "card.appearance": "外观",
+  "toc.title": "目录",
+  "toc.empty": "本页暂无目录",
 
   "action.dismiss": "关闭公告",
   "action.backToTop": "回到顶部",
@@ -171,6 +173,8 @@ const en: Record<keyof typeof zh, string> = {
   "card.stats": "Site stats",
   "card.info": "Site info",
   "card.appearance": "Appearance",
+  "toc.title": "Contents",
+  "toc.empty": "No headings on this page",
 
   "action.dismiss": "Dismiss notice",
   "action.backToTop": "Back to top",

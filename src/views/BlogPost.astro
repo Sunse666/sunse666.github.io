@@ -15,7 +15,7 @@ interface Props {
 const { lang, post } = Astro.props;
 const t = useTranslations(lang);
 
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const all = await getPosts(lang);
 const index = all.findIndex((p) => p.id === post.id);
 const newer = index > 0 ? all[index - 1] : undefined;
@@ -32,6 +32,7 @@ const facets = await projectFacets(lang);
   bannerSubtitle={post.data.description}
   profileStats={{ projects: facets.total, posts: all.length }}
   rightbar={false}
+  headings={headings}
 >
   <article class="card detail">
     <div class="head">
