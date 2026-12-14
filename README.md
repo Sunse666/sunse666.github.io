@@ -126,6 +126,18 @@ The `overrides` block in `package.json` is required: the wasm module behind `@as
 needs `@emnapi/runtime` 2.x, but sharp pulls 1.x. Without the pin, `astro check` fails with
 `convertToTsx is not a function`.
 
+## Fonts
+
+The site self-hosts three latin woff2 sets under `public/fonts/` (downloaded from the
+`@fontsource` packages):
+
+- **Zen Maru Gothic** (banner title) — 400 and 700
+- **Inter** (banner subtitle) — 400, 500, 600 and 700
+- **JetBrains Mono** (inline code and code blocks) — 400 and 700
+
+The mapping lives in `global.css` as `--font-banner-title`, `--font-banner-subtitle` and
+`--font-code`. The body font stack is the system UI stack, matching the Firefly demo.
+
 ## Notes
 
 - Astro is pinned to 6.x (local Node is 22.20.0; Astro 7 requires >= 22.23.4)
