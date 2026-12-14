@@ -59,6 +59,8 @@ const {
 const t = useTranslations(lang);
 const siteDescription = description ?? t("site.description");
 const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${t("site.subtitle")}`;
+// The 404 route has no real URL, so it gets no canonical or alternates.
+const isErrorPage = Astro.url.pathname.replace(/\/$/, "").endsWith("/404");
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
 const ogLocale = lang === "en" ? "en_US" : "zh_CN";
 const rssHref = localePath("/rss.xml", lang);
@@ -71,10 +73,23 @@ const rssHref = localePath("/rss.xml", lang);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonical} />
+    {!isErrorPage && <link rel="canonical" href={canonical} />}
+    {isErrorPage && <meta name="robots" content="noindex" />}
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href={rssHref} />
-    <link rel="alternate" hreflang="zh-CN" href={new URL(Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/", Astro.site ?? SITE.url)} />
-    <link rel="alternate" hreflang="en" href={new URL(`/en${Astro.url.pathname.replace(/^\/en(?=\/|$)/, "")}`, Astro.site ?? SITE.url)} />
+    {!isErrorPage && (
+      <link
+        rel="alternate"
+        hreflang="zh-CN"
+        href={new URL(Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/", Astro.site ?? SITE.url)}
+      />
+    )}
+    {!isErrorPage && (
+      <link
+        rel="alternate"
+        hreflang="en"
+        href={new URL(`/en${Astro.url.pathname.replace(/^\/en(?=\/|$)/, "")}`, Astro.site ?? SITE.url)}
+      />
+    )}
 
     <title>{pageTitle}</title>
     <meta name="description" content={siteDescription} />

@@ -20,7 +20,9 @@ const items = [
 ].map((item) => ({ ...item, href: localePath(item.href, lang), label: t(item.key) }));
 
 // Swap the leading locale segment while keeping the current page.
-const path = Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/";
+const raw = Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/";
+// The 404 page is not a real route, so point the switch at the other home page.
+const path = /^\/404\/?$/.test(raw) ? "/" : raw;
 const other: Lang = lang === "en" ? "zh" : "en";
 const otherHref = other === "zh" ? path : `/en${path}`;
 ---
