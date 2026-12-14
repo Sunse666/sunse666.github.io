@@ -292,7 +292,7 @@ button {
   border-left: 3px solid var(--primary-line);
   background: var(--tint);
   border-radius: 0 6px 6px 0;
-  color: var(--muted);
+  color: var(--prose-body);
   font-size: 0.97em;
 }
 .prose blockquote p:last-child {
