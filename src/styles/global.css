@@ -221,9 +221,9 @@ html[data-theme="dark"] {
 /* ── card ────────────────────────────────────────────── */
 .card {
   background: var(--card);
-  border: 1px solid var(--line-soft);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: background-color 0.15s, border-color 0.15s;
 }
 .card-title {
   display: flex;
