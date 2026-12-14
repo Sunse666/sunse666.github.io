@@ -1,7 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import { SITE } from "../consts";
-import { languages, type Lang } from "../i18n/ui";
+import type { Lang } from "../i18n/ui";
 import { localePath, useTranslations } from "../i18n/utils";
 
 interface Props {
@@ -57,9 +57,9 @@ const otherHref = other === "zh" ? path : `/en${path}`;
       <a
         class="lang-btn"
         href={otherHref}
-        hreflang={other}
-        aria-label={t("nav.switch")}
-        title={languages[other]}
+        hreflang={other === "en" ? "en" : "zh-CN"}
+        aria-label={t("nav.switchTo")}
+        title={t("nav.switchTo")}
       >
         {t(`nav.badge.${other}`)}
       </a>

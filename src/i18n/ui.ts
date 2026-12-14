@@ -131,6 +131,7 @@ const zh = {
   "cal.title": "{year}年{month}月",
   "nav.badge.zh": "中",
   "nav.badge.en": "EN",
+  "nav.switchTo": "切换到英文",
   "readingTime.empty": "1 分钟",
   "readingTime.value": "{minutes} 分钟",
 
@@ -270,6 +271,7 @@ const en: Record<keyof typeof zh, string> = {
   "cal.title": "{year}-{month}",
   "nav.badge.zh": "中",
   "nav.badge.en": "EN",
+  "nav.switchTo": "Switch to Chinese",
   "readingTime.empty": "1 min",
   "readingTime.value": "{minutes} min",
 
