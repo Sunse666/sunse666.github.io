@@ -32,27 +32,33 @@ const t = useTranslations(lang);
     list-style: none;
   }
   li + li {
-    border-top: 1px dashed var(--line-soft);
+    border-top: 1px solid var(--line-soft);
   }
   a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.55rem 0;
-    font-size: 0.82rem;
-    color: var(--muted);
-    transition: color 0.18s;
+    height: 2.5rem;
+    padding-left: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--fg);
+    transition: color 0.18s, background 0.18s, padding 0.18s;
   }
   a:hover {
     color: var(--primary);
+    background: var(--btn-plain-bg-hover);
+    padding-left: 0.75rem;
   }
   b {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 0.06rem 0.42rem;
-    border-radius: 5px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    padding: 0 0.5rem;
+    height: 1.75rem;
+    min-width: 2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 0.5rem;
     background: var(--primary-soft);
-    color: var(--primary);
+    color: var(--btn-content);
   }
 </style>

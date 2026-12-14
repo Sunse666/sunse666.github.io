@@ -90,11 +90,12 @@ const rest = tags.slice(shown.length);
     display: inline-flex;
     align-items: center;
     gap: 0.28rem;
-    font-size: 0.75rem;
-    padding: 0.24rem 0.55rem;
-    border-radius: 6px;
-    background: var(--tint);
-    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.2rem 0.75rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--btn-content) 8%, transparent);
+    color: var(--btn-content);
     transition: color 0.18s, background 0.18s;
   }
   .tag b {
@@ -105,7 +106,7 @@ const rest = tags.slice(shown.length);
   }
   .tag:hover {
     color: var(--primary);
-    background: var(--primary-soft);
+    background: color-mix(in srgb, var(--btn-content) 18%, transparent);
   }
   .tag:hover b {
     color: var(--primary);
