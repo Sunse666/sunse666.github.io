@@ -1,6 +1,7 @@
 ---
 title: CjForm
 summary: 仓颉语言的 Windows 原生 UI 库。C++ 桥接 Win32 / GDI+，所有控件自绘。
+summaryEn: A native Windows UI library for the Cangjie language. C++ bridges to Win32 and GDI+, with every control custom-drawn.
 lang: Cangjie + C++
 category: 基础库
 repo: https://github.com/Sunse666/CjForm

@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { projectFacets } from "../utils/facets";
-import { getPosts, postSlug } from "../i18n/content";
+import { getPosts, postSlug, projectTitle, projectSummary } from "../i18n/content";
 import { localePath, useTranslations } from "../i18n/utils";
 import type { Lang } from "../i18n/ui";
 
@@ -31,8 +31,8 @@ const fmt = (d: Date) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.
 const entries: Entry[] = [
   ...projects.map((p) => ({
     kind: t("archive.kindProject"),
-    title: p.data.title,
-    desc: p.data.summary,
+    title: projectTitle(p, lang),
+    desc: projectSummary(p, lang),
     href: localePath(`/projects/${p.id}/`, lang),
     date: p.data.updated ?? new Date(2026, 0, 1),
     tags: [facets.categoryLabel(p.data.category), ...p.data.lang.split(" / ")],

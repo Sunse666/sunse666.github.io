@@ -1,6 +1,7 @@
 ---
 title: NoneFrp
 summary: 让家里 Windows 上的 Minecraft 服务器被外部直连。中继单端口多房间，能直连就不走中继。
+summaryEn: Lets a Minecraft server at home accept direct outside connections. One relay port serves many rooms, and direct routes win when available.
 lang: Go
 category: 网络服务
 repo: https://github.com/Sunse666/NoneFrp

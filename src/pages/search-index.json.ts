@@ -20,10 +20,17 @@ export async function GET() {
     })),
     ...projects.map((p) => ({
       type: ui.en["search.typeProject"],
-      title: p.data.title,
-      desc: p.data.summary,
+      title: p.data.titleEn ?? p.data.title,
+      desc: p.data.summaryEn ?? p.data.summary,
       href: `/en/projects/${p.id}/`,
-      keywords: [p.data.category, p.data.lang, ...p.data.summary.split(/\s+/)].join(" "),
+      keywords: [
+        p.data.category,
+        p.data.lang,
+        p.data.titleEn ?? p.data.title,
+        p.data.summaryEn ?? p.data.summary,
+        p.data.title,
+        p.data.summary,
+      ].join(" "),
       lang: "en",
     })),
     ...posts.map((p) => ({

@@ -9,7 +9,7 @@ import { projectFacets } from "../utils/facets";
 import { TIMELINE } from "../data/timeline";
 import { useTranslations, localePath } from "../i18n/utils";
 import type { Lang } from "../i18n/ui";
-import { getPosts } from "../i18n/content";
+import { getPosts, projectTitle, projectSummary } from "../i18n/content";
 
 interface Props {
   lang: Lang;
@@ -76,8 +76,8 @@ const day = (d: Date) =>
     {featured.map((p, i) => (
       <PostCard
         lang={lang}
-        title={p.data.title}
-        description={p.data.summary}
+        title={projectTitle(p, lang)}
+        description={projectSummary(p, lang)}
         href={localePath(`/projects/${p.id}/`, lang)}
         date={p.data.updated ? day(p.data.updated) : undefined}
         category={facets.categoryLabel(p.data.category)}
@@ -92,8 +92,8 @@ const day = (d: Date) =>
       .map((p, i) => (
         <PostCard
           lang={lang}
-          title={p.data.title}
-          description={p.data.summary}
+          title={projectTitle(p, lang)}
+          description={projectSummary(p, lang)}
           href={localePath(`/projects/${p.id}/`, lang)}
           date={p.data.updated ? day(p.data.updated) : undefined}
           category={facets.categoryLabel(p.data.category)}

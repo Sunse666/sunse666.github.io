@@ -1,6 +1,8 @@
 ---
 title: Selinga 插件版
 summary: Selinga 的插件分支。触发方式从「托盘常驻 + 全局热键」改为由宿主程序调用。
+titleEn: Selinga Plugin
+summaryEn: The plugin branch of Selinga. Triggering moves from a resident tray icon and global hotkey to a call from the host program.
 lang: Rust
 category: Windows 桌面
 repo: https://github.com/Sunse666/Selinga-plugin

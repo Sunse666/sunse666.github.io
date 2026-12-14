@@ -1,6 +1,7 @@
 ---
 title: Dwalia
 summary: Windows 平铺窗口管理器。窗口自动排成不重叠的磁贴，配 8 种布局和虚拟工作区，全程键盘操作。
+summaryEn: A tiling window manager for Windows. Windows snap into non-overlapping tiles, with 8 layouts and virtual workspaces, driven entirely by keyboard.
 lang: C# / .NET WPF
 category: Windows 桌面
 repo: https://github.com/Sunse666/Dwalia

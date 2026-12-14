@@ -1,6 +1,7 @@
 ---
 title: Mix
 summary: 基于 Tauri 2 + WebView2 的 Chromium 内核浏览器，带标签分组、命令面板和主题系统。
+summaryEn: A Chromium-based browser built on Tauri 2 and WebView2, with tab groups, a command palette and a theme system.
 lang: Rust / TypeScript
 category: Windows 桌面
 repo: https://github.com/Sunse666/MixByWebview2

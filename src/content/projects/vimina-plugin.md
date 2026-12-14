@@ -1,6 +1,7 @@
 ---
 title: dsh-vimina
 summary: 把 Vimina 的 GUI 自动化能力注册成 DSH 原生工具的插件，共 26 个模型可见工具。
+summaryEn: A plugin that registers Vimina's GUI automation capabilities as native DSH tools, exposing 26 model-visible tools.
 lang: TypeScript
 category: 开发工具
 repo: https://github.com/Sunse666/dsh-vimina

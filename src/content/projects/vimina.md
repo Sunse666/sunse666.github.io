@@ -1,6 +1,7 @@
 ---
 title: Vimina
 summary: 把 Windows 界面转成结构化文本，让 AI 不用视觉模型也能操作 GUI。
+summaryEn: Turns the Windows UI into structured text so AI can operate a GUI without a vision model.
 lang: C# / .NET 8
 category: 开发工具
 repo: https://github.com/Sunse666/Vimina

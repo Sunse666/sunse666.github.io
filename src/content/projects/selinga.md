@@ -1,6 +1,7 @@
 ---
 title: Selinga
 summary: 跨平台屏幕翻译器。拖一个透明框到屏幕任意位置，框内内容持续 OCR 并翻译。
+summaryEn: A cross-platform screen translator. Drag a transparent box anywhere on screen and its contents are continuously OCR'd and translated.
 lang: Rust
 category: Windows 桌面
 repo: https://github.com/Sunse666/Selinga

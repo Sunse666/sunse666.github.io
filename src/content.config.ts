@@ -20,6 +20,10 @@ const projects = defineCollection({
     title: z.string(),
     /** One-line description used by lists and the home page. */
     summary: z.string(),
+    /** English title shown on the /en pages; falls back to title. */
+    titleEn: z.string().optional(),
+    /** English summary shown on the /en pages; falls back to summary. */
+    summaryEn: z.string().optional(),
     /** Primary implementation language. */
     lang: z.string(),
     /** Grouping shown on the projects page. */

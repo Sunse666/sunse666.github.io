@@ -5,6 +5,7 @@ import Icon from "../components/Icon.astro";
 import { projectFacets } from "../utils/facets";
 import { formatDate } from "../utils/readingTime";
 import { useTranslations, localePath } from "../i18n/utils";
+import { projectTitle, projectSummary } from "../i18n/content";
 import type { Lang } from "../i18n/ui";
 
 interface Props {
@@ -13,6 +14,8 @@ interface Props {
 }
 const { lang, project } = Astro.props;
 const t = useTranslations(lang);
+const title = projectTitle(project, lang);
+const summary = projectSummary(project, lang);
 
 const { Content } = await render(project);
 const { embed, demo, repo, lang: stack, category, updated } = project.data;
@@ -28,11 +31,11 @@ const facets = await projectFacets(lang);
 
 <BaseLayout
   lang={lang}
-  title={project.data.title}
-  description={project.data.summary}
+  title={title}
+  description={summary}
   active="nav.projects"
-  bannerTitle={project.data.title}
-  bannerSubtitle={project.data.summary}
+  bannerTitle={title}
+  bannerSubtitle={summary}
   profileStats={{ projects: all.length, posts: 0 }}
   rightbar={false}
 >
@@ -68,7 +71,7 @@ const facets = await projectFacets(lang);
       <section class="stage">
         <div class="stage-bar">
           <span class="dot" />
-          <span class="stage-title">{project.data.title}</span>
+          <span class="stage-title">{title}</span>
           <a class="open" href={embed} target="_blank" rel="noopener">
             {t("projects.openTab")}<Icon name="external" size={12} />
           </a>
@@ -76,7 +79,7 @@ const facets = await projectFacets(lang);
         <div class="frame-box">
           <iframe
             src={embed}
-            title={t("projects.demoTitle", { title: project.data.title })}
+            title={t("projects.demoTitle", { title })}
             loading="lazy"
             referrerpolicy="no-referrer"
             allowfullscreen
@@ -103,13 +106,13 @@ const facets = await projectFacets(lang);
     {prev ? (
       <a href={localePath(`/projects/${prev.id}/`, lang)} class="pg">
         <span>{t("projects.prev")}</span>
-        <strong>{prev.data.title}</strong>
+        <strong>{projectTitle(prev, lang)}</strong>
       </a>
     ) : <span />}
     {next ? (
       <a href={localePath(`/projects/${next.id}/`, lang)} class="pg right">
         <span>{t("projects.next")}</span>
-        <strong>{next.data.title}</strong>
+        <strong>{projectTitle(next, lang)}</strong>
       </a>
     ) : <span />}
   </nav>

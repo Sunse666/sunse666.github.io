@@ -28,3 +28,13 @@ export async function getPosts(lang: Lang) {
 }
 
 export type Post = CollectionEntry<"blog">;
+
+/** Project title for a locale, falling back to the Chinese original. */
+export function projectTitle(project: CollectionEntry<"projects">, lang: Lang): string {
+  return lang === defaultLang ? project.data.title : (project.data.titleEn ?? project.data.title);
+}
+
+/** Project summary for a locale, falling back to the Chinese original. */
+export function projectSummary(project: CollectionEntry<"projects">, lang: Lang): string {
+  return lang === defaultLang ? project.data.summary : (project.data.summaryEn ?? project.data.summary);
+}

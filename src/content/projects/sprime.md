@@ -1,6 +1,7 @@
 ---
 title: Sprime
 summary: 基于 Trime 的 Android 输入法。四个 ABI 全打包，可自建配置。
+summaryEn: An Android input method based on Trime. All four ABIs packaged, with buildable configuration.
 lang: Kotlin / C++
 category: Android
 repo: https://github.com/Sunse666/Sprime

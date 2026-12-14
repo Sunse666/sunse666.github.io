@@ -1,6 +1,8 @@
 ---
 title: 江农工具箱
 summary: 江西农业大学教务系统安卓客户端。CAS 登录，直连教务，提供课表、成绩、考试安排。
+titleEn: JXAU Toolbox
+summaryEn: An Android client for the JXAU academic system. CAS login, direct data access, with schedules, grades and exam dates.
 lang: Kotlin / Jetpack Compose
 category: Android
 repo: https://github.com/Sunse666/jxautools

@@ -1,6 +1,7 @@
 ---
 title: Quera
 summary: Windows 键盘启动器。按 Alt+Space 搜索应用、文件、命令和书签，内置计算器和系统命令。
+summaryEn: A keyboard launcher for Windows. Alt+Space searches apps, files, commands and bookmarks, with a built-in calculator and system commands.
 lang: C# / .NET 8 WPF
 category: Windows 桌面
 repo: https://github.com/Sunse666/Quera

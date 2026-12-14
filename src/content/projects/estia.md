@@ -1,6 +1,7 @@
 ---
 title: Estia
 summary: 基于 MPV 的 Windows 动态视频壁纸工具。放一个视频文件就能让桌面动起来。
+summaryEn: A dynamic video wallpaper tool for Windows built on MPV. Drop in one video file and the desktop comes alive.
 lang: C# / MPV
 category: Windows 桌面
 repo: https://github.com/Sunse666/Estia
