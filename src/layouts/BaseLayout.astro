@@ -176,6 +176,7 @@ const rssHref = localePath("/rss.xml", lang);
 <style>
   .grid {
     max-width: var(--page-width);
+    width: 100%;
     margin: -3.5rem auto 0;
     padding: 0 1rem;
     display: grid;
@@ -209,6 +210,12 @@ const rssHref = localePath("/rss.xml", lang);
     color: var(--dim);
   }
 
+  /* Firefly caps the shell at 92vw on wide screens. */
+  @media (min-width: 1280px) {
+    .grid {
+      width: 92vw;
+    }
+  }
   @media (max-width: 1279px) {
     .grid {
       grid-template-columns: var(--sidebar) minmax(0, 1fr);

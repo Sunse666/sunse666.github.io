@@ -17,6 +17,7 @@ const customImage = SITE.bannerImage;
   ) : (
     <div class="banner-grad" aria-hidden="true"></div>
   )}
+  <div class="banner-dim" aria-hidden="true"></div>
   <div class="banner-veil"></div>
   <div class="banner-text">
     {title && <h1>{title}</h1>}
@@ -70,6 +71,12 @@ const customImage = SITE.bannerImage;
       oklch(0.17 0.014 var(--hue));
   }
 
+  /* Firefly dims the wallpaper behind the title with 20% black. */
+  .banner-dim {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
+  }
   /* Fade follows the page background, so dark mode needs no override. */
   .banner-veil {
     position: absolute;
@@ -96,16 +103,33 @@ const customImage = SITE.bannerImage;
   }
   h1 {
     font-family: var(--font-banner-title);
-    font-size: clamp(1.9rem, 4.4vw, 3rem);
+    font-size: min(4.5rem, 10vw);
+    line-height: 1.1;
     font-weight: 700;
     letter-spacing: -0.03em;
-    color: var(--banner-fg);
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
   }
   p {
     font-family: var(--font-banner-subtitle);
-    font-size: clamp(0.9rem, 1.5vw, 1.05rem);
-    color: var(--banner-sub);
+    font-size: 1.5rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
     letter-spacing: 0.02em;
+  }
+  @media (max-width: 767px) {
+    h1 {
+      font-size: min(4.5rem, 8vw);
+    }
+    p {
+      font-size: 1.125rem;
+    }
+  }
+  @media (max-width: 480px) {
+    p {
+      font-size: 1rem;
+    }
   }
   .banner-fade {
     position: absolute;

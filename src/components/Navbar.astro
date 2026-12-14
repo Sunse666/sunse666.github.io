@@ -81,18 +81,22 @@ const otherHref = other === "zh" ? path : `/en${path}`;
 
 <style>
   .nav-wrap {
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 40;
-    padding: 0.75rem 1rem 0;
-    background: linear-gradient(to bottom, var(--bg) 30%, transparent);
-    backdrop-filter: blur(10px);
+    max-width: calc(var(--page-width) + 2rem);
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 1rem;
   }
   .nav {
     max-width: var(--page-width);
     margin: 0 auto;
     height: var(--navbar-h);
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 1rem;
     padding: 0 1rem;
@@ -106,7 +110,7 @@ const otherHref = other === "zh" ? path : `/en${path}`;
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-weight: 650;
+    font-weight: 700;
     font-size: 0.98rem;
     letter-spacing: -0.01em;
     white-space: nowrap;
@@ -129,27 +133,27 @@ const otherHref = other === "zh" ? path : `/en${path}`;
   .menu {
     display: flex;
     align-items: center;
-    gap: 0.15rem;
+    justify-content: center;
+    gap: 0.25rem;
     list-style: none;
-    margin-left: 0.5rem;
   }
   .menu a {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.42rem 0.75rem;
-    border-radius: 8px;
+    height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: 0.5rem;
     font-size: 0.9rem;
-    color: var(--muted);
+    font-weight: 700;
+    color: var(--fg);
     transition: color 0.18s, background 0.18s;
   }
   .menu a:hover {
-    color: var(--fg);
-    background: var(--tint);
+    background: var(--btn-plain-bg-hover);
   }
   .menu a.on {
     color: var(--primary);
-    background: var(--primary-soft);
   }
 
   .tools {
@@ -162,16 +166,22 @@ const otherHref = other === "zh" ? path : `/en${path}`;
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.42rem 0.85rem;
-    border-radius: 999px;
-    border: 1px solid var(--line-soft);
+    height: 2.5rem;
+    padding: 0 0.85rem;
+    border-radius: 0.5rem;
+    background: rgba(0, 0, 0, 0.04);
     color: var(--dim);
     font-size: 0.85rem;
-    transition: border-color 0.18s, color 0.18s;
+    transition: background 0.18s, color 0.18s;
   }
   .search-btn:hover {
-    border-color: var(--primary-line);
-    color: var(--muted);
+    background: rgba(0, 0, 0, 0.06);
+  }
+  :global([data-theme="dark"]) .search-btn {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  :global([data-theme="dark"]) .search-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
   }
   .lang-btn {
     display: grid;
@@ -209,6 +219,11 @@ const otherHref = other === "zh" ? path : `/en${path}`;
     background: color-mix(in oklch, var(--card) 45%, transparent);
   }
 
+  @media (min-width: 1280px) {
+    .nav-wrap {
+      width: 92vw;
+    }
+  }
   @media (max-width: 767px) {
     .menu span,
     .brand-text {
