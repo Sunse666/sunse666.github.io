@@ -37,7 +37,8 @@ const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 
 <script>
   // Highlight the heading currently in view while scrolling.
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".toc-item"));
+  const root = document.getElementById("sidebar-toc");
+  const links = Array.from(root?.querySelectorAll<HTMLAnchorElement>(".toc-item") ?? []);
   if (links.length > 0) {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -125,5 +126,11 @@ const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
   .empty {
     font-size: 0.8rem;
     color: var(--dim);
+  }
+  /* Below 1280px the right column is gone, so the floating TOC takes over. */
+  @media (max-width: 1279px) {
+    .toc {
+      display: none;
+    }
   }
 </style>

@@ -25,6 +25,8 @@ const paths: Record<string, string> = {
   bell: '<path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.5 20a2 2 0 0 0 3 0"/>',
   star: '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>',
   device: '<rect x="2.5" y="4.5" width="13" height="10" rx="1.5"/><path d="M6 18.5h6"/><rect x="17" y="9" width="4.5" height="11" rx="1.2"/>',
+  list: '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.6" cy="6" r="1.1"/><circle cx="3.6" cy="12" r="1.1"/><circle cx="3.6" cy="18" r="1.1"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
 };
 
 const body = paths[name] ?? paths.code;

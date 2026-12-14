@@ -1,0 +1,251 @@
+---
+import Icon from "./Icon.astro";
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+  lang: Lang;
+}
+const { headings, lang } = Astro.props;
+const t = useTranslations(lang);
+const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{items.length > 0 && (
+  <div class="floating-toc" id="floating-toc-wrapper">
+    <button type="button" id="floating-toc-btn" class="floating-btn hide" aria-label={t("toc.title")} aria-expanded="false">
+      <span class="icon-list"><Icon name="list" size={20} /></span>
+      <span class="icon-close"><Icon name="close" size={18} /></span>
+    </button>
+
+    <div id="floating-toc-panel" class="floating-toc-panel hide">
+      <div class="toc-scroll">
+        <div class="toc-content" id="floating-toc-content">
+          {items.map((h) => (
+            <a href={`#${h.slug}`} class={`toc-item lv${h.depth}`} data-heading-id={h.slug}>
+              <span class="badge"><span class="dot"></span></span>
+              <span class="label">{h.text}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+
+<script>
+  // Toggle the panel and keep the button icon it sync with the open state.
+  const wrapper = document.getElementById("floating-toc-wrapper");
+  const btn = document.getElementById("floating-toc-btn");
+  const panel = document.getElementById("floating-toc-panel");
+  const sidebar = document.getElementById("sidebar-toc");
+
+  function close() {
+    panel?.classList.remove("show");
+    panel?.classList.add("hide");
+    btn?.classList.remove("toggled");
+    btn?.setAttribute("aria-expanded", "false");
+  }
+
+  function toggle() {
+    if (!panel) return;
+    const hidden = panel.classList.contains("hide");
+    panel.classList.toggle("show", hidden);
+    panel.classList.toggle("hide", !hidden);
+    btn?.classList.toggle("toggled", hidden);
+    btn?.setAttribute("aria-expanded", hidden ? "true" : "false");
+  }
+
+  // A zero sized sidebar TOC means the layout hides that column.
+  function sidebarVisible() {
+    if (!sidebar) return false;
+    const style = getComputedStyle(sidebar);
+    if (style.display === "none" || style.visibility === "hidden") return false;
+    const rect = sidebar.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  }
+
+  // The sidebar TOC and the floating one never show together.
+  function updateVisibility() {
+    if (!btn) return;
+    const sidebarShown = sidebarVisible();
+    btn.classList.toggle("hide", sidebarShown);
+    if (sidebarShown) close();
+  }
+
+  btn?.addEventListener("click", toggle);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") close();
+  });
+  document.addEventListener("click", (e) => {
+    if (!wrapper?.contains(e.target as Node)) close();
+  });
+  panel?.addEventListener("click", (e) => {
+    if ((e.target as Element).closest('a[href^="#"]')) close();
+  });
+
+  // Highlight the heading currently in view, scoped to this panel.
+  const links = Array.from(panel?.querySelectorAll<HTMLAnchorElement>(".toc-item") ?? []);
+  if (links.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          links.forEach((l) => l.classList.toggle("visible", l.dataset.headingId === entry.target.id));
+        }
+      },
+      { rootMargin: "-80px 0px -70% 0px", threshold: 0 }
+    );
+    links.forEach((l) => {
+      const target = document.getElementById(l.dataset.headingId ?? "");
+      if (target) observer.observe(target);
+    });
+  }
+
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+  window.addEventListener("resize", updateVisibility);
+  updateVisibility();
+</script>
+
+<style>
+  .floating-toc {
+    position: fixed;
+    right: 1.5rem;
+    bottom: calc(1.5rem + 2.4rem + 0.75rem);
+    z-index: 61;
+  }
+  .floating-btn {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--primary);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+    transition: width 0.2s, height 0.2s, opacity 0.2s, background 0.18s, border-color 0.18s;
+  }
+  .floating-btn:hover {
+    background: var(--card-hover);
+    border-color: var(--primary-line);
+  }
+  .floating-btn .icon-close {
+    display: none;
+  }
+  .floating-btn.toggled .icon-list {
+    display: none;
+  }
+  .floating-btn.toggled .icon-close {
+    display: inline-flex;
+  }
+  .floating-btn.toggled {
+    background: var(--btn-regular-bg);
+  }
+  .floating-btn.hide {
+    width: 0;
+    height: 0;
+    padding: 0;
+    border-width: 0;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .floating-toc-panel {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.75rem);
+    width: min(20rem, calc(100vw - 2rem));
+    max-height: min(24rem, calc(100vh - 8rem));
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid var(--line);
+    background: var(--card-bg-transparent, var(--card));
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-lg);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .floating-toc-panel.hide {
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .toc-scroll {
+    overflow-y: auto;
+    max-height: inherit;
+    padding: 0.55rem 0.6rem;
+  }
+  .toc-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    border-radius: 0.875rem;
+    padding: 0.48rem 0.62rem;
+    min-height: 2.2rem;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+  .toc-item:hover {
+    background: color-mix(in oklab, var(--toc-btn-hover, var(--tint)), transparent);
+  }
+  .toc-item.lv3 {
+    padding-left: 1.62rem;
+  }
+  .badge {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .dot {
+    width: 0.48rem;
+    height: 0.48rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--primary) 26%, var(--line-color, var(--line)));
+  }
+  .lv3 .dot {
+    width: 0.34rem;
+    height: 0.34rem;
+    background: color-mix(in oklab, var(--primary) 16%, var(--line-color, var(--line)));
+  }
+  .label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+    flex: 1;
+    font-size: 0.86rem;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    color: color-mix(in oklab, var(--content-meta, var(--muted)) 88%, transparent);
+  }
+  .toc-item.lv2 .label {
+    color: color-mix(in oklab, var(--content-meta, var(--muted)) 78%, var(--primary));
+  }
+  .toc-item.visible .label {
+    color: color-mix(in oklab, var(--content-meta, var(--muted)) 58%, var(--primary));
+  }
+  .toc-item.visible .dot {
+    background: var(--primary);
+  }
+  @media (max-width: 767px) {
+    .floating-toc {
+      right: 1rem;
+      bottom: calc(1rem + 2.4rem + 0.6rem);
+    }
+  }
+</style>

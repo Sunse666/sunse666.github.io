@@ -15,6 +15,7 @@ import Search from "../components/Search.astro";
 import ThemePanel from "../components/ThemePanel.astro";
 import BackToTop from "../components/BackToTop.astro";
 import Toc from "../components/Toc.astro";
+import FloatingToc from "../components/FloatingToc.astro";
 import { SITE } from "../consts";
 import type { Lang } from "../i18n/ui";
 import { localePath, useTranslations } from "../i18n/utils";
@@ -164,6 +165,7 @@ const rssHref = localePath("/rss.xml", lang);
     <Search lang={lang} />
     <ThemePanel lang={lang} />
     <BackToTop lang={lang} />
+    {headings.length > 0 && <FloatingToc headings={headings} lang={lang} />}
 
     <footer class="site-foot">
       <p>© {new Date().getFullYear()} {SITE.author} · {t("footer.built")}</p>
