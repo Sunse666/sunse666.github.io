@@ -169,7 +169,7 @@ const rssHref = localePath("/rss.xml", lang);
 <style>
   .grid {
     max-width: var(--page-width);
-    margin: -5.5rem auto 0;
+    margin: -3.5rem auto 0;
     padding: 0 1rem;
     display: grid;
     grid-template-columns: var(--sidebar) minmax(0, 1fr) var(--sidebar);
@@ -202,7 +202,7 @@ const rssHref = localePath("/rss.xml", lang);
     color: var(--dim);
   }
 
-  @media (max-width: 1200px) {
+  @media (max-width: 1279px) {
     .grid {
       grid-template-columns: var(--sidebar) minmax(0, 1fr);
     }
@@ -210,10 +210,10 @@ const rssHref = localePath("/rss.xml", lang);
       display: none;
     }
   }
-  @media (max-width: 860px) {
+  @media (max-width: 767px) {
     .grid {
       grid-template-columns: 1fr;
-      margin-top: -3.5rem;
+      margin-top: -2.5rem;
       padding: 0 0.85rem;
     }
     /* Content first on phones; profile cards move below. */
