@@ -7,10 +7,9 @@ export function postLang(id: string): Lang {
   return first === "en" ? "en" : defaultLang;
 }
 
-/** Strip the locale folder so URLs stay stable across languages. */
+/** Strip only the en/ prefix so nested zh posts keep their folders. */
 export function postSlug(id: string): string {
-  const parts = id.split("/");
-  return parts.length > 1 ? parts.slice(1).join("/") : parts[0];
+  return id.startsWith("en/") ? id.slice(3) : id;
 }
 
 export async function getPosts(lang: Lang) {
