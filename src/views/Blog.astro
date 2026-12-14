@@ -35,6 +35,13 @@ const covers = ["green", "blue", "purple", "amber"] as const;
   calendarMarks={facets.calendarMarks}
   rightbar={false}
 >
+  <div class="filter" id="filter" hidden>
+    <span>{t("projects.filter")}<b id="filter-kw"></b></span>
+    <button type="button" id="filter-clear" aria-label={t("action.clearFilter")}>
+      {t("action.clearFilter")} ✕
+    </button>
+  </div>
+
   <CategoryBar
     lang={lang}
     home={{ href: localePath("/", lang) }}
@@ -43,7 +50,7 @@ const covers = ["green", "blue", "purple", "amber"] as const;
       ...[...tagCount.entries()].map(([tag, n]) => ({
         label: tag,
         count: n,
-        href: `#${encodeURIComponent(tag)}`,
+        href: `${localePath("/blog", lang)}?q=${encodeURIComponent(tag)}`,
       })),
     ]}
   />
@@ -51,6 +58,7 @@ const covers = ["green", "blue", "purple", "amber"] as const;
   {posts.length > 0 ? (
     <section class="list">
       {posts.map((p, i) => (
+        <div class="entry" data-tags={p.data.tags.join("|")}>
         <PostCard
           lang={lang}
           title={p.data.title}
@@ -61,6 +69,7 @@ const covers = ["green", "blue", "purple", "amber"] as const;
           tags={p.data.tags}
           cover={covers[i % covers.length]}
         />
+        </div>
       ))}
     </section>
   ) : (
@@ -72,7 +81,51 @@ const covers = ["green", "blue", "purple", "amber"] as const;
   )}
 </BaseLayout>
 
+<script>
+  const params = new URLSearchParams(location.search);
+  const kw = params.get("q");
+  const box = document.getElementById("filter");
+  const label = document.getElementById("filter-kw");
+
+  if (kw && box && label) {
+    box.hidden = false;
+    label.textContent = kw;
+    // Keep posts carrying the tag, then clear the empty state if needed.
+    document.querySelectorAll<HTMLElement>(".entry").forEach((entry) => {
+      const tags = (entry.dataset.tags ?? "").split("|");
+      if (!tags.includes(kw)) entry.remove();
+    });
+    document.getElementById("filter-clear")?.addEventListener("click", () => {
+      location.href = location.pathname;
+    });
+  }
+</script>
+
 <style>
+  .filter {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--primary-line);
+    background: var(--primary-soft);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .filter b {
+    font-family: var(--font-mono);
+    color: var(--primary);
+  }
+  .filter button {
+    margin-left: auto;
+    font-size: 0.76rem;
+    color: var(--dim);
+    transition: color 0.18s;
+  }
+  .filter button:hover {
+    color: var(--primary);
+  }
   .list {
     display: flex;
     flex-direction: column;
