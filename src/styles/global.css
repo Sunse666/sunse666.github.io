@@ -7,6 +7,9 @@
   --bg: oklch(0.95 0.01 var(--hue));
   --bg-soft: oklch(0.92 0.015 var(--hue));
   --card: #ffffff;
+  /* Article prose colors follow firefly's typography defaults. */
+  --prose-body: oklch(37.3% 0.034 259.733);
+  --prose-heading: oklch(21% 0.034 264.665);
   --card-hover: oklch(0.98 0.005 var(--hue));
 
   --line: rgba(0, 0, 0, 0.1);
@@ -69,6 +72,8 @@
   --bg: oklch(0.16 0.014 var(--hue));
   --bg-soft: oklch(0.19 0.015 var(--hue));
   --card: oklch(0.23 0.015 var(--hue));
+  --prose-body: oklch(87.2% 0.01 258.338);
+  --prose-heading: #ffffff;
   --card-hover: oklch(0.3 0.03 var(--hue));
 
   --line: rgba(255, 255, 255, 0.1);
@@ -213,7 +218,7 @@ button {
 .prose {
   font-size: 16px;
   line-height: 1.9;
-  color: var(--fg);
+  color: var(--prose-body);
 }
 .prose > :first-child {
   margin-top: 0;
@@ -224,25 +229,25 @@ button {
 .prose h2 {
   font-size: 1.22em;
   font-weight: 650;
-  color: var(--fg-strong);
+  color: var(--prose-heading);
   margin: 2.2em 0 0.85em;
   scroll-margin-top: calc(var(--navbar-h) + 1rem);
 }
 .prose h3 {
   font-size: 1.08em;
   font-weight: 620;
-  color: var(--fg-strong);
+  color: var(--prose-heading);
   margin: 1.8em 0 0.7em;
   scroll-margin-top: calc(var(--navbar-h) + 1rem);
 }
 .prose strong {
-  color: var(--fg-strong);
+  color: var(--prose-heading);
   font-weight: 650;
 }
 .prose a {
   color: var(--primary);
   text-decoration: underline;
-  text-decoration-color: var(--primary-line);
+  text-decoration-color: var(--link-underline);
   text-underline-offset: 3px;
 }
 .prose a:hover {
@@ -257,7 +262,6 @@ button {
   border-radius: 4px;
 }
 .prose pre {
-  background: var(--bg-soft);
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-sm);
   padding: 16px 18px;
