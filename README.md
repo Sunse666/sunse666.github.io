@@ -79,8 +79,9 @@ Choices are stored in localStorage. Light is the default; the site does not foll
 ## Avatar and banner
 
 - Avatar: replace `public/avatar.png` (square, 400×400 or larger recommended)
-- Banner: defaults to a **hue-driven CSS gradient**, no image required. To use your own,
-  drop the file into `public/` and set `SITE.bannerImage = "/banner.jpg"` in `src/consts.ts`
+- Banner: picks one image from `SITE.bannerImages` at random on each build. Five images live
+  under `public/banners/` (sourced from `D:\IO\Nodejs\koishi`). Add or replace entries in the
+  array in `src/consts.ts`; an empty array falls back to the hue-driven CSS gradient.
 
 ## Adding a project
 

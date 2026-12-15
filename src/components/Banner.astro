@@ -7,13 +7,14 @@ interface Props {
   variant?: "home" | "page";
 }
 const { title, subtitle, variant = "home" } = Astro.props;
-// Use the custom image when set, otherwise the hue-driven CSS gradient.
-const customImage = SITE.bannerImage;
+// Pick one banner at random; no images falls back to the hue gradient.
+const pool = SITE.bannerImages;
+const customImage = pool.length > 0 ? pool[Math.floor(Math.random() * pool.length)] : "";
 ---
 
 <section class={`banner ${variant}`}>
   {customImage ? (
-    <img class="banner-img" src={customImage} alt="" aria-hidden="true" />
+    <img class="banner-img" src={customImage} alt="" aria-hidden="true" fetchpriority="high" />
   ) : (
     <div class="banner-grad" aria-hidden="true"></div>
   )}
@@ -54,6 +55,7 @@ const customImage = SITE.bannerImage;
   }
   .banner-img {
     object-fit: cover;
+    object-position: 0% 20%;
   }
   /* Soft blobs derived from --hue; no image needed. */
   .banner-grad {

@@ -5,8 +5,14 @@ export const SITE = {
   author: "Sunse666",
   avatar: "/avatar.png",
   ogImage: "/og.jpg",
-  /** Banner image path (e.g. "/banner.jpg"); empty falls back to the hue gradient. */
-  bannerImage: "",
+  /** Banner images; one is picked at random per load. Empty falls back to the hue gradient. */
+  bannerImages: [
+    "/banners/banner-1.webp",
+    "/banners/banner-2.webp",
+    "/banners/banner-3.webp",
+    "/banners/banner-4.webp",
+    "/banners/banner-5.webp",
+  ],
   /** Site launch date, used for the uptime stat. */
   since: "2026-05-01",
   version: "v1.0.0",
