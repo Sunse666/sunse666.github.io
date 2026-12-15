@@ -313,21 +313,26 @@ html[data-theme="dark"] {
   transition: background-color 0.15s, border-color 0.15s;
 }
 .card-title {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.55rem;
   font-size: 1.125rem;
   font-weight: 700;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
+  padding-left: 1rem;
   color: var(--fg-strong);
 }
 .card-title::before {
   content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
   width: 4px;
   height: 1rem;
   border-radius: 6px;
   background: var(--primary);
-  flex: none;
 }
 
 /* ── prose ────────────────────────────────────────────── */
