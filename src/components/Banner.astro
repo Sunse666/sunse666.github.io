@@ -7,14 +7,21 @@ interface Props {
   variant?: "home" | "page";
 }
 const { title, subtitle, variant = "home" } = Astro.props;
-// Pick one banner at random; no images falls back to the hue gradient.
+// All banners are serialised; the client picks one so refreshes vary.
 const pool = SITE.bannerImages;
-const customImage = pool.length > 0 ? pool[Math.floor(Math.random() * pool.length)] : "";
+const firstImage = pool[0] ?? "";
 ---
 
 <section class={`banner ${variant}`}>
-  {customImage ? (
-    <img class="banner-img" src={customImage} alt="" aria-hidden="true" fetchpriority="high" />
+  {firstImage ? (
+    <img
+      class="banner-img"
+      src={firstImage}
+      data-banners={JSON.stringify(pool)}
+      alt=""
+      aria-hidden="true"
+      fetchpriority="high"
+    />
   ) : (
     <div class="banner-grad" aria-hidden="true"></div>
   )}
@@ -143,3 +150,12 @@ const customImage = pool.length > 0 ? pool[Math.floor(Math.random() * pool.lengt
     pointer-events: none;
   }
 </style>
+
+<script>
+  // Pick a banner per visit so the page opens on a different image.
+  const img = document.querySelector<HTMLImageElement>(".banner-img");
+  const pool: string[] = JSON.parse(img?.dataset.banners ?? "[]");
+  if (img && pool.length > 1) {
+    img.src = pool[Math.floor(Math.random() * pool.length)];
+  }
+</script>
