@@ -79,9 +79,11 @@ Choices are stored in localStorage. Light is the default; the site does not foll
 ## Avatar and banner
 
 - Avatar: replace `public/avatar.png` (square, 400×400 or larger recommended)
-- Banner: picks one image from `SITE.bannerImages` at random on each build. Five images live
+- Banner: picks one image from `SITE.bannerImages` at random on each visit. Five images live
   under `public/banners/` (sourced from `D:\IO\Nodejs\koishi`). Add or replace entries in the
   array in `src/consts.ts`; an empty array falls back to the hue-driven CSS gradient.
+- Covers: project cards read `cover` from frontmatter. Images live under `public/covers/`; a
+  card without one keeps the hue-driven gradient.
 
 ## Adding a project
 
@@ -100,6 +102,7 @@ repo: https://github.com/Sunse666/Quera
 demo: https://example.com     # optional
 embed: https://example.com    # optional; renders an iframe on the detail page
 featured: true                # true pins it to the home page
+cover: /covers/quera.webp     # optional; falls back to the hue gradient
 order: 1
 updated: 2026-06-09
 ---
