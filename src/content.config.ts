@@ -37,6 +37,8 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     /** Sort order, lower first. */
     order: z.number().default(99),
+    /** Cover image path under public/, e.g. "/covers/quera.webp". */
+    cover: z.string().optional(),
     /** Last update date. */
     updated: z.coerce.date().optional(),
   }),

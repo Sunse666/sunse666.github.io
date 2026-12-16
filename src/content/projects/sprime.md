@@ -7,6 +7,7 @@ category: Android
 repo: https://github.com/Sunse666/Sprime
 order: 11
 updated: 2026-10-30
+cover: /covers/sprime.webp
 ---
 
 Rime 输入法的 Android 前端，在 Trime 的基础上维护，目标是让四码方案在手机上开箱能用。

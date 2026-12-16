@@ -7,6 +7,7 @@ category: Windows 桌面
 repo: https://github.com/Sunse666/Estia
 order: 6
 updated: 2026-05-26
+cover: /covers/estia.webp
 ---
 
 思路很简单：一个视频文件，循环播放在桌面壁纸层，默认静音，不挡图标操作。

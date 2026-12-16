@@ -7,6 +7,7 @@ category: Windows 桌面
 repo: https://github.com/Sunse666/Selinga-plugin
 order: 12
 updated: 2026-10-27
+cover: /covers/selinga-plugin.webp
 ---
 
 [Selinga](../selinga/) 的分支，截图、OCR、翻译和覆盖层全部同源，改的是**触发路径**。

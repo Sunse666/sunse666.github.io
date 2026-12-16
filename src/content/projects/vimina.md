@@ -8,6 +8,7 @@ repo: https://github.com/Sunse666/Vimina
 featured: true
 order: 4
 updated: 2026-08-16
+cover: /covers/vimina.webp
 ---
 
 基于 FlaUI / UIA3，把界面上的控件读成结构化 JSON，再给每个控件贴一个字母标签。

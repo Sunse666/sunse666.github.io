@@ -84,6 +84,7 @@ const day = (d: Date) =>
         tags={[p.data.lang]}
         pinned
         cover={covers[i % covers.length]}
+        image={p.data.cover}
       />
     ))}
 
@@ -99,6 +100,7 @@ const day = (d: Date) =>
           category={facets.categoryLabel(p.data.category)}
           tags={[p.data.lang]}
           cover={covers[(i + 2) % covers.length]}
+          image={p.data.cover}
         />
       ))}
   </section>

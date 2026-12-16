@@ -8,6 +8,7 @@ repo: https://github.com/Sunse666/Selinga
 featured: true
 order: 3
 updated: 2026-10-27
+cover: /covers/selinga.webp
 ---
 
 程序启动后屏幕定格，拖出一个矩形，那个位置就出现一个浮动的翻译方框。之后把方框拖到哪儿，就翻译哪儿的内容。

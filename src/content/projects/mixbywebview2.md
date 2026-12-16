@@ -7,6 +7,7 @@ category: Windows 桌面
 repo: https://github.com/Sunse666/MixByWebview2
 order: 8
 updated: 2026-12-01
+cover: /covers/mixbywebview2.webp
 ---
 
 用系统的 WebView2 当渲染内核，省掉自己打包整个 Chromium 的体积，但把浏览器该有的东西补全。

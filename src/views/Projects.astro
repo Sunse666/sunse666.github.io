@@ -77,6 +77,7 @@ const day = (d: Date) =>
             category={facets.categoryLabel(raw)}
             tags={[p.data.lang]}
             cover={covers[i % covers.length]}
+            image={p.data.cover}
           />
         ))}
       </div>

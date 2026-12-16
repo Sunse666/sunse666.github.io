@@ -8,6 +8,7 @@ repo: https://github.com/Sunse666/Quera
 featured: true
 order: 1
 updated: 2026-06-09
+cover: /covers/quera.webp
 ---
 
 按 `Alt + Space` 唤出搜索窗，输入即搜。目标是把「打开任何东西」压缩成一次热键加几个字母。

@@ -7,6 +7,7 @@ category: Android
 repo: https://github.com/Sunse666/AppByHydro
 order: 9
 updated: 2026-09-16
+cover: /covers/appbyhydro.webp
 ---
 
 给学校基于 Hydro 的在线评测系统做的第三方客户端。**纯原生 Kotlin + Jetpack Compose，不用 WebView 套壳。**

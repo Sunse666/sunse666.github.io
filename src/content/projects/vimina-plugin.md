@@ -7,6 +7,7 @@ category: 开发工具
 repo: https://github.com/Sunse666/dsh-vimina
 order: 13
 updated: 2026-08-16
+cover: /covers/vimina-plugin.webp
 ---
 
 [Vimina](../vimina/) 的宿主插件。通过 stdio 驱动 `Vimina.exe serve` 的常驻服务，

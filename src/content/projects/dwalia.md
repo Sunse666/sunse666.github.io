@@ -8,6 +8,7 @@ repo: https://github.com/Sunse666/Dwalia
 featured: true
 order: 2
 updated: 2026-06-08
+cover: /covers/dwalia.webp
 ---
 
 Windows 本身没有平铺窗口管理，Dwalia 补上这一块：所有窗口自动排成互不重叠的磁贴，用键盘切换、调整、重排。

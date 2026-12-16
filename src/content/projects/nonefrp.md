@@ -7,6 +7,7 @@ category: 网络服务
 repo: https://github.com/Sunse666/NoneFrp
 order: 7
 updated: 2026-10-24
+cover: /covers/nonefrp.webp
 ---
 
 ## 解决什么问题

@@ -7,6 +7,7 @@ category: Android
 repo: https://github.com/Sunse666/Andloading
 order: 15
 updated: 2026-10-06
+cover: /covers/andloading.webp
 ---
 
 Android 下载管理工具。界面用 Jetpack Compose 写，Material 3 风格，

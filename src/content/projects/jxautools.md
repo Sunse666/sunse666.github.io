@@ -7,6 +7,7 @@ category: Android
 repo: https://github.com/Sunse666/jxautools
 order: 10
 updated: 2026-09-25
+cover: /covers/jxautools.webp
 ---
 
 给本校学生做的教务系统客户端。登录走学校 CAS 认证（RSA 加密），数据直连教务系统，**纯本机执行，零后端，零第三方服务**。

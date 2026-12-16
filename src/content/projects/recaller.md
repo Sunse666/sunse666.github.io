@@ -7,6 +7,7 @@ category: 网络服务
 repo: https://github.com/Sunse666/Recaller
 order: 14
 updated: 2026-06-26
+cover: /covers/recaller.webp
 ---
 
 前后端分离的自托管服务。仓库里带了 `docker-compose.yml`，`docker compose up` 即可运行。

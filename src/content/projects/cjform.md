@@ -8,6 +8,7 @@ repo: https://github.com/Sunse666/CjForm
 featured: true
 order: 5
 updated: 2026-05-26
+cover: /covers/cjform.webp
 ---
 
 仓颉是华为推出的编程语言，生态还很初期，桌面上几乎没有可用的 UI 方案。
