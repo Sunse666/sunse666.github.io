@@ -2,7 +2,7 @@
 import Icon from "./Icon.astro";
 import { SITE, SOCIALS } from "../consts";
 import type { Lang } from "../i18n/ui";
-import { useTranslations } from "../i18n/utils";
+import { useTranslations, localePath } from "../i18n/utils";
 
 interface Props {
   /** Project and post counts shown under the avatar. */
@@ -14,7 +14,7 @@ const t = useTranslations(lang);
 ---
 
 <aside class="profile card">
-  <a class="avatar-wrap" href="/about/" aria-label={SITE.author}>
+  <a class="avatar-wrap" href={localePath("/about", lang)} aria-label={SITE.author}>
     <img src={SITE.avatar} alt={SITE.author} width="256" height="256" loading="lazy" />
   </a>
   <h2 class="name">{SITE.author}</h2>
