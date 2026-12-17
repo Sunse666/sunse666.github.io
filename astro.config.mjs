@@ -1,9 +1,10 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
+import { SITE } from "./src/consts.ts";
 
 export default defineConfig({
-  // Root-path site, so no base. Keep in sync with SITE.url in src/consts.ts.
-  site: "https://sunse666.github.io",
+  // Root-path site, so no base. Shared with SITE.url in src/consts.ts.
+  site: SITE.url,
   integrations: [
     sitemap({
       i18n: {
