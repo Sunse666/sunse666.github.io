@@ -61,26 +61,30 @@ const t = useTranslations(lang);
   const KEY = "theme";
   const HUE_KEY = "theme-hue";
 
-  function setMode(mode: string) {
+  function setMode(mode: string, persist = true) {
     root.dataset.theme = mode;
     root.style.colorScheme = mode;
     syncThemeColor();
-    try {
-      localStorage.setItem(KEY, mode);
-    } catch {}
+    if (persist) {
+      try {
+        localStorage.setItem(KEY, mode);
+      } catch {}
+    }
     panel?.querySelectorAll("[data-mode]").forEach((b) =>
       b.classList.toggle("on", (b as HTMLElement).dataset.mode === mode)
     );
   }
 
-  function setHue(v: string) {
+  function setHue(v: string, persist = true) {
     root.style.setProperty("--hue", v);
     if (hueVal) hueVal.textContent = v;
     if (slider) slider.value = v;
     syncThemeColor();
-    try {
-      localStorage.setItem(HUE_KEY, v);
-    } catch {}
+    if (persist) {
+      try {
+        localStorage.setItem(HUE_KEY, v);
+      } catch {}
+    }
   }
 
   // Keep the browser chrome colour in step with the accent hue.
@@ -92,12 +96,12 @@ const t = useTranslations(lang);
     meta.setAttribute("content", `hsl(${hue} 12% ${dark ? 10 : 96}%)`);
   }
 
-  // Sync controls with the stored theme.
-  setMode(root.dataset.theme === "dark" ? "dark" : "light");
+  // Sync controls with the stored theme without writing the defaults back to storage.
+  setMode(root.dataset.theme === "dark" ? "dark" : "light", false);
   const savedHue = localStorage.getItem(HUE_KEY);
   const currentHue =
     savedHue ?? (getComputedStyle(root).getPropertyValue("--hue").trim() || String(DEFAULT_HUE));
-  setHue(currentHue);
+  setHue(currentHue, false);
 
   panel?.querySelectorAll("[data-mode]").forEach((b) =>
     b.addEventListener("click", () => setMode((b as HTMLElement).dataset.mode!))
@@ -115,7 +119,7 @@ const t = useTranslations(lang);
   document.getElementById("theme-open")?.addEventListener("click", () => {
     if (!panel) return;
     panel.hidden = false;
-    setMode(root.dataset.theme === "dark" ? "dark" : "light");
+    setMode(root.dataset.theme === "dark" ? "dark" : "light", false);
   });
 
   document.addEventListener("keydown", (e) => {
