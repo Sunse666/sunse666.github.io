@@ -153,8 +153,8 @@ The mapping lives in `global.css` as `--font-banner-title`, `--font-banner-subti
 ## License
 
 Site content (project write-ups, blog posts and other prose) is licensed under
-[CC BY-NC-SA 4.0](LICENSE). The site code itself is not covered by that licence; no
-separate code licence is declared yet.
+[CC BY-NC-SA 4.0](LICENSE). The site code itself is not covered by that licence
+(`package.json` marks it `UNLICENSED`).
 Project repositories linked from the cards keep their own licences.
 
 ## Notes
