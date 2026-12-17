@@ -59,7 +59,8 @@
 /* ── tokens ────────────────────────────────────────────
    Light by default; dark overrides via data-theme. */
 :root {
-  --hue: 165;
+  /* --hue is set on <html> from DEFAULT_HUE in src/consts.ts so the
+     theme panel, theme-color meta and the CSS share one source. */
 
   /* light */
   --bg: oklch(0.95 0.01 var(--hue));

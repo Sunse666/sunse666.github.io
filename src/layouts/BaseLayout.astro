@@ -16,7 +16,7 @@ import ThemePanel from "../components/ThemePanel.astro";
 import BackToTop from "../components/BackToTop.astro";
 import Toc from "../components/Toc.astro";
 import FloatingToc from "../components/FloatingToc.astro";
-import { SITE } from "../consts";
+import { DEFAULT_HUE, SITE } from "../consts";
 import type { Lang } from "../i18n/ui";
 import { localePath, useTranslations } from "../i18n/utils";
 
@@ -72,7 +72,7 @@ const rssHref = localePath("/rss.xml", lang);
 ---
 
 <!doctype html>
-<html lang={lang === "en" ? "en" : "zh-CN"}>
+<html lang={lang === "en" ? "en" : "zh-CN"} style={`--hue:${DEFAULT_HUE}`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -99,8 +99,8 @@ const rssHref = localePath("/rss.xml", lang);
     <title>{pageTitle}</title>
     <meta name="description" content={siteDescription} />
     <meta name="author" content={SITE.author} />
-    <meta name="theme-color" content="hsl(165 12% 96%)" />
-    <script is:inline>
+    <meta name="theme-color" content={`hsl(${DEFAULT_HUE} 12% 96%)`} />
+    <script is:inline define:vars={{ DEFAULT_HUE }}>
       // Apply the stored theme before paint to avoid a flash.
       (() => {
         try {
@@ -111,7 +111,7 @@ const rssHref = localePath("/rss.xml", lang);
           const hue = localStorage.getItem("theme-hue");
           if (hue) document.documentElement.style.setProperty("--hue", hue);
           const meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute("content", `hsl(${hue ?? 165} 12% ${mode === "dark" ? 10 : 96}%)`);
+          if (meta) meta.setAttribute("content", `hsl(${hue ?? DEFAULT_HUE} 12% ${mode === "dark" ? 10 : 96}%)`);
         } catch {
           document.documentElement.dataset.theme = "light";
         }

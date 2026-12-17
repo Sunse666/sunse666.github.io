@@ -67,7 +67,8 @@ Click the gear icon in the top right to open the appearance panel:
 
 Choices are stored in localStorage. Light is the default; the site does not follow the OS setting.
 
-**To change the default hue**: edit `:root { --hue: 165; }` in `src/styles/global.css`.
+**To change the default hue**: edit `DEFAULT_HUE` in `src/consts.ts`. It is applied to `<html>` inline as
+`--hue`, and the theme panel, `theme-color` meta and inline pre-paint script all read from it.
 
 | Token | Light | Dark |
 |---|---|---|

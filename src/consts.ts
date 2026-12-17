@@ -1,3 +1,6 @@
+/** Default accent hue; applied to <html> as --hue on every page. */
+export const DEFAULT_HUE = 165;
+
 /** Locale independent site facts; all copy lives in src/i18n/ui.ts. */
 export const SITE = {
   title: "Sunse666",

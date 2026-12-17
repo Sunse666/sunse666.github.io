@@ -1,6 +1,7 @@
 ---
 import type { Lang } from "../i18n/ui";
 import { useTranslations } from "../i18n/utils";
+import { DEFAULT_HUE } from "../consts";
 
 interface Props {
   lang: Lang;
@@ -33,9 +34,9 @@ const t = useTranslations(lang);
     <div class="hue">
       <div class="hue-label">
         <span>{t("theme.hue")}</span>
-        <b id="hue-val">165</b>
+        <b id="hue-val">{DEFAULT_HUE}</b>
       </div>
-      <input id="hue-slider" type="range" min="0" max="360" step="1" value="165" aria-label={t("theme.hueAria")} />
+      <input id="hue-slider" type="range" min="0" max="360" step="1" value={DEFAULT_HUE} aria-label={t("theme.hueAria")} />
       <div class="presets">
         <button type="button" data-hue="140" style="--c:oklch(.7 .14 140)" aria-label={t("theme.preset.forest")}></button>
         <button type="button" data-hue="165" style="--c:oklch(.7 .14 165)" aria-label={t("theme.preset.teal")}></button>
@@ -51,6 +52,8 @@ const t = useTranslations(lang);
 </div>
 
 <script>
+  import { DEFAULT_HUE } from "../consts";
+
   const root = document.documentElement;
   const panel = document.getElementById("theme-panel");
   const slider = document.getElementById("hue-slider") as HTMLInputElement | null;
@@ -84,7 +87,7 @@ const t = useTranslations(lang);
   function syncThemeColor() {
     const meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) return;
-    const hue = getComputedStyle(root).getPropertyValue("--hue").trim() || "165";
+    const hue = getComputedStyle(root).getPropertyValue("--hue").trim() || String(DEFAULT_HUE);
     const dark = root.dataset.theme === "dark";
     meta.setAttribute("content", `hsl(${hue} 12% ${dark ? 10 : 96}%)`);
   }
@@ -92,7 +95,8 @@ const t = useTranslations(lang);
   // Sync controls with the stored theme.
   setMode(root.dataset.theme === "dark" ? "dark" : "light");
   const savedHue = localStorage.getItem(HUE_KEY);
-  const currentHue = savedHue ?? getComputedStyle(root).getPropertyValue("--hue").trim() ?? "165";
+  const currentHue =
+    savedHue ?? (getComputedStyle(root).getPropertyValue("--hue").trim() || String(DEFAULT_HUE));
   setHue(currentHue);
 
   panel?.querySelectorAll("[data-mode]").forEach((b) =>
