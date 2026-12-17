@@ -25,8 +25,9 @@ The site is bilingual. Chinese lives at `/`, English at `/en/`.
 Adding a string means adding the key to both tables in `ui.ts`; missing keys fall back to the key name.
 
 **Article bodies are not translated.** Project markdown under `src/content/projects/` keeps its Chinese
-body, but each file carries `titleEn` and `summaryEn` so lists, cards and metadata read in English on
-`/en/`. Category names get an English label from the `CATEGORY_KEY` map in `src/utils/facets.ts`.
+body, but each file carries `summaryEn` (and optionally `titleEn`) so lists, cards and metadata read in
+English on `/en/`. `titleEn` is only needed when the project name itself is translated. Category names get
+an English label from the `CATEGORY_KEY` map in `src/utils/facets.ts`.
 
 ### Adding an English post
 
@@ -146,5 +147,5 @@ The mapping lives in `global.css` as `--font-banner-title`, `--font-banner-subti
 ## Notes
 
 - Astro is pinned to 6.x (local Node is 22.20.0; Astro 7 requires >= 22.23.4)
-- The colored block on each card is a CSS gradient, not an image
-- Responsive: the right column collapses below 1200px, single column below 860px
+- Project cards use `cover` image when present; otherwise the colored block is a CSS gradient
+- Responsive: the right column collapses below 1280px, single column below 768px (see `BaseLayout.astro`)

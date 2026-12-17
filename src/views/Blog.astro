@@ -59,16 +59,16 @@ const covers = ["green", "blue", "purple", "amber"] as const;
     <section class="list">
       {posts.map((p, i) => (
         <div class="entry" data-tags={p.data.tags.join("|")}>
-        <PostCard
-          lang={lang}
-          title={p.data.title}
-          description={p.data.description}
-          href={localePath(`/blog/${postSlug(p.id)}/`, lang)}
-          date={formatDate(p.data.pubDate)}
-          category={p.data.tags[0] ?? t("blog.fallbackCategory")}
-          tags={p.data.tags}
-          cover={covers[i % covers.length]}
-        />
+          <PostCard
+            lang={lang}
+            title={p.data.title}
+            description={p.data.description}
+            href={localePath(`/blog/${postSlug(p.id)}/`, lang)}
+            date={formatDate(p.data.pubDate)}
+            category={p.data.tags[0] ?? t("blog.fallbackCategory")}
+            tags={p.data.tags}
+            cover={covers[i % covers.length]}
+          />
         </div>
       ))}
     </section>
