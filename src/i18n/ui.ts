@@ -18,6 +18,7 @@ const zh = {
   "nav.blog": "文章",
   "nav.archive": "归档",
   "nav.about": "关于",
+  "nav.group.blog": "内容",
   "nav.search": "搜索",
   "nav.appearance": "外观设置",
 
@@ -157,6 +158,7 @@ const en: Record<keyof typeof zh, string> = {
   "nav.blog": "Blog",
   "nav.archive": "Archive",
   "nav.about": "About",
+  "nav.group.blog": "Content",
   "nav.search": "Search",
   "nav.appearance": "Appearance",
 

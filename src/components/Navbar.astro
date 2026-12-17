@@ -11,13 +11,25 @@ interface Props {
 const { active, lang } = Astro.props;
 const t = useTranslations(lang);
 
-const items = [
+const rawItems = [
   { href: "/", key: "nav.home", icon: "home" },
   { href: "/projects", key: "nav.projects", icon: "folder" },
-  { href: "/blog", key: "nav.blog", icon: "note" },
-  { href: "/archive", key: "nav.archive", icon: "layers" },
+  {
+    key: "nav.group.blog",
+    icon: "note",
+    children: [
+      { href: "/blog", key: "nav.blog", icon: "note" },
+      { href: "/archive", key: "nav.archive", icon: "layers" },
+    ],
+  },
   { href: "/about", key: "nav.about", icon: "user" },
-].map((item) => ({ ...item, href: localePath(item.href, lang), label: t(item.key) }));
+];
+const items = rawItems.map((item) => ({
+  ...item,
+  href: item.href ? localePath(item.href, lang) : undefined,
+  label: t(item.key),
+  children: item.children?.map((c) => ({ ...c, href: localePath(c.href, lang), label: t(c.key) })),
+}));
 
 // Swap the leading locale segment while keeping the current page.
 const raw = Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/";
@@ -36,15 +48,43 @@ const otherHref = other === "zh" ? path : `/en${path}`;
 
     <ul class="menu">
       {items.map((item) => (
-        <li>
-          <a
-            href={item.href}
-            class:list={[{ on: active === item.key }]}
-            aria-current={active === item.key ? "page" : undefined}
-          >
-            <Icon name={item.icon} size={15} />
-            <span>{item.label}</span>
-          </a>
+        <li class:list={[{ dropdown: item.children }]}>
+          {item.children ? (
+            <>
+              <button
+                type="button"
+                class:list={["trigger", { on: item.children.some((c) => c.key === active) }]}
+                data-dropdown
+                aria-expanded="false"
+                aria-haspopup="true"
+              >
+                <Icon name={item.icon} size={15} />
+                <span>{item.label}</span>
+                <svg class="arrow" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="panel">
+                {item.children.map((c) => (
+                  <a
+                    href={c.href}
+                    class:list={[{ on: active === c.key }]}
+                    aria-current={active === c.key ? "page" : undefined}
+                  >
+                    <Icon name={c.icon} size={15} />
+                    <span>{c.label}</span>
+                  </a>
+                ))}
+              </div>
+            </>
+          ) : (
+            <a
+              href={item.href}
+              class:list={[{ on: active === item.key }]}
+              aria-current={active === item.key ? "page" : undefined}
+            >
+              <Icon name={item.icon} size={15} />
+              <span>{item.label}</span>
+            </a>
+          )}
         </li>
       ))}
     </ul>
@@ -94,6 +134,7 @@ const otherHref = other === "zh" ? path : `/en${path}`;
   .nav {
     max-width: var(--page-width);
     margin: 0 auto;
+    overflow: visible;
     height: var(--navbar-h);
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -149,11 +190,72 @@ const otherHref = other === "zh" ? path : `/en${path}`;
     color: var(--fg);
     transition: color 0.18s, background 0.18s;
   }
-  .menu a:hover {
+  .menu a:hover,
+  .menu .trigger:hover {
     background: var(--btn-plain-bg-hover);
   }
-  .menu a.on {
+  .menu a.on,
+  .menu .trigger.on {
     color: var(--primary);
+  }
+  .menu .trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--fg);
+    transition: color 0.18s, background 0.18s;
+  }
+  .menu .trigger .arrow {
+    transition: transform 0.2s;
+  }
+  .menu .dropdown:hover .trigger .arrow,
+  .menu .dropdown:focus-within .trigger .arrow {
+    transform: rotate(180deg);
+  }
+  .menu .dropdown {
+    position: relative;
+  }
+  .menu .panel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    min-width: 11rem;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    background: var(--card);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateY(-0.25rem);
+    pointer-events: none;
+    transition: opacity 0.15s, transform 0.15s;
+    z-index: 50;
+  }
+  :global([data-theme="dark"]) .menu .panel {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  .menu .panel a {
+    height: 2.25rem;
+    padding: 0 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .menu .dropdown:hover .panel,
+  .menu .dropdown:focus-within .panel,
+  .menu .dropdown.open .panel {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
   }
 
   .tools {
@@ -161,6 +263,7 @@ const otherHref = other === "zh" ? path : `/en${path}`;
     display: flex;
     align-items: center;
     gap: 0.4rem;
+    min-width: 0;
   }
   .search-btn {
     display: flex;
@@ -225,12 +328,17 @@ const otherHref = other === "zh" ? path : `/en${path}`;
     }
   }
   @media (max-width: 767px) {
-    .menu span,
+    .menu > li > a > span,
+    .menu > li > .trigger > span,
     .brand-text {
       display: none;
     }
-    .menu a {
+    .menu a,
+    .menu .trigger {
       padding: 0.42rem 0.6rem;
+    }
+    .menu .trigger .arrow {
+      display: none;
     }
     .search-btn span {
       display: none;
@@ -253,3 +361,31 @@ const otherHref = other === "zh" ? path : `/en${path}`;
     }
   }
 </style>
+
+<script>
+  // Open the dropdown on touch, close it on Escape or outside click.
+  const dropdowns = Array.from(document.querySelectorAll<HTMLElement>(".menu .dropdown"));
+  for (const item of dropdowns) {
+    const trigger = item.querySelector<HTMLButtonElement>(".trigger");
+    trigger?.addEventListener("click", (e) => {
+      e.preventDefault();
+      const open = item.classList.toggle("open");
+      trigger.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    for (const item of document.querySelectorAll<HTMLElement>(".menu .dropdown.open")) {
+      item.classList.remove("open");
+      item.querySelector(".trigger")?.setAttribute("aria-expanded", "false");
+    }
+  });
+  document.addEventListener("click", (e) => {
+    for (const item of document.querySelectorAll<HTMLElement>(".menu .dropdown.open")) {
+      if (!item.contains(e.target as Node)) {
+        item.classList.remove("open");
+        item.querySelector(".trigger")?.setAttribute("aria-expanded", "false");
+      }
+    }
+  });
+</script>
