@@ -41,9 +41,9 @@ const t = useTranslations(lang);
   const results = document.getElementById("search-results");
   const openBtns = [document.getElementById("search-open")];
 
-  const hint = results?.dataset.hint ?? "Type to start searching";
+  const hint = results?.dataset.hint ?? "";
   const currentLang = document.documentElement.lang.startsWith("en") ? "en" : "zh";
-  const empty = results?.dataset.empty ?? "No results found";
+  const empty = results?.dataset.empty ?? "";
 
   const escapeHtml = (value: string) =>
     value.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch] as string);

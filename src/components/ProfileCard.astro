@@ -19,7 +19,7 @@ const t = useTranslations(lang);
   </a>
   <h2 class="name">{SITE.author}</h2>
   <div class="name-bar"></div>
-  <p class="hello">Hello, I'm {SITE.author}.</p>
+  <p class="hello">{t("profile.hello", { author: SITE.author })}</p>
   <div class="socials">
     {SOCIALS.map((s) => (
       <a href={s.href} rel={s.href.startsWith("http") ? "noopener" : undefined} aria-label={s.label}>

@@ -54,6 +54,7 @@ const zh = {
   "label.build": "构建平台",
   "label.version": "站点版本",
   "label.license": "内容许可",
+  "profile.hello": "你好，我是 {author}。",
 
   "stats.projects": "项目",
   "stats.categories": "分类",
@@ -114,6 +115,7 @@ const zh = {
   "archive.items": "{count} 项",
   "archive.kindProject": "项目",
   "archive.kindPost": "文章",
+  "archive.top": "Top 10",
 
   "about.title": "关于",
   "about.p1":
@@ -194,6 +196,7 @@ const en: Record<keyof typeof zh, string> = {
   "label.build": "Build",
   "label.version": "Version",
   "label.license": "License",
+  "profile.hello": "Hello, I'm {author}.",
 
   "stats.projects": "Projects",
   "stats.categories": "Categories",
@@ -254,6 +257,7 @@ const en: Record<keyof typeof zh, string> = {
   "archive.items": "{count} items",
   "archive.kindProject": "Project",
   "archive.kindPost": "Post",
+  "archive.top": "Top 10",
 
   "about.title": "About",
   "about.p1":
