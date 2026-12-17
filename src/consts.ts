@@ -1,3 +1,5 @@
+import pkg from "../package.json";
+
 /** Default accent hue; applied to <html> as --hue on every page. */
 export const DEFAULT_HUE = 165;
 
@@ -18,7 +20,8 @@ export const SITE = {
   ],
   /** Site launch date, used for the uptime stat. */
   since: "2026-05-01",
-  version: "v1.0.0",
+  /** Derived from package.json so the site and the package never drift. */
+  version: `v${pkg.version}`,
   buildPlatform: "GitHub Pages",
   license: "CC BY-NC-SA 4.0",
 };
