@@ -42,7 +42,7 @@ const github = SOCIALS.find((s) => s.icon === "github");
 
 <header class="nav-wrap">
   <nav class="nav card">
-    <a class="brand" href={localePath("/", lang)}>
+    <a class="brand" href={localePath("/", lang)} aria-label={SITE.title}>
       <span class="brand-mark"><Icon name="code" size={17} /></span>
       <span class="brand-text">{SITE.title}</span>
     </a>
@@ -58,6 +58,7 @@ const github = SOCIALS.find((s) => s.icon === "github");
                 data-dropdown
                 aria-expanded="false"
                 aria-haspopup="true"
+                aria-label={item.label}
               >
                 <Icon name={item.icon} size={15} />
                 <span>{item.label}</span>
@@ -81,6 +82,7 @@ const github = SOCIALS.find((s) => s.icon === "github");
               href={item.href}
               class:list={[{ on: active === item.key }]}
               aria-current={active === item.key ? "page" : undefined}
+              aria-label={item.label}
             >
               <Icon name={item.icon} size={15} />
               <span>{item.label}</span>
