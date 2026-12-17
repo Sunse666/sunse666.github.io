@@ -11,10 +11,14 @@ export function readingTime(body: string | undefined, lang: Lang = "zh"): string
   return t("readingTime.value", { minutes });
 }
 
-/** Canonical date string used by cards, metadata, the archive and calendar marks. */
+/**
+ * Canonical date string used by cards, metadata, the archive and calendar marks.
+ * Frontmatter dates are UTC midnight, so read UTC fields; local getters would
+ * shift the day for viewers west of UTC.
+ */
 export function formatDate(d: Date): string {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(d.getUTCDate()).padStart(2, "0");
   return `${y}-${m}-${day}`;
 }

@@ -47,7 +47,7 @@ const entries: Entry[] = [
 
 const byYear = new Map<number, Entry[]>();
 for (const e of entries) {
-  const y = e.date.getFullYear();
+  const y = e.date.getUTCFullYear();
   if (!byYear.has(y)) byYear.set(y, []);
   byYear.get(y)!.push(e);
 }
