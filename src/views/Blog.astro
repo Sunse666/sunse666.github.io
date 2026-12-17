@@ -55,8 +55,10 @@ const covers = ["green", "blue", "purple", "amber"] as const;
     ]}
   />
 
+  <p class="empty card" id="filter-empty" data-empty={t("blog.emptyFilter")} hidden></p>
+
   {posts.length > 0 ? (
-    <section class="list">
+    <section class="list" id="blog-list">
       {posts.map((p, i) => (
         <div class="entry" data-tags={p.data.tags.join("|")}>
           <PostCard
@@ -95,6 +97,11 @@ const covers = ["green", "blue", "purple", "amber"] as const;
       const tags = (entry.dataset.tags ?? "").split("|");
       if (!tags.includes(kw)) entry.remove();
     });
+    const empty = document.getElementById("filter-empty");
+    if (empty && !document.querySelector(".entry")) {
+      empty.textContent = empty.dataset.empty ?? "";
+      empty.hidden = false;
+    }
     document.getElementById("filter-clear")?.addEventListener("click", () => {
       location.href = location.pathname;
     });

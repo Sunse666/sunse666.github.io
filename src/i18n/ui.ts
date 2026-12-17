@@ -89,6 +89,7 @@ const zh = {
   "projects.subtitle": "{count} 个开源项目，分 {groups} 类",
   "projects.all": "全部",
   "projects.filter": "筛选：",
+  "projects.empty": "没有找到匹配的项目",
   "projects.updated": "{date} 更新",
   "projects.runFullscreen": "全屏运行",
   "projects.liveDemo": "在线演示",
@@ -107,6 +108,7 @@ const zh = {
   "blog.emptyTitle": "还没有文章",
   "blog.emptyBody": "目前这个站主要用来放项目。等有想写的东西，会出现在这里。",
   "blog.emptyAction": "先看看项目 →",
+  "blog.emptyFilter": "没有找到匹配的文章",
   "blog.older": "更早",
   "blog.newer": "更新",
 
@@ -231,6 +233,7 @@ const en: Record<keyof typeof zh, string> = {
   "projects.subtitle": "{count} open-source projects across {groups} categories",
   "projects.all": "All",
   "projects.filter": "Filter:",
+  "projects.empty": "No projects matched",
   "projects.updated": "Updated {date}",
   "projects.runFullscreen": "Run fullscreen",
   "projects.liveDemo": "Live demo",
@@ -249,6 +252,7 @@ const en: Record<keyof typeof zh, string> = {
   "blog.emptyTitle": "No posts yet",
   "blog.emptyBody": "This site is mostly a project showcase. Anything worth writing will show up here.",
   "blog.emptyAction": "Browse projects →",
+  "blog.emptyFilter": "No posts matched",
   "blog.older": "Older",
   "blog.newer": "Newer",
 

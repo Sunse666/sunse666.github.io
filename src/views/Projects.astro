@@ -47,6 +47,8 @@ const covers = ["green", "blue", "purple", "amber"] as const;
     </button>
   </div>
 
+  <p class="empty-filter card" id="filter-empty" data-empty={t("projects.empty")} hidden></p>
+
   <CategoryBar
     lang={lang}
     home={{ href: localePath("/", lang) }}
@@ -103,6 +105,12 @@ const covers = ["green", "blue", "purple", "amber"] as const;
     document.querySelectorAll<HTMLElement>(".group").forEach((g) => {
       if (!g.querySelector(".post")) g.remove();
     });
+    // Show an empty state when the query matches nothing.
+    const empty = document.getElementById("filter-empty");
+    if (empty && !document.querySelector(".list .post")) {
+      empty.textContent = empty.dataset.empty ?? "";
+      empty.hidden = false;
+    }
     document.getElementById("filter-clear")?.addEventListener("click", () => {
       location.href = location.pathname;
     });
@@ -137,5 +145,11 @@ const covers = ["green", "blue", "purple", "amber"] as const;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+  }
+  .empty-filter {
+    padding: 1.5rem 1rem;
+    text-align: center;
+    font-size: 0.86rem;
+    color: var(--muted);
   }
 </style>
