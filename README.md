@@ -82,7 +82,7 @@ Choices are stored in localStorage. Light is the default; the site does not foll
 
 - Avatar: replace `public/avatar.png` (square, 400×400 or larger recommended)
 - Banner: picks one image from `SITE.bannerImages` at random on each visit. Five images live
-  under `public/banners/` (sourced from `D:\IO\Nodejs\koishi`). Add or replace entries in the
+  under `public/banners/`. Add or replace entries in the
   array in `src/consts.ts`; an empty array falls back to the hue-driven CSS gradient.
 - Covers: project cards read `cover` from frontmatter. Images live under `public/covers/`; a
   card without one keeps the hue-driven gradient.
@@ -128,9 +128,15 @@ and the sitemap repeats them as `xhtml:link` entries via the `i18n` option in `a
 ### Type checking
 
 `npm run check` needs `@astrojs/check` and `typescript`, both already in devDependencies.
-The `overrides` block in `package.json` is required: the wasm module behind `@astrojs/astro2tsx`
-needs `@emnapi/runtime` 2.x, but sharp pulls 1.x. Without the pin, `astro check` fails with
-`convertToTsx is not a function`.
+The `overrides` block in `package.json` has two pins:
+
+- `vite`: Astro 6 depends on Vite 7, but a transitive optional peer pulls Vite 8. Pinning to
+  `^7` keeps the tree on one Vite and silences Astro's startup warning.
+- `@napi-rs/wasm-runtime`: the wasm module behind `@astrojs/astro2tsx` needs `@emnapi/runtime` 2.x,
+  but sharp pulls 1.x. Without the pin, `astro check` fails with `convertToTsx is not a function`.
+
+Requires Node >= 22.12.0 (`engines.node` in `package.json`); local Node is 22.20.0 and Astro 7
+would need >= 22.23.4.
 
 ## Fonts
 
@@ -143,6 +149,13 @@ The site self-hosts three latin woff2 sets under `public/fonts/` (downloaded fro
 
 The mapping lives in `global.css` as `--font-banner-title`, `--font-banner-subtitle` and
 `--font-code`. The body font stack is the system UI stack, matching the Firefly demo.
+
+## License
+
+Site content (project write-ups, blog posts and other prose) is licensed under
+[CC BY-NC-SA 4.0](LICENSE). The site code itself is not covered by that licence; no
+separate code licence is declared yet.
+Project repositories linked from the cards keep their own licences.
 
 ## Notes
 
