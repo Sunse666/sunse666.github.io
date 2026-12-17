@@ -10,7 +10,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<div class="search-modal" id="search-modal" hidden>
+<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label={t("nav.search")} hidden>
   <div class="backdrop" data-close></div>
   <div class="panel">
     <div class="input-row">
@@ -19,6 +19,7 @@ const t = useTranslations(lang);
         type="search"
         id="search-input"
         placeholder={t("search.placeholder")}
+        aria-label={t("search.placeholder")}
         autocomplete="off"
         spellcheck="false"
       />
@@ -27,6 +28,7 @@ const t = useTranslations(lang);
     <div
       class="results"
       id="search-results"
+      aria-live="polite"
       data-hint={t("search.hint")}
       data-empty={t("search.empty")}
     >
@@ -102,8 +104,11 @@ const t = useTranslations(lang);
     render(hits, query);
   }
 
+  let previouslyFocused: Element | null = null;
+
   function open() {
     if (!modal || !input) return;
+    if (modal.hidden) previouslyFocused = document.activeElement;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     input.value = "";
@@ -112,10 +117,32 @@ const t = useTranslations(lang);
   }
 
   function close() {
-    if (!modal) return;
+    if (!modal || modal.hidden) return;
     modal.hidden = true;
     document.body.style.overflow = "";
+    if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
+    previouslyFocused = null;
   }
+
+  // Keep Tab inside the open dialog.
+  modal?.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const focusable = Array.from(
+      modal.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    );
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
 
   openBtns.forEach((b) => b?.addEventListener("click", open));
   modal?.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", close));

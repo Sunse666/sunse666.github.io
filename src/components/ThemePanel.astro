@@ -10,7 +10,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<div class="theme-panel" id="theme-panel" hidden>
+<div class="theme-panel" id="theme-panel" role="dialog" aria-modal="true" aria-label={t("card.appearance")} hidden>
   <div class="backdrop" data-close></div>
   <div class="panel card">
     <div class="head">
@@ -110,20 +110,51 @@ const t = useTranslations(lang);
     b.addEventListener("click", () => setHue((b as HTMLElement).dataset.hue!))
   );
   slider?.addEventListener("input", () => setHue(slider.value));
-  panel?.querySelectorAll("[data-close]").forEach((el) =>
-    el.addEventListener("click", () => {
-      if (panel) panel.hidden = true;
-    })
-  );
+  let previouslyFocused: Element | null = null;
 
-  document.getElementById("theme-open")?.addEventListener("click", () => {
+  function openPanel() {
     if (!panel) return;
+    if (panel.hidden) previouslyFocused = document.activeElement;
     panel.hidden = false;
     setMode(root.dataset.theme === "dark" ? "dark" : "light", false);
+    panel.querySelector<HTMLButtonElement>("[data-mode]")?.focus();
+  }
+
+  function closePanel() {
+    if (!panel || panel.hidden) return;
+    panel.hidden = true;
+    if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
+    previouslyFocused = null;
+  }
+
+  panel?.querySelectorAll("[data-close]").forEach((el) =>
+    el.addEventListener("click", () => closePanel())
+  );
+
+  // Keep Tab inside the open dialog.
+  panel?.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const focusable = Array.from(
+      panel.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    );
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   });
 
+  document.getElementById("theme-open")?.addEventListener("click", openPanel);
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && panel && !panel.hidden) panel.hidden = true;
+    if (e.key === "Escape" && panel && !panel.hidden) closePanel();
   });
 </script>
 
