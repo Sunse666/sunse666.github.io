@@ -5,7 +5,7 @@ import Icon from "../components/Icon.astro";
 import { projectFacets } from "../utils/facets";
 import { formatDate } from "../utils/readingTime";
 import { useTranslations, localePath } from "../i18n/utils";
-import { projectTitle, projectSummary } from "../i18n/content";
+import { getPosts, projectTitle, projectSummary } from "../i18n/content";
 import type { Lang } from "../i18n/ui";
 
 interface Props {
@@ -22,6 +22,7 @@ const { embed, demo, repo, lang: stack, category, updated } = project.data;
 const runUrl = embed ?? demo;
 
 const all = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const posts = await getPosts(lang);
 const idx = all.findIndex((p) => p.id === project.id);
 const prev = idx > 0 ? all[idx - 1] : undefined;
 const next = idx < all.length - 1 ? all[idx + 1] : undefined;
@@ -36,7 +37,7 @@ const facets = await projectFacets(lang);
   active="nav.projects"
   bannerTitle={title}
   bannerSubtitle={summary}
-  profileStats={{ projects: all.length, posts: 0 }}
+  profileStats={{ projects: all.length, posts: posts.length }}
   rightbar={false}
 >
 

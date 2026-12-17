@@ -1,6 +1,6 @@
 ---
 import Icon from "./Icon.astro";
-import { SITE } from "../consts";
+import { SITE, SOCIALS } from "../consts";
 import type { Lang } from "../i18n/ui";
 import { localePath, useTranslations } from "../i18n/utils";
 
@@ -37,6 +37,7 @@ const raw = Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/";
 const path = /^\/404\/?$/.test(raw) ? "/" : raw;
 const other: Lang = lang === "en" ? "zh" : "en";
 const otherHref = other === "zh" ? path : `/en${path}`;
+const github = SOCIALS.find((s) => s.icon === "github");
 ---
 
 <header class="nav-wrap">
@@ -103,9 +104,11 @@ const otherHref = other === "zh" ? path : `/en${path}`;
       >
         {t(`nav.badge.${other}`)}
       </a>
-      <a class="icon-btn" href="https://github.com/Sunse666" target="_blank" rel="noopener" aria-label="GitHub">
-        <Icon name="github" size={16} />
-      </a>
+      {github && (
+        <a class="icon-btn" href={github.href} target="_blank" rel="noopener" aria-label={github.label}>
+          <Icon name="github" size={16} />
+        </a>
+      )}
       <a class="icon-btn" href={localePath("/rss.xml", lang)} aria-label="RSS">
         <Icon name="rss" size={16} />
       </a>

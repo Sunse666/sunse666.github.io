@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 import Icon from "../components/Icon.astro";
 import { SITE, SOCIALS } from "../consts";
 import { projectFacets, anchorId as anchorIdOf } from "../utils/facets";
+import { getPosts } from "../i18n/content";
 import { useTranslations, localePath } from "../i18n/utils";
 import type { Lang } from "../i18n/ui";
 
@@ -14,6 +15,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const all = await getCollection("projects");
+const posts = await getPosts(lang);
 const facets = await projectFacets(lang);
 
 const langs = new Map<string, number>();
@@ -30,7 +32,7 @@ for (const p of all) cats.set(p.data.category, (cats.get(p.data.category) ?? 0) 
   active="nav.about"
   bannerTitle={t("about.title")}
   bannerSubtitle={t("site.subtitle")}
-  profileStats={{ projects: all.length, posts: 0 }}
+  profileStats={{ projects: all.length, posts: posts.length }}
   categories={facets.categories}
   tags={facets.tags}
   calendarMarks={facets.calendarMarks}

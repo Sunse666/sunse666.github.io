@@ -39,8 +39,8 @@ const projects = defineCollection({
     order: z.number().default(99),
     /** Cover image path under public/, e.g. "/covers/quera.webp". */
     cover: z.string().optional(),
-    /** Last update date. */
-    updated: z.coerce.date().optional(),
+    /** Last update date; shown on cards, detail pages and the archive. */
+    updated: z.coerce.date(),
   }),
 });
 

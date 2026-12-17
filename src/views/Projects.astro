@@ -4,7 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CategoryBar from "../components/CategoryBar.astro";
 import PostCard from "../components/PostCard.astro";
 import { projectFacets, anchorId } from "../utils/facets";
-import { projectTitle, projectSummary } from "../i18n/content";
+import { getPosts, projectTitle, projectSummary } from "../i18n/content";
 import { formatDate } from "../utils/readingTime";
 import { useTranslations, localePath } from "../i18n/utils";
 import type { Lang } from "../i18n/ui";
@@ -16,6 +16,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const posts = await getPosts(lang);
 const facets = await projectFacets(lang);
 
 // Group by the raw category so anchors and counts match across locales.
@@ -33,7 +34,7 @@ const covers = ["green", "blue", "purple", "amber"] as const;
   active="nav.projects"
   bannerTitle={t("projects.title")}
   bannerSubtitle={t("projects.subtitle", { count: projects.length, groups: groups.size })}
-  profileStats={{ projects: projects.length, posts: 0 }}
+  profileStats={{ projects: projects.length, posts: posts.length }}
   categories={facets.categories}
   tags={facets.tags}
   calendarMarks={facets.calendarMarks}
