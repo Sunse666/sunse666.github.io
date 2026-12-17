@@ -5,6 +5,7 @@ import CategoryBar from "../components/CategoryBar.astro";
 import PostCard from "../components/PostCard.astro";
 import { projectFacets, anchorId } from "../utils/facets";
 import { projectTitle, projectSummary } from "../i18n/content";
+import { formatDate } from "../utils/readingTime";
 import { useTranslations, localePath } from "../i18n/utils";
 import type { Lang } from "../i18n/ui";
 
@@ -24,8 +25,6 @@ for (const p of projects) {
   groups.get(p.data.category)!.push(p);
 }
 const covers = ["green", "blue", "purple", "amber"] as const;
-const day = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 ---
 
 <BaseLayout
@@ -73,7 +72,7 @@ const day = (d: Date) =>
             title={projectTitle(p, lang)}
             description={projectSummary(p, lang)}
             href={localePath(`/projects/${p.id}/`, lang)}
-            date={p.data.updated ? day(p.data.updated) : undefined}
+            date={p.data.updated ? formatDate(p.data.updated) : undefined}
             category={facets.categoryLabel(raw)}
             tags={[p.data.lang]}
             cover={covers[i % covers.length]}

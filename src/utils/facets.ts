@@ -1,6 +1,7 @@
 import { getCollection } from "astro:content";
 import { defaultLang, type Lang } from "../i18n/ui";
 import { useTranslations } from "../i18n/utils";
+import { formatDate } from "./readingTime";
 
 export interface Facet {
   label: string;
@@ -59,13 +60,9 @@ export async function projectFacets(lang: Lang = defaultLang) {
       href: `${prefix}/projects/?q=${encodeURIComponent(label)}`,
     }));
 
-  const pad2 = (n: number) => String(n).padStart(2, "0");
   const calendarMarks = projects
     .filter((p) => p.data.updated)
-    .map((p) => {
-      const d = p.data.updated!;
-      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-    });
+    .map((p) => formatDate(p.data.updated!));
 
   return {
     categories,

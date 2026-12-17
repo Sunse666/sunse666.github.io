@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { projectFacets } from "../utils/facets";
 import { getPosts, postSlug, projectTitle, projectSummary } from "../i18n/content";
+import { formatDate } from "../utils/readingTime";
 import { localePath, useTranslations } from "../i18n/utils";
 import type { Lang } from "../i18n/ui";
 
@@ -24,9 +25,6 @@ type Entry = {
   date: Date;
   tags: string[];
 };
-
-const pad2 = (n: number) => String(n).padStart(2, "0");
-const fmt = (d: Date) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 
 const entries: Entry[] = [
   ...projects.map((p) => ({
@@ -105,7 +103,7 @@ const postKind = t("archive.kindPost");
       <ul class="timeline">
         {byYear.get(year)!.map((e) => (
           <li>
-            <time>{fmt(e.date)}</time>
+            <time>{formatDate(e.date)}</time>
             <a href={e.href}>
               <span class="kind" class:list={[{ article: e.kind === postKind }]}>{e.kind}</span>
               <strong>{e.title}</strong>
