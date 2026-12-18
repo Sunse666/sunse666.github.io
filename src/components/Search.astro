@@ -20,6 +20,10 @@ const t = useTranslations(lang);
         id="search-input"
         placeholder={t("search.placeholder")}
         aria-label={t("search.placeholder")}
+        role="combobox"
+        aria-expanded="false"
+        aria-controls="search-results"
+        aria-autocomplete="list"
         autocomplete="off"
         spellcheck="false"
       />
@@ -28,6 +32,8 @@ const t = useTranslations(lang);
     <div
       class="results"
       id="search-results"
+      role="listbox"
+      aria-label={t("search.placeholder")}
       aria-live="polite"
       data-hint={t("search.hint")}
       data-empty={t("search.empty")}
@@ -63,14 +69,16 @@ const t = useTranslations(lang);
   function render(list: Item[], query: string) {
     if (!results) return;
     activeIndex = -1;
+    input?.removeAttribute("aria-activedescendant");
     if (list.length === 0) {
       results.innerHTML = `<p class="hint">${empty}: "${escapeHtml(query)}"</p>`;
+      input?.setAttribute("aria-expanded", "false");
       return;
     }
     results.innerHTML = list
       .map(
-        (it) => `
-      <a class="hit" href="${escapeHtml(it.href)}">
+        (it, i) => `
+      <a class="hit" id="search-hit-${i}" role="option" aria-selected="false" href="${escapeHtml(it.href)}">
         <span class="type">${escapeHtml(it.type)}</span>
         <div class="hit-body">
           <strong>${escapeHtml(it.title)}</strong>
@@ -79,12 +87,15 @@ const t = useTranslations(lang);
       </a>`
       )
       .join("");
+    input?.setAttribute("aria-expanded", "true");
   }
 
   async function run(query: string) {
     const q = query.trim().toLowerCase();
     if (!q) {
       if (results) results.innerHTML = `<p class="hint">${hint}</p>`;
+      input?.setAttribute("aria-expanded", "false");
+      input?.removeAttribute("aria-activedescendant");
       return;
     }
     const all = await load();
@@ -115,7 +126,12 @@ const t = useTranslations(lang);
     const items = hits();
     if (items.length === 0) return;
     activeIndex = (index + items.length) % items.length;
-    items.forEach((item, i) => item.classList.toggle("active", i === activeIndex));
+    items.forEach((item, i) => {
+      const on = i === activeIndex;
+      item.classList.toggle("active", on);
+      item.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    input?.setAttribute("aria-activedescendant", items[activeIndex].id);
     items[activeIndex].scrollIntoView({ block: "nearest" });
   }
 
