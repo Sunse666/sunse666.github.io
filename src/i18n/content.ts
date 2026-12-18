@@ -19,6 +19,14 @@ export async function getPosts(lang: Lang) {
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
+/** The post with the same slug in the other locale, if one exists. */
+export async function getTranslation(post: CollectionEntry<"blog">, lang: Lang) {
+  const slug = postSlug(post.id);
+  const other: Lang = lang === "en" ? "zh" : "en";
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.find((p) => postLang(p.id) === other && postSlug(p.id) === slug);
+}
+
 /** Project title for a locale, falling back to the Chinese original. */
 export function projectTitle(project: CollectionEntry<"projects">, lang: Lang): string {
   return lang === defaultLang ? project.data.title : (project.data.titleEn ?? project.data.title);

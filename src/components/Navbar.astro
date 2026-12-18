@@ -7,8 +7,10 @@ import { localePath, useTranslations } from "../i18n/utils";
 interface Props {
   active: string;
   lang: Lang;
+  /** Override the language-switch target (e.g. when a page has no translation). */
+  otherHref?: string;
 }
-const { active, lang } = Astro.props;
+const { active, lang, otherHref } = Astro.props;
 const t = useTranslations(lang);
 
 const rawItems = [
@@ -36,7 +38,8 @@ const raw = Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/";
 // The 404 page is not a real route, so point the switch at the other home page.
 const path = /^\/404\/?$/.test(raw) ? "/" : raw;
 const other: Lang = lang === "en" ? "zh" : "en";
-const otherHref = other === "zh" ? path : `/en${path}`;
+const defaultOtherHref = other === "zh" ? path : `/en${path}`;
+const switchHref = otherHref ?? defaultOtherHref;
 const github = SOCIALS.find((s) => s.icon === "github");
 ---
 
@@ -99,7 +102,7 @@ const github = SOCIALS.find((s) => s.icon === "github");
       </button>
       <a
         class="lang-btn"
-        href={otherHref}
+        href={switchHref}
         hreflang={other === "en" ? "en" : "zh-CN"}
         aria-label={t("nav.switchTo")}
         title={t("nav.switchTo")}

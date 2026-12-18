@@ -40,6 +40,8 @@ interface Props {
   rightbar?: boolean;
   /** Markdown headings for the in-page table of contents. */
   headings?: { depth: number; slug: string; text: string }[];
+  /** hreflang alternates; when omitted, both locales are assumed to exist. */
+  alternates?: { hreflang: string; href: string }[];
 }
 
 const {
@@ -59,9 +61,11 @@ const {
   sidebar = true,
   rightbar = true,
   headings = [],
+  alternates,
 } = Astro.props;
 
 const t = useTranslations(lang);
+const siteBase = Astro.site ?? SITE.url;
 const siteDescription = description ?? t("site.description");
 const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${t("site.subtitle")}`;
 // The 404 route has no real URL, so it gets no canonical or alternates.
@@ -69,6 +73,26 @@ const isErrorPage = Astro.url.pathname.replace(/\/$/, "").endsWith("/404");
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
 const ogLocale = lang === "en" ? "en_US" : "zh_CN";
 const rssHref = localePath("/rss.xml", lang);
+// When a page exists in only one locale, send the language switch to that locale's blog index.
+const otherLang: Lang = lang === "en" ? "zh" : "en";
+const otherHreflang = otherLang === "en" ? "en" : "zh-CN";
+const switchHref = alternates
+  ? (alternates.find((alt) => alt.hreflang === otherHreflang)?.href ?? localePath("/blog", otherLang))
+  : undefined;
+
+// Default to both locales; pages that exist in only one locale pass their own list.
+const hreflangs =
+  alternates ??
+  [
+    {
+      hreflang: "zh-CN",
+      href: new URL(Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/", Astro.site ?? SITE.url).href,
+    },
+    {
+      hreflang: "en",
+      href: new URL(`/en${Astro.url.pathname.replace(/^\/en(?=\/|$)/, "")}`, Astro.site ?? SITE.url).href,
+    },
+  ];
 ---
 
 <!doctype html>
@@ -81,20 +105,10 @@ const rssHref = localePath("/rss.xml", lang);
     {!isErrorPage && <link rel="canonical" href={canonical} />}
     {isErrorPage && <meta name="robots" content="noindex" />}
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href={rssHref} />
-    {!isErrorPage && (
-      <link
-        rel="alternate"
-        hreflang="zh-CN"
-        href={new URL(Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/", Astro.site ?? SITE.url)}
-      />
-    )}
-    {!isErrorPage && (
-      <link
-        rel="alternate"
-        hreflang="en"
-        href={new URL(`/en${Astro.url.pathname.replace(/^\/en(?=\/|$)/, "")}`, Astro.site ?? SITE.url)}
-      />
-    )}
+    {!isErrorPage &&
+      hreflangs.map((alt) => (
+        <link rel="alternate" hreflang={alt.hreflang} href={new URL(alt.href, siteBase).href} />
+      ))}
 
     <title>{pageTitle}</title>
     <meta name="description" content={siteDescription} />
@@ -133,7 +147,7 @@ const rssHref = localePath("/rss.xml", lang);
     <slot name="head" />
   </head>
   <body>
-    <Navbar active={active} lang={lang} />
+    <Navbar active={active} lang={lang} otherHref={switchHref} />
     <Banner title={bannerTitle} subtitle={bannerSubtitle} variant={bannerVariant} />
 
     <div class="grid">

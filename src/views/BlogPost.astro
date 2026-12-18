@@ -3,7 +3,7 @@ import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
 import { projectFacets } from "../utils/facets";
-import { getPosts, postSlug } from "../i18n/content";
+import { getPosts, getTranslation, postSlug } from "../i18n/content";
 import { formatDate, readingTime } from "../utils/readingTime";
 import { useTranslations, localePath } from "../i18n/utils";
 import type { Lang } from "../i18n/ui";
@@ -21,6 +21,15 @@ const index = all.findIndex((p) => p.id === post.id);
 const newer = index > 0 ? all[index - 1] : undefined;
 const older = index < all.length - 1 ? all[index + 1] : undefined;
 const facets = await projectFacets(lang);
+
+// Only advertise alternates for locales that actually have a version of this post.
+const other = await getTranslation(post, lang);
+const zhPost = lang === "zh" ? post : other;
+const enPost = lang === "en" ? post : other;
+const alternates = [
+  ...(zhPost ? [{ hreflang: "zh-CN", href: `/blog/${postSlug(zhPost.id)}/` }] : []),
+  ...(enPost ? [{ hreflang: "en", href: `/en/blog/${postSlug(enPost.id)}/` }] : []),
+];
 ---
 
 <BaseLayout
@@ -33,6 +42,7 @@ const facets = await projectFacets(lang);
   profileStats={{ projects: facets.total, posts: all.length }}
   rightbar={false}
   headings={headings}
+  alternates={alternates}
 >
   <article class="card detail">
     <div class="head">
