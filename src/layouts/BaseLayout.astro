@@ -42,6 +42,8 @@ interface Props {
   headings?: { depth: number; slug: string; text: string }[];
   /** hreflang alternates; when omitted, both locales are assumed to exist. */
   alternates?: { hreflang: string; href: string }[];
+  /** Open Graph object type; use "article" for blog posts. */
+  ogType?: "website" | "article";
 }
 
 const {
@@ -62,6 +64,7 @@ const {
   rightbar = true,
   headings = [],
   alternates,
+  ogType = "website",
 } = Astro.props;
 
 const t = useTranslations(lang);
@@ -132,7 +135,7 @@ const hreflangs =
       })();
     </script>
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={siteDescription} />
     <meta property="og:url" content={canonical} />
