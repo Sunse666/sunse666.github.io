@@ -73,7 +73,10 @@ for (const p of all) cats.set(p.data.category, (cats.get(p.data.category) ?? 0) 
     <div class="card-title">{t("about.contact")}</div>
     <div class="links">
       {SOCIALS.map((s) => (
-        <a href={s.href} rel={s.href.startsWith("http") ? "noopener" : undefined}>
+        <a
+          href={s.href.startsWith("http") ? s.href : localePath(s.href, lang)}
+          rel={s.href.startsWith("http") ? "noopener" : undefined}
+        >
           <span class="ico"><Icon name={s.icon} size={15} /></span>
           {s.label}
           <Icon name="arrow" size={13} />

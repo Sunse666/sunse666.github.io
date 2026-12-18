@@ -22,7 +22,11 @@ const t = useTranslations(lang);
   <p class="hello">{t("profile.hello", { author: SITE.author })}</p>
   <div class="socials">
     {SOCIALS.map((s) => (
-      <a href={s.href} rel={s.href.startsWith("http") ? "noopener" : undefined} aria-label={s.label}>
+      <a
+        href={s.href.startsWith("http") ? s.href : localePath(s.href, lang)}
+        rel={s.href.startsWith("http") ? "noopener" : undefined}
+        aria-label={s.label}
+      >
         <Icon name={s.icon} size={16} />
       </a>
     ))}
