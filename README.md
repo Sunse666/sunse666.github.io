@@ -11,7 +11,11 @@ npm run dev      # http://localhost:4321
 npm run build    # output in dist/
 npm run preview  # preview the build
 npm run check    # astro check + typescript
+npm test         # vitest unit tests
 ```
+
+Tests cover the pure helpers (date formatting, reading time, i18n lookups). The deploy
+workflow runs `npm run check` and `npm test` before building.
 
 ## Internationalization
 
