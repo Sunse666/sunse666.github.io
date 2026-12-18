@@ -89,7 +89,9 @@ Choices are stored in localStorage. Light is the default; the site does not foll
   under `public/banners/`. Add or replace entries in the
   array in `src/consts.ts`; an empty array falls back to the hue-driven CSS gradient.
 - Covers: project cards read `cover` from frontmatter. Images live under `public/covers/`; a
-  card without one keeps the hue-driven gradient.
+  card without one keeps the hue-driven gradient. The cover box is forced to a 1:1 square and the
+  image is cropped from the center (`object-fit: cover` + `object-position: center`), so any
+  source aspect ratio works; keep the subject in the middle when cropping a new image.
 
 ## Adding a project
 
