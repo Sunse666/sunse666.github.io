@@ -7,6 +7,10 @@ interface Stat {
   icon: string;
   label: string;
   value: string | number;
+  /** When set, the value is recomputed on the client from this ISO date. */
+  liveSince?: string;
+  /** Suffix appended to the live value (e.g. "天"). */
+  liveUnit?: string;
 }
 interface Props {
   stats: Stat[];
@@ -22,11 +26,21 @@ const t = useTranslations(lang);
     {stats.map((s) => (
       <li>
         <span class="label"><Icon name={s.icon} size={13} />{s.label}</span>
-        <b>{s.value}</b>
+        <b data-live-since={s.liveSince} data-live-unit={s.liveUnit}>{s.value}</b>
       </li>
     ))}
   </ul>
 </div>
+
+<script>
+  // Keep the uptime stat current between deploys.
+  document.querySelectorAll<HTMLElement>("[data-live-since]").forEach((el) => {
+    const since = el.dataset.liveSince;
+    if (!since) return;
+    const days = Math.max(1, Math.floor((Date.now() - new Date(since).valueOf()) / 86400000));
+    el.textContent = `${days}${el.dataset.liveUnit ? " " + el.dataset.liveUnit : ""}`;
+  });
+</script>
 
 <style>
   .stats {

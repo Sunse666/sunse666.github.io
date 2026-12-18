@@ -43,7 +43,13 @@ const stats = [
   { icon: "code", label: t("stats.stacks"), value: langs.length },
   { icon: "star", label: t("stats.featured"), value: featuredCount },
   { icon: "github", label: t("stats.openSource"), value: withRepo },
-  { icon: "clock", label: t("stats.uptime"), value: `${days} ${t("stats.days")}` },
+  {
+    icon: "clock",
+    label: t("stats.uptime"),
+    value: `${days} ${t("stats.days")}`,
+    liveSince: SITE.since,
+    liveUnit: t("stats.days"),
+  },
 ];
 ---
 
