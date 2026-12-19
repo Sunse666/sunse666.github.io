@@ -1,0 +1,84 @@
+---
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<script
+  is:inline
+  define:vars={{ copyLabel: t("action.copy"), copiedLabel: t("action.copied") }}
+>
+  // Add a copy button to every highlighted code block.
+  (() => {
+    const decorate = () => {
+      document.querySelectorAll("pre.astro-code").forEach((pre) => {
+        if (pre.dataset.copyReady) return;
+        pre.dataset.copyReady = "1";
+        pre.style.position = "relative";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "code-copy";
+        btn.textContent = copyLabel;
+        btn.setAttribute("aria-label", copyLabel);
+
+        let timer;
+        btn.addEventListener("click", async () => {
+          const text = pre.textContent ?? "";
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = copiedLabel;
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              btn.textContent = copyLabel;
+            }, 1600);
+          } catch {}
+        });
+
+        pre.appendChild(btn);
+      });
+    };
+
+    decorate();
+    document.addEventListener("astro:page-load", decorate);
+  })();
+</script>
+
+<style>
+  :global(pre.astro-code) {
+    position: relative;
+  }
+  :global(pre.astro-code .code-copy) {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 0.7rem;
+    line-height: 1.5;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s, color 0.15s, border-color 0.15s;
+  }
+  :global(pre.astro-code:hover .code-copy),
+  :global(pre.astro-code:focus-within .code-copy) {
+    opacity: 1;
+  }
+  :global(pre.astro-code .code-copy:hover) {
+    color: var(--primary);
+    border-color: var(--primary-line);
+  }
+  @media (hover: none) {
+    :global(pre.astro-code .code-copy) {
+      opacity: 1;
+    }
+  }
+</style>
