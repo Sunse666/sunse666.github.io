@@ -122,7 +122,8 @@ const hreflangs =
       (() => {
         try {
           const saved = localStorage.getItem("theme");
-          const mode = saved === "dark" ? "dark" : "light";
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const mode = saved === "dark" || (saved === "system" && prefersDark) ? "dark" : "light";
           document.documentElement.dataset.theme = mode;
           document.documentElement.style.colorScheme = mode;
           const hue = localStorage.getItem("theme-hue");

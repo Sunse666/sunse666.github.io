@@ -72,6 +72,7 @@ const zh = {
 
   "theme.light": "浅色",
   "theme.dark": "深色",
+  "theme.system": "自动",
   "theme.hue": "主题色",
   "theme.hueAria": "主题色相",
   "theme.tip": "所有颜色都由色相推导，改一个值整套配色跟着变。",
@@ -216,6 +217,7 @@ const en: Record<keyof typeof zh, string> = {
 
   "theme.light": "Light",
   "theme.dark": "Dark",
+  "theme.system": "Auto",
   "theme.hue": "Accent hue",
   "theme.hueAria": "Accent hue",
   "theme.tip": "Every color is derived from the hue, so one value restyles the whole palette.",
