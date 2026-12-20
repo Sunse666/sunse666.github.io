@@ -13,10 +13,14 @@ npm run preview  # preview the build
 npm run check    # astro check + typescript
 npm run lint:comments  # English comments, max two lines
 npm test         # vitest unit tests
+npm run test:e2e # build and run Playwright browser tests
 ```
 
-Tests cover the pure helpers (date formatting, reading time, i18n lookups, shuffle). The deploy
-workflow runs `npm run lint:comments`, `npm run check` and `npm test` before building.
+Unit tests cover the pure helpers (date formatting, reading time, i18n lookups, shuffle, markdown
+flattening). Browser tests under `tests/e2e/` use Playwright to cover cover shuffling, responsive
+widgets and covers, search, the timeline link and theme persistence; run `npx playwright install
+chromium` once before `npm run test:e2e`. The deploy workflow runs `npm run lint:comments`,
+`npm run check` and `npm test` before building.
 
 ## Internationalization
 

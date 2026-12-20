@@ -13,15 +13,17 @@
     "preview": "astro preview",
     "check": "astro check",
     "lint:comments": "node scripts/check-comments.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:e2e": "astro build && playwright test"
   },
   "dependencies": {
-    "astro": "^6.4.8",
     "@astrojs/rss": "^4.0.20",
-    "@astrojs/sitemap": "^3.7.8"
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^6.4.8"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.61.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },

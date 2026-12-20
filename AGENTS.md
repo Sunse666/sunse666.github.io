@@ -12,8 +12,9 @@ Personal site for Sunse666: a static, three-column Astro 6 site in the Firefly s
 - `npm run check` — `astro check` diagnostics
 - `npm run lint:comments` — check comment language and block length
 - `npm test` — Vitest unit tests (`tests/**/*.test.ts`)
+- `npm run test:e2e` — build and run Playwright browser tests (`tests/e2e/`); install Chromium once with `npx playwright install chromium`
 
-Run `npm run lint:comments`, `npm run check` and `npm test` before pushing; CI runs all three before building and deploying.
+Run `npm run lint:comments`, `npm run check`, `npm test` and `npm run test:e2e` before pushing; CI runs the first three before building and deploying.
 
 ## Commit Rules
 
@@ -62,8 +63,9 @@ Run `npm run lint:comments`, `npm run check` and `npm test` before pushing; CI r
 
 ## Testing and Verification
 
-- Unit tests cover pure helpers in `tests/*.test.ts` (dates, reading time, i18n helpers, shuffle).
-- For content, rendering or UI changes, run `npm run check` and `npm test`; verify interactive behavior in `npm run dev` or `npm run preview`.
+- Unit tests cover pure helpers in `tests/*.test.ts` (dates, reading time, i18n helpers, shuffle, markdown flattening).
+- Browser tests in `tests/e2e/` run Playwright against the built preview and cover layout, cover shuffling, responsive widgets, search, timeline links and theme persistence.
+- For content, rendering or UI changes, run `npm run check`, `npm test` and `npm run test:e2e`.
 
 ## Licensing
 

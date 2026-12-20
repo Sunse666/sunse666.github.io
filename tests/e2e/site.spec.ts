@@ -1,0 +1,99 @@
+import { test, expect } from "@playwright/test";
+
+test.describe("home layout", () => {
+  test("shows every project card with a unique shuffled cover", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+
+    const cards = page.locator(".post[data-shuffle]");
+    await expect(cards).toHaveCount(10);
+
+    const sources = () =>
+      cards.evaluateAll((els) =>
+        els.map((el) => el.querySelector<HTMLImageElement>(".cover-img")?.getAttribute("src") ?? "")
+      );
+
+    const first = await sources();
+    expect(new Set(first).size).toBe(10);
+    expect(first.every((src) => src.startsWith("/covers/"))).toBe(true);
+
+    let changed = false;
+    for (let i = 0; i < 5 && !changed; i++) {
+      await page.reload();
+      changed = (await sources()).join() !== first.join();
+    }
+    expect(changed).toBe(true);
+  });
+
+  test("timeline links to the archive", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+
+    const more = page.locator(".tl .more");
+    await expect(more).toBeVisible();
+    await expect(more).toHaveAttribute("href", /\/archive\/?$/);
+    await expect(more).toContainText("更多动态");
+  });
+});
+
+test.describe("responsive layout", () => {
+  test("tablet keeps the right widgets and covers", async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 800 });
+    await page.goto("/");
+
+    const widgets = page.locator(".col-right.widgets");
+    await expect(widgets).toBeVisible();
+    await expect(widgets.locator(".tl")).toBeVisible();
+    await expect(widgets.locator(".info")).toBeVisible();
+    await expect(page.locator(".post .cover-img").first()).toBeVisible();
+  });
+
+  test("phone shows covers and right widgets without overflow", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+
+    const cover = page.locator(".post .cover-img").first();
+    await expect(cover).toBeVisible();
+    const box = await cover.boundingBox();
+    expect(box?.width ?? 0).toBeGreaterThan(40);
+
+    const widgets = page.locator(".col-right.widgets");
+    await expect(widgets).toBeVisible();
+    await expect(widgets.locator(".tl")).toBeVisible();
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+});
+
+test.describe("interactions", () => {
+  test("search finds body-only text", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#search-open").click();
+    const input = page.locator("#search-input");
+    await expect(input).toBeVisible();
+    await input.fill("为什么是 Astro");
+
+    const hits = page.locator("#search-results .hit");
+    await expect(hits).toHaveCount(1);
+    await expect(hits.first()).toContainText("重建这个站点");
+  });
+
+  test("theme choice persists and reset restores light", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#theme-open").click();
+    await page.locator('#theme-panel [data-mode="dark"]').click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+    await page.locator("#theme-open").click();
+    await page.locator("#theme-reset").click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    const stored = await page.evaluate(() => localStorage.getItem("theme"));
+    expect(stored).toBeNull();
+  });
+});
