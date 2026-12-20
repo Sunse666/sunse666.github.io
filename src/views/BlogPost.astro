@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
 import License from "../components/License.astro";
+import HeadingAnchors from "../components/HeadingAnchors.astro";
 import { projectFacets } from "../utils/facets";
 import { getPosts, getTranslation, postSlug } from "../i18n/content";
 import { formatDate, readingTime } from "../utils/readingTime";
@@ -59,6 +60,7 @@ const alternates = [
     <div class="prose">
       <Content />
     </div>
+    <HeadingAnchors lang={lang} />
 
     <License
       lang={lang}

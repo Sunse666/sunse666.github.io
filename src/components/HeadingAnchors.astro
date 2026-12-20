@@ -1,0 +1,60 @@
+---
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<style>
+  :global(.prose h2[id]),
+  :global(.prose h3[id]) {
+    position: relative;
+  }
+  :global(.prose .heading-anchor) {
+    margin-left: 0.4em;
+    font-size: 0.85em;
+    color: var(--dim);
+    opacity: 0;
+    text-decoration: none;
+    transition: opacity 0.15s, color 0.15s;
+  }
+  :global(.prose h2[id]:hover .heading-anchor),
+  :global(.prose h3[id]:hover .heading-anchor),
+  :global(.prose .heading-anchor:focus-visible) {
+    opacity: 1;
+  }
+  :global(.prose .heading-anchor:hover) {
+    color: var(--primary);
+  }
+</style>
+
+<script is:inline define:vars={{ label: t("action.copyLink") }}>
+  (() => {
+    const decorate = () => {
+      document.querySelectorAll(".prose h2[id], .prose h3[id]").forEach((heading) => {
+        if (heading.querySelector(".heading-anchor")) return;
+        const id = heading.id;
+        const link = document.createElement("a");
+        link.className = "heading-anchor";
+        link.href = "#" + id;
+        link.textContent = "#";
+        link.setAttribute("aria-label", label);
+        link.addEventListener("click", async (e) => {
+          e.preventDefault();
+          history.replaceState(null, "", "#" + id);
+          document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+          try {
+            await navigator.clipboard.writeText(location.href);
+          } catch {}
+        });
+        heading.appendChild(link);
+      });
+    };
+    decorate();
+    document.addEventListener("astro:page-load", decorate);
+  })();
+</script>
