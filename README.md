@@ -20,7 +20,7 @@ Unit tests cover the pure helpers (date formatting, reading time, i18n lookups, 
 flattening). Browser tests under `tests/e2e/` use Playwright to cover cover shuffling, responsive
 widgets and covers, search, the timeline link and theme persistence; run `npx playwright install
 chromium` once before `npm run test:e2e`. The deploy workflow runs `npm run lint:comments`,
-`npm run check` and `npm test` before building.
+`npm run check`, `npm test` and `npm run test:e2e` before building.
 
 ## Internationalization
 

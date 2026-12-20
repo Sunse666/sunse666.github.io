@@ -27,6 +27,8 @@ jobs:
       - run: npm run lint:comments
       - run: npm run check
       - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
       - uses: withastro/action@v4
         with:
           node-version: 22

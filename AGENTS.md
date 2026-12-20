@@ -14,7 +14,7 @@ Personal site for Sunse666: a static, three-column Astro 6 site in the Firefly s
 - `npm test` — Vitest unit tests (`tests/**/*.test.ts`)
 - `npm run test:e2e` — build and run Playwright browser tests (`tests/e2e/`); install Chromium once with `npx playwright install chromium`
 
-Run `npm run lint:comments`, `npm run check`, `npm test` and `npm run test:e2e` before pushing; CI runs the first three before building and deploying.
+Run `npm run lint:comments`, `npm run check`, `npm test` and `npm run test:e2e` before pushing; CI runs all four before building and deploying.
 
 ## Commit Rules
 
