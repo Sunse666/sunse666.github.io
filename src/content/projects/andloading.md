@@ -5,7 +5,7 @@ summaryEn: An Android download assistant built with Kotlin and Compose.
 lang: Kotlin / Jetpack Compose
 category: Android
 repo: https://github.com/Sunse666/Andloading
-order: 15
+order: 10
 updated: 2026-10-06
 cover: /covers/andloading.webp
 ---

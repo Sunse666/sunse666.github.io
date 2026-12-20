@@ -5,7 +5,7 @@ summaryEn: An Android input method based on Trime. All four ABIs packaged, with 
 lang: Kotlin / C++
 category: Android
 repo: https://github.com/Sunse666/Sprime
-order: 11
+order: 9
 updated: 2026-10-30
 cover: /covers/sprime.webp
 ---
