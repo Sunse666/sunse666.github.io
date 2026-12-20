@@ -2,3 +2,7 @@
 import NotFound from "../views/NotFound.astro";
 ---
 <NotFound lang="zh" />
+<script is:inline>
+  const path = location.pathname;
+  if (path.startsWith("/en/") && !path.startsWith("/en/404")) location.replace("/en/404/");
+</script>
