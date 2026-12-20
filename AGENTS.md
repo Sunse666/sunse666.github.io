@@ -1,0 +1,63 @@
+# Repository Guidelines
+
+## Project Overview
+
+Personal site for Sunse666: a static, three-column Astro 6 site in the Firefly style, deployed to GitHub Pages at `sunse666.github.io`. Chinese is served at `/`, English under `/en/`. No frontend framework; interactive behavior is plain scripts.
+
+## Commands
+
+- `npm run dev` — local dev server at `http://localhost:4321`
+- `npm run build` — static build into `dist/`
+- `npm run preview` — preview the build
+- `npm run check` — `astro check` diagnostics
+- `npm test` — Vitest unit tests (`tests/**/*.test.ts`)
+
+Run `npm run check` and `npm test` before pushing; CI runs both before building and deploying.
+
+## Commit Rules
+
+- **Every new feature gets its own commit** when the work is done — do not batch several features into one commit.
+- Use Conventional Commits with a type prefix: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `build:`, `test:`, `ci:`.
+- Write commit messages, code and comments in **English**.
+- One concern per commit; avoid mixing unrelated formatting or refactor churn.
+
+## Documentation Rules
+
+- All documentation is written in **English**, including `README.md`, `AGENTS.md`, inline docs and code comments.
+- Keep `README.md` in sync with behavior changes; update it in the same commit as the feature.
+
+## Comment Rules
+
+- All comments are in **English**.
+- A continuous comment block must be **at most 2 lines**.
+- Comments describe **only the current module's purpose or behavior** — no history, changelog notes, TODOs about other modules, or speculation.
+
+## Internationalization
+
+- Chinese lives at `/`, English at `/en/`.
+- Every UI string must exist in both tables in `src/i18n/ui.ts`; a missing key falls back to the key name.
+- Page bodies live in `src/views/*.astro`; route files under `src/pages/` only pass `lang`. `src/pages/en/` mirrors the Chinese route tree.
+- Project markdown bodies are not translated; `titleEn` and `summaryEn` frontmatter provide English fallbacks. English blog posts live in `src/content/blog/en/`.
+
+## Content and Theme
+
+- Project frontmatter is validated by `src/content.config.ts`: `title`, `summary`, `lang`, `category`, `updated` are required; `repo`, `demo`, `embed` must be valid URLs; `featured` and `order` have defaults.
+- Covers are 1:1 images under `public/covers/`; a missing cover falls back to the hue-driven gradient.
+- Every color is `oklch(... var(--hue))`; `DEFAULT_HUE` in `src/consts.ts` is the single source for the default hue.
+- Theme choices live in localStorage; light is the default.
+- Banner images come from `SITE.bannerImages`, picked client-side at random per visit; an empty array falls back to the hue gradient.
+- Self-hosted fonts live in `public/fonts/`, mapped by `--font-banner-title`, `--font-banner-subtitle`, `--font-code` in `global.css`.
+
+## Dependency Constraints
+
+- Astro is pinned to 6.x; Astro 7 requires Node >= 22.23.4 while local Node is older.
+- Keep the `overrides` block in `package.json`: `vite` pinned to `^7` and `@napi-rs/wasm-runtime`'s `@emnapi/*` pins fix `astro check` failures.
+
+## Testing and Verification
+
+- Unit tests cover pure helpers in `tests/*.test.ts` (dates, reading time, i18n helpers).
+- For content, rendering or UI changes, run `npm run check` and `npm test`; verify interactive behavior in `npm run dev` or `npm run preview`.
+
+## Licensing
+
+- Site code is `UNLICENSED`; site content is CC BY-NC-SA 4.0. Linked project repositories keep their own licences.
