@@ -11,3 +11,7 @@ desktop.ini
 .env
 .env.*
 *.log
+
+# Test artifacts
+test-results/
+playwright-report/
