@@ -12,6 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "lint:comments": "node scripts/check-comments.mjs",
     "test": "vitest run"
   },
   "dependencies": {

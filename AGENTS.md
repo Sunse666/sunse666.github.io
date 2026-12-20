@@ -10,9 +10,10 @@ Personal site for Sunse666: a static, three-column Astro 6 site in the Firefly s
 - `npm run build` — static build into `dist/`
 - `npm run preview` — preview the build
 - `npm run check` — `astro check` diagnostics
+- `npm run lint:comments` — check comment language and block length
 - `npm test` — Vitest unit tests (`tests/**/*.test.ts`)
 
-Run `npm run check` and `npm test` before pushing; CI runs both before building and deploying.
+Run `npm run lint:comments`, `npm run check` and `npm test` before pushing; CI runs all three before building and deploying.
 
 ## Commit Rules
 
@@ -31,6 +32,7 @@ Run `npm run check` and `npm test` before pushing; CI runs both before building 
 - All comments are in **English**.
 - A continuous comment block must be **at most 2 lines**.
 - Comments describe **only the current module's purpose or behavior** — no history, changelog notes, TODOs about other modules, or speculation.
+- `npm run lint:comments` enforces the English and two-line rules; run it before pushing.
 
 ## Internationalization
 

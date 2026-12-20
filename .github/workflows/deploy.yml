@@ -24,6 +24,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run lint:comments
       - run: npm run check
       - run: npm test
       - uses: withastro/action@v4
