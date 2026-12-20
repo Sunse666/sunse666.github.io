@@ -31,7 +31,6 @@ const firstImage = pool[0] ?? "";
     {title && <h1>{title}</h1>}
     {subtitle && <p>{subtitle}</p>}
   </div>
-  <div class="banner-fade"></div>
 </section>
 
 <style>
@@ -86,15 +85,14 @@ const firstImage = pool[0] ?? "";
     inset: 0;
     background: rgba(0, 0, 0, 0.2);
   }
-  /* Fade follows the page background, so dark mode needs no override. */
+  /* Keep the lower banner close to the wallpaper, fading only near the edge. */
   .banner-veil {
     position: absolute;
     inset: 0;
     background: linear-gradient(
       180deg,
       transparent 0%,
-      transparent 55%,
-      var(--banner-veil) 80%,
+      transparent 82%,
       var(--bg) 100%
     );
   }
@@ -139,15 +137,6 @@ const firstImage = pool[0] ?? "";
     p {
       font-size: 1rem;
     }
-  }
-  .banner-fade {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 10%;
-    background: linear-gradient(to bottom, transparent, var(--bg));
-    pointer-events: none;
   }
 </style>
 

@@ -107,8 +107,6 @@
   --inline-code-color: var(--btn-content);
   --link-underline: oklch(0.93 0.04 var(--hue));
 
-  --banner-veil: oklch(0.96 0.012 var(--hue) / 0.55);
-
   --cover-base: oklch(0.95 0.02 var(--hue));
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -16px rgba(0, 0, 0, 0.14);
   --shadow-lg: 0 24px 70px -28px rgba(0, 0, 0, 0.22);
@@ -172,8 +170,6 @@
   --inline-code-bg: var(--btn-regular-bg);
   --inline-code-color: var(--btn-content);
   --link-underline: oklch(0.4 0.08 var(--hue));
-
-  --banner-veil: oklch(0.17 0.014 var(--hue) / 0.55);
 
   --cover-base: oklch(0.2 0.02 var(--hue));
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.24), 0 8px 24px -16px rgba(0, 0, 0, 0.5);
