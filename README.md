@@ -179,6 +179,8 @@ sit next to the font files as `Inter-OFL.txt`, `JetBrainsMono-OFL.txt` and `ZenM
 
 - A paragraph containing only an image with `alt` text becomes a `<figure>` with a caption
   (`src/plugins/rehype-figure.mjs`); images without `alt` stay plain `<img>`.
+- External links in prose open in a new tab (`target="_blank" rel="noopener noreferrer"`) and get
+  an `external-link` arrow marker; links to the site's own host are left unchanged.
 - Inline single-dollar and block double-dollar math render at build time with KaTeX (`remark-math`
   and `rehype-katex` in `astro.config.mjs`); the KaTeX stylesheet is imported by the blog post and
   project detail views only.

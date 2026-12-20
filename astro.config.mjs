@@ -4,6 +4,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { SITE } from "./src/consts.ts";
 import rehypeFigure from "./src/plugins/rehype-figure.mjs";
+import rehypeExternalLinks from "./src/plugins/rehype-external-links.mjs";
 
 export default defineConfig({
   // Root-path site, so no base. Shared with SITE.url in src/consts.ts.
@@ -19,7 +20,7 @@ export default defineConfig({
   ],
   markdown: {
     remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex, rehypeFigure],
+    rehypePlugins: [rehypeKatex, rehypeFigure, [rehypeExternalLinks, { siteUrl: SITE.url }]],
     shikiConfig: {
       themes: { light: "one-light", dark: "one-dark-pro" },
       wrap: false,
