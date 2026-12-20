@@ -62,7 +62,7 @@ Run `npm run lint:comments`, `npm run check` and `npm test` before pushing; CI r
 
 ## Testing and Verification
 
-- Unit tests cover pure helpers in `tests/*.test.ts` (dates, reading time, i18n helpers).
+- Unit tests cover pure helpers in `tests/*.test.ts` (dates, reading time, i18n helpers, shuffle).
 - For content, rendering or UI changes, run `npm run check` and `npm test`; verify interactive behavior in `npm run dev` or `npm run preview`.
 
 ## Licensing

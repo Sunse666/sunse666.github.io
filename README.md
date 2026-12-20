@@ -15,7 +15,7 @@ npm run lint:comments  # English comments, max two lines
 npm test         # vitest unit tests
 ```
 
-Tests cover the pure helpers (date formatting, reading time, i18n lookups). The deploy
+Tests cover the pure helpers (date formatting, reading time, i18n lookups, shuffle). The deploy
 workflow runs `npm run lint:comments`, `npm run check` and `npm test` before building.
 
 ## Internationalization
@@ -176,5 +176,5 @@ Site code and content (project write-ups, blog posts and other prose) are releas
 
 - Astro is pinned to 6.x (local Node is 22.20.0; Astro 7 requires >= 22.23.4)
 - Project cards use `cover` image when present; otherwise the colored block is a CSS gradient.
-  Desktop cards shuffle the cover images across the card list on every visit (3:4 portrait frame)
+  Desktop cards shuffle the cover images across the card list on every visit (1:1 frame)
 - Responsive: the right column collapses below 1280px, single column below 768px (see `BaseLayout.astro`)
