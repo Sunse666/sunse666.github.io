@@ -138,6 +138,15 @@ const github = SOCIALS.find((s) => s.icon === "github");
     width: 100%;
     margin: 0 auto;
     padding: 0 1rem;
+    transition: translate 0.2s ease-out;
+  }
+  .nav-wrap.nav-hidden {
+    translate: 0 -100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-wrap {
+      transition: none;
+    }
   }
   .nav {
     max-width: var(--page-width);
@@ -401,4 +410,31 @@ const github = SOCIALS.find((s) => s.icon === "github");
       }
     }
   });
+
+  // Hide on scroll down past the banner, reveal on scroll up or near the top.
+  const navbar = document.querySelector<HTMLElement>(".nav-wrap");
+  if (navbar) {
+    const banner = document.querySelector<HTMLElement>(".banner");
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY;
+      const delta = y - lastY;
+      lastY = y;
+      const hero = banner?.offsetHeight ?? 0;
+      if (y < hero || y <= 80 || delta < 0) {
+        navbar.classList.remove("nav-hidden");
+      } else if (delta > 0 && y > 150) {
+        navbar.classList.add("nav-hidden");
+      }
+    };
+    window.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    }, { passive: true });
+    // Keep the navbar reachable when a keyboard user tabs into it.
+    navbar.addEventListener("focusin", () => navbar.classList.remove("nav-hidden"));
+  }
 </script>

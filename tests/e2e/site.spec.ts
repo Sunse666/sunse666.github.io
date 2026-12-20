@@ -97,3 +97,26 @@ test.describe("interactions", () => {
     expect(stored).toBeNull();
   });
 });
+
+test.describe("navbar on scroll", () => {
+  test("hides on scroll down and returns on scroll up", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/projects/");
+    const nav = page.locator(".nav-wrap");
+    const box = await nav.boundingBox();
+    expect(box?.y ?? 1).toBeGreaterThanOrEqual(0);
+
+    const max = await page.evaluate(
+      () => document.documentElement.scrollHeight - window.innerHeight
+    );
+    expect(max).toBeGreaterThan(600);
+    await page.evaluate(() => window.scrollTo({ top: 600, behavior: "instant" }));
+    await expect(nav).toHaveClass(/nav-hidden/);
+    await expect.poll(async () => (await nav.boundingBox())?.y ?? 0).toBeLessThan(-10);
+
+    await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
+    await expect(nav).not.toHaveClass(/nav-hidden/);
+    await expect.poll(async () => (await nav.boundingBox())?.y ?? -99).toBeGreaterThanOrEqual(0);
+  });
+});
+

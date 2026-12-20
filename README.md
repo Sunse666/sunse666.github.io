@@ -106,6 +106,8 @@ Choices are stored in localStorage. Light is the default; auto mode follows the 
   extra clipping. On project lists the cover images are shuffled across the cards on every
   visit, so each card pairs with a random cover; blog post covers stay fixed and the
   frontmatter mapping is kept without JavaScript.
+- Navbar: fixed at the top and slides away once scrolling down past the banner; it returns on
+  scroll up, near the top of the page, or when focused by keyboard.
 
 ## Adding a project
 
