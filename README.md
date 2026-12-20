@@ -66,11 +66,11 @@ Colors follow Firefly's **oklch hue-driven** scheme: every color is
 
 Click the gear icon in the top right to open the appearance panel:
 
-- Light / dark switch
+- Light / dark / auto switch (auto follows the OS colour scheme)
 - 0–360 hue slider with live preview
 - Six presets (forest green / teal / sky blue / violet / rose / amber)
 
-Choices are stored in localStorage. Light is the default; the site does not follow the OS setting.
+Choices are stored in localStorage. Light is the default; auto mode follows the OS setting.
 
 **To change the default hue**: edit `DEFAULT_HUE` in `src/consts.ts`. It is applied to `<html>` inline as
 `--hue`, and the theme panel, `theme-color` meta and inline pre-paint script all read from it.
