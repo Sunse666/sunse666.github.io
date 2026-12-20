@@ -62,4 +62,4 @@ Run `npm run lint:comments`, `npm run check` and `npm test` before pushing; CI r
 
 ## Licensing
 
-- Site code is `UNLICENSED`; site content is CC BY-NC-SA 4.0. Linked project repositories keep their own licences.
+- Site code and content are released under the MIT License (see `LICENSE`); linked project repositories keep their own licences.

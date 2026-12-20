@@ -23,7 +23,7 @@ export const SITE = {
   /** Derived from package.json so the site and the package never drift. */
   version: `v${pkg.version}`,
   buildPlatform: "GitHub Pages",
-  license: "CC BY-NC-SA 4.0",
+  license: "MIT",
 };
 
 export const SOCIALS = [
