@@ -19,5 +19,11 @@ Body paragraph.
 console.log("hello");
 ```
 
+Inline math uses single dollars, like $E = mc^2$, and display math uses double dollars:
+
+$$
+\int_0^1 x^2 \, dx = \frac{1}{3}
+$$
+
 This file lives under `src/content/blog/en/`; the leading `en/` is stripped from the URL,
 so `en/hello.md` is served at `/en/blog/hello/`.

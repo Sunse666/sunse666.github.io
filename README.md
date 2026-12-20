@@ -177,6 +177,9 @@ sit next to the font files as `Inter-OFL.txt`, `JetBrainsMono-OFL.txt` and `ZenM
 
 ## Markdown
 
+- Inline single-dollar and block double-dollar math render at build time with KaTeX (`remark-math`
+  and `rehype-katex` in `astro.config.mjs`); the KaTeX stylesheet is imported by the blog post and
+  project detail views only.
 - Images inside article and project prose open in a full-screen lightbox (`Lightbox.astro`);
   multiple unlinked images in one article become a gallery with arrow-key navigation, captions
   from `alt` text, and `Escape` or backdrop click to close. Images wrapped in a link keep the

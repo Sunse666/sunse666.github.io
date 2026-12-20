@@ -1,5 +1,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import { SITE } from "./src/consts.ts";
 
 export default defineConfig({
@@ -15,6 +17,8 @@ export default defineConfig({
     }),
   ],
   markdown: {
+    remarkPlugins: [remarkMath],
+    rehypePlugins: [rehypeKatex],
     shikiConfig: {
       themes: { light: "one-light", dark: "one-dark-pro" },
       wrap: false,
