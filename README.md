@@ -96,12 +96,11 @@ Choices are stored in localStorage. Light is the default; auto mode follows the 
   banner crops with `object-fit: cover`, so use a wide ratio around 21:9 and keep the
   subject out of the bottom third, which fades into the page background.
 - Covers: project cards read `cover` from frontmatter. Images live under `public/covers/`; a
-  card without one keeps the hue-driven gradient. The cover box is a 3:4 portrait
-  (`aspect-ratio: 3 / 4`) and the image is cropped from the center (`object-fit: cover` +
-  `object-position: center`). The cards ship 600×600 square crops of the original
-  illustrations, which the 3:4 frame crops at the sides. On desktop the cover images are
-  shuffled across the cards on every visit, so each card pairs with a random cover; without
-  JavaScript the frontmatter mapping stays.
+  card without one keeps the hue-driven gradient. The cover box is a 1:1 square
+  (`aspect-ratio: 1 / 1`) and the image is cropped from the center (`object-fit: cover` +
+  `object-position: center`). The cards ship 600×600 square crops, so they display without
+  extra clipping. On desktop the cover images are shuffled across the cards on every visit,
+  so each card pairs with a random cover; without JavaScript the frontmatter mapping stays.
 
 ## Adding a project
 
