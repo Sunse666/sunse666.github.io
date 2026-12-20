@@ -78,6 +78,7 @@ const covers = ["green", "blue", "purple", "amber"] as const;
             date={p.data.updated ? formatDate(p.data.updated) : undefined}
             category={facets.categoryLabel(raw)}
             tags={[p.data.lang]}
+            shuffleCovers
             cover={covers[i % covers.length]}
             image={p.data.cover}
           />

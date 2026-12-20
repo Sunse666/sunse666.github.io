@@ -70,6 +70,7 @@ const covers = ["green", "blue", "purple", "amber"] as const;
             category={p.data.tags[0] ?? t("blog.fallbackCategory")}
             tags={p.data.tags}
             cover={covers[i % covers.length]}
+            image={p.data.cover}
           />
         </div>
       ))}

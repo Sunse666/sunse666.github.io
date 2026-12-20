@@ -15,13 +15,15 @@ interface Props {
   cover?: "green" | "blue" | "purple" | "amber";
   /** Real cover image; takes precedence over the gradient. */
   image?: string;
+  /** Let the page script shuffle covers across all marked cards. */
+  shuffleCovers?: boolean;
   lang: Lang;
 }
-const { title, description, href, date, category, tags = [], pinned, cover = "green", image, lang } = Astro.props;
+const { title, description, href, date, category, tags = [], pinned, cover = "green", image, shuffleCovers = false, lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<a class={`post card cover-${cover}`} href={href}>
+<a class={`post card cover-${cover}`} href={href} data-shuffle={shuffleCovers ? "true" : undefined}>
   <div class="main">
     <h2 class="title">{title}</h2>
 
@@ -212,8 +214,8 @@ const t = useTranslations(lang);
 <script>
   import { shuffled } from "../utils/shuffle";
 
-  // Shuffle cover images across the cards on every visit.
-  const covers = Array.from(document.querySelectorAll<HTMLImageElement>(".post .cover-img"));
+  // Shuffle project card covers on every visit; blog covers stay fixed.
+  const covers = Array.from(document.querySelectorAll<HTMLImageElement>(".post[data-shuffle] .cover-img"));
   const sources = shuffled(covers.map((img) => img.getAttribute("src") ?? ""));
   covers.forEach((img, i) => {
     if (sources[i]) img.setAttribute("src", sources[i]);

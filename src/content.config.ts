@@ -10,6 +10,8 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
+    /** Optional cover image path under public/, e.g. "/covers/example.webp". */
+    cover: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

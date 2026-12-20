@@ -4,6 +4,7 @@ description: One-line summary shown in lists and the meta description.
 pubDate: 2026-01-01
 # updatedDate: 2026-01-02
 tags: ["topic"]
+# cover: /covers/example.webp
 draft: true
 ---
 
