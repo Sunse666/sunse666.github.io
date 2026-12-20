@@ -158,6 +158,8 @@ The site self-hosts three latin woff2 sets under `public/fonts/` (downloaded fro
 
 The mapping lives in `global.css` as `--font-banner-title`, `--font-banner-subtitle` and
 `--font-code`. The body font stack is the system UI stack, matching the Firefly demo.
+All three families are licensed under the SIL Open Font License 1.1; the license texts
+sit next to the font files as `Inter-OFL.txt`, `JetBrainsMono-OFL.txt` and `ZenMaruGothic-OFL.txt`.
 
 ## License
 
