@@ -82,7 +82,10 @@ Choices are stored in localStorage. Light is the default; auto mode follows the 
 | `--bg` | `oklch(.95 .01)` | `oklch(.16 .014)` |
 | `--card` | `#fff` | `oklch(.23 .015)` |
 | `--primary` | `oklch(.7 .14)` | `oklch(.75 .14)` |
-| `--fg` | `oklch(.28 .02)` | `oklch(.92 .01)` |
+| `--fg` | `rgba(0,0,0,.75)` | `rgba(255,255,255,.75)` |
+| `--fg-bright` | `#171717` | `#f5f5f5` |
+| `--fg-label` | `#404040` | `#d4d4d4` |
+| `--fg-soft` | `rgba(64,64,64,.75)` | `rgba(212,212,212,.75)` |
 
 ## Avatar and banner
 
