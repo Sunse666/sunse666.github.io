@@ -137,7 +137,8 @@
   --font-code: var(--font-mono);
 
   --page-width: 100rem;
-  --sidebar: 17.5rem;
+  /* Sidebars narrow on laptops so the center column keeps Firefly's ~20/60/20 split. */
+  --sidebar: clamp(13.5rem, 18vw, 17.5rem);
   --gap: 1rem;
   --navbar-h: 4.5rem;
 }

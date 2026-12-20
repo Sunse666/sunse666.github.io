@@ -185,5 +185,7 @@ Site code and content (project write-ups, blog posts and other prose) are releas
 - Astro is pinned to 6.x (local Node is 22.20.0; Astro 7 requires >= 22.23.4)
 - Project cards use `cover` image when present; otherwise the colored block is a CSS gradient.
   Desktop cards shuffle the cover images across the card list on every visit (1:1 frame)
-- Responsive: below 1280px the right-column widgets move under the main column; below 768px
-  the layout is single column (main, widgets, then profile and sidebar cards)
+- Responsive: sidebars are fluid (`clamp(13.5rem, 18vw, 17.5rem)`) so the center column keeps a
+  Firefly-like ~20/60/20 split on laptop widths; below 1280px the right-column widgets move under
+  the main column; below 768px the layout is single column (main, widgets, then profile and
+  sidebar cards)

@@ -120,3 +120,29 @@ test.describe("navbar on scroll", () => {
   });
 });
 
+test.describe("column proportions", () => {
+  test("narrow sidebars keep the center column dominant on laptops", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+
+    const widths = () =>
+      page.evaluate(() =>
+        [".col-left", ".col-main", ".col-right"].map(
+          (sel) => document.querySelector(sel)?.getBoundingClientRect().width ?? 0
+        )
+      );
+
+    const [left, main, right] = await widths();
+    expect(left).toBeGreaterThan(215);
+    expect(left).toBeLessThan(240);
+    expect(Math.abs(left - right)).toBeLessThan(2);
+    expect(main).toBeGreaterThan(left * 2.7);
+
+    await page.setViewportSize({ width: 1600, height: 900 });
+    const [wideLeft, wideMain] = await widths();
+    expect(wideLeft).toBeGreaterThan(275);
+    expect(wideLeft).toBeLessThan(285);
+    expect(wideMain).toBeGreaterThan(wideLeft * 2.9);
+  });
+});
+
