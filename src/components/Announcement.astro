@@ -63,6 +63,9 @@ const total = projects ?? (await getCollection("projects")).length;
   .foot a:hover {
     background: var(--btn-regular-bg-hover);
   }
+  .foot a:active {
+    background: var(--btn-regular-bg-active);
+  }
   .foot button {
     display: grid;
     place-items: center;
@@ -75,5 +78,8 @@ const total = projects ?? (await getCollection("projects")).length;
   }
   .foot button:hover {
     background: var(--btn-regular-bg-hover);
+  }
+  .foot button:active {
+    background: var(--btn-regular-bg-active);
   }
 </style>

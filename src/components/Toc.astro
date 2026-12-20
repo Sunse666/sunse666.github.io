@@ -78,9 +78,18 @@ const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
     color: var(--content-meta, var(--muted));
     transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
   }
+  .toc-item.visible {
+    background: color-mix(in oklab, var(--toc-indicator-bg, var(--tint)), transparent);
+  }
   .toc-item:hover {
     background: color-mix(in oklab, var(--toc-btn-hover, var(--tint)), transparent);
     transform: translateX(1px);
+  }
+  .toc-item:active {
+    background: color-mix(in oklab, var(--toc-btn-active, var(--tint-strong)), transparent);
+  }
+  .toc-item:active .label {
+    color: var(--toc-item-active, var(--primary));
   }
   .toc-item.lv3 {
     padding-left: 1.62rem;
