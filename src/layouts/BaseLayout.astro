@@ -173,7 +173,9 @@ const hreflangs =
       {(rightbar || headings.length > 0) && (
         <div class:list={["col-right", { widgets: rightbar }]}>
           {headings.length > 0 && <Toc headings={headings} lang={lang} />}
-          {rightbar && timeline.length > 0 && <Timeline items={timeline} lang={lang} />}
+          {rightbar && timeline.length > 0 && (
+            <Timeline items={timeline} moreHref={localePath("/archive", lang)} lang={lang} />
+          )}
           {rightbar && stats.length > 0 && <SiteStats stats={stats} lang={lang} />}
           {rightbar && <SiteInfo lang={lang} />}
           {rightbar && <Calendar marks={calendarMarks} lang={lang} />}
