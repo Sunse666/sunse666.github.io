@@ -22,6 +22,11 @@ Run `npm run lint:comments`, `npm run check` and `npm test` before pushing; CI r
 - Write commit messages, code and comments in **English**.
 - One concern per commit; avoid mixing unrelated formatting or refactor churn.
 
+## Push Rules
+
+- **Never push.** Leave every commit local; the maintainer reviews the commits and pushes manually.
+- Do not run `git push` or publish the repository from any tool or script.
+
 ## Documentation Rules
 
 - All documentation is written in **English**, including `README.md`, `AGENTS.md`, inline docs and code comments.
