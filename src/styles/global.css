@@ -545,3 +545,19 @@ html[data-theme="dark"] {
 [data-theme="dark"] .prose .callout-title {
   color: var(--rc-color-dark, var(--rc-color-default));
 }
+
+/* Native cross-document view transitions fade between pages without JavaScript. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.18s;
+  animation-timing-function: ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

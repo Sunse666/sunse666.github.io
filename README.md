@@ -203,6 +203,8 @@ Site code and content (project write-ups, blog posts and other prose) are releas
 ## Notes
 
 - Astro is pinned to 6.x (local Node is 22.20.0; Astro 7 requires >= 22.23.4)
+- Page navigation uses native cross-document view transitions (`@view-transition { navigation: auto }`
+  in `global.css`) for a short 0.18s crossfade, skipped when reduced motion is requested.
 - Project cards use `cover` image when present; otherwise the colored block is a CSS gradient.
   Desktop cards shuffle the cover images across the card list on every visit (1:1 frame)
 - Responsive: sidebars are fluid (`clamp(13.5rem, 18vw, 17.5rem)`) so the center column keeps a
