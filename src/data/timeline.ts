@@ -24,12 +24,4 @@ export const TIMELINE: { date: string; href: string; pinned?: boolean; text: Rec
     href: "/projects/andloading/",
     text: { zh: "Andloading 首个版本发布。", en: "First release of Andloading." },
   },
-  {
-    date: "2026-08-16",
-    href: "/projects/vimina-plugin/",
-    text: {
-      zh: "Vimina 的 DSH 插件完成，26 个 GUI 工具接入模型。",
-      en: "The Vimina DSH plugin ships 26 GUI tools to the model.",
-    },
-  },
 ];
