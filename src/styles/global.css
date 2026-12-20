@@ -461,4 +461,8 @@ html[data-theme="dark"] {
 .prose img {
   border-radius: var(--radius-sm);
   margin: 1.7em 0;
+  cursor: zoom-in;
+}
+.prose a img {
+  cursor: pointer;
 }

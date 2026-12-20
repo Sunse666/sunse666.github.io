@@ -12,6 +12,7 @@ import SiteInfo from "../components/SiteInfo.astro";
 import Calendar from "../components/Calendar.astro";
 import Search from "../components/Search.astro";
 import ThemePanel from "../components/ThemePanel.astro";
+import Lightbox from "../components/Lightbox.astro";
 import CodeCopy from "../components/CodeCopy.astro";
 import BackToTop from "../components/BackToTop.astro";
 import Toc from "../components/Toc.astro";
@@ -184,6 +185,7 @@ const hreflangs =
     <Search lang={lang} />
     <ThemePanel lang={lang} />
     <CodeCopy lang={lang} />
+    <Lightbox lang={lang} />
     <BackToTop lang={lang} />
     {headings.length > 0 && <FloatingToc headings={headings} lang={lang} />}
 

@@ -49,6 +49,10 @@ const zh = {
   "action.clearFilter": "清除筛选",
   "action.showAll": "展开全部",
   "action.showLess": "收起",
+  "lightbox.label": "图片预览",
+  "lightbox.close": "关闭预览",
+  "lightbox.prev": "上一张",
+  "lightbox.next": "下一张",
 
   "label.pinned": "置顶",
   "label.projects": "项目",
@@ -201,6 +205,10 @@ const en: Record<keyof typeof zh, string> = {
   "action.clearFilter": "Clear filter",
   "action.showAll": "Show all",
   "action.showLess": "Show less",
+  "lightbox.label": "Image preview",
+  "lightbox.close": "Close preview",
+  "lightbox.prev": "Previous image",
+  "lightbox.next": "Next image",
 
   "label.pinned": "Pinned",
   "label.projects": "Projects",

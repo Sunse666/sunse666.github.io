@@ -175,6 +175,13 @@ The mapping lives in `global.css` as `--font-banner-title`, `--font-banner-subti
 All three families are licensed under the SIL Open Font License 1.1; the license texts
 sit next to the font files as `Inter-OFL.txt`, `JetBrainsMono-OFL.txt` and `ZenMaruGothic-OFL.txt`.
 
+## Markdown
+
+- Images inside article and project prose open in a full-screen lightbox (`Lightbox.astro`);
+  multiple unlinked images in one article become a gallery with arrow-key navigation, captions
+  from `alt` text, and `Escape` or backdrop click to close. Images wrapped in a link keep the
+  link behavior.
+
 ## License
 
 Site code and content (project write-ups, blog posts and other prose) are released under the

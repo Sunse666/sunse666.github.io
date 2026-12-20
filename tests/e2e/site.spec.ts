@@ -146,3 +146,41 @@ test.describe("column proportions", () => {
   });
 });
 
+test.describe("article lightbox", () => {
+  test("opens images in a dialog with gallery navigation and Escape", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/blog/hello-world/");
+    await page.evaluate(() => {
+      const prose = document.querySelector(".prose");
+      for (const [src, alt] of [
+        ["/covers/quera.webp", "Quera cover"],
+        ["/covers/dwalia.webp", "Dwalia cover"],
+      ]) {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = alt;
+        prose?.appendChild(img);
+      }
+    });
+
+    const dialog = page.locator("#lightbox");
+    await expect(dialog).not.toHaveAttribute("open", "");
+
+    await page.locator(".prose img").first().click();
+    await expect(dialog).toHaveAttribute("open", "");
+    await expect(dialog.locator("[data-lb-img]")).toHaveAttribute("src", /quera\.webp$/);
+    await expect(dialog.locator("[data-lb-caption]")).toHaveText("Quera cover");
+    await expect(dialog.locator("[data-lb-count]")).toHaveText("1 / 2");
+
+    await dialog.locator("[data-lb-next]").click();
+    await expect(dialog.locator("[data-lb-img]")).toHaveAttribute("src", /dwalia\.webp$/);
+    await expect(dialog.locator("[data-lb-count]")).toHaveText("2 / 2");
+
+    await page.keyboard.press("ArrowLeft");
+    await expect(dialog.locator("[data-lb-img]")).toHaveAttribute("src", /quera\.webp$/);
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).not.toHaveAttribute("open", "");
+  });
+});
+
