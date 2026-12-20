@@ -1,0 +1,22 @@
+---
+title: Post title
+description: One-line summary shown in lists and the meta description.
+pubDate: 2026-01-01
+# updatedDate: 2026-01-02
+tags: ["topic"]
+draft: true
+---
+
+Write the English body in Markdown here.
+
+## Section heading
+
+Body paragraph.
+
+```js
+// Code blocks are highlighted automatically.
+console.log("hello");
+```
+
+This file lives under `src/content/blog/en/`; the leading `en/` is stripped from the URL,
+so `en/hello.md` is served at `/en/blog/hello/`.
