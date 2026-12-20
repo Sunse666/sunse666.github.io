@@ -90,9 +90,11 @@ Choices are stored in localStorage. Light is the default; auto mode follows the 
 ## Avatar and banner
 
 - Avatar: replace `public/avatar.png` (square, 400×400 or larger recommended)
-- Banner: picks one image from `SITE.bannerImages` at random on each visit. Five images live
-  under `public/banners/`. Add or replace entries in the
-  array in `src/consts.ts`; an empty array falls back to the hue-driven CSS gradient.
+- Banner: picks one image from `SITE.bannerImages` at random on each visit. Two 1600×680
+  images (21:9) live under `public/banners/`. Add or replace entries in the
+  array in `src/consts.ts`; an empty array falls back to the hue-driven CSS gradient. The
+  banner crops with `object-fit: cover`, so use a wide ratio around 21:9 and keep the
+  subject out of the bottom third, which fades into the page background.
 - Covers: project cards read `cover` from frontmatter. Images live under `public/covers/`; a
   card without one keeps the hue-driven gradient. The cover box is a 1:1 square
   (`aspect-ratio: 1 / 1`) and the image is cropped from the center (`object-fit: cover` +
