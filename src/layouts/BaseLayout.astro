@@ -4,7 +4,6 @@ import Navbar from "../components/Navbar.astro";
 import Banner from "../components/Banner.astro";
 import ProfileCard from "../components/ProfileCard.astro";
 import Announcement from "../components/Announcement.astro";
-import MusicPlayer from "../components/MusicPlayer.astro";
 import CategoryCard from "../components/CategoryCard.astro";
 import TagCloud from "../components/TagCloud.astro";
 import Timeline from "../components/Timeline.astro";
@@ -160,7 +159,6 @@ const hreflangs =
         <div class="col-left">
           <ProfileCard stats={profileStats} lang={lang} />
           <Announcement lang={lang} />
-          <MusicPlayer lang={lang} />
           {categories.length > 0 && <CategoryCard items={categories} lang={lang} />}
           {tags.length > 0 && <TagCloud tags={tags} lang={lang} />}
         </div>

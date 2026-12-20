@@ -31,10 +31,3 @@ export const SOCIALS = [
 export const ANNOUNCEMENT = {
   href: "/projects",
 };
-
-/** Sidebar player track; audio files live in public/music/. */
-export const MUSIC = {
-  title: "Ambient No.1",
-  artist: "Sunse666",
-  src: "/music/ambient.mp3",
-};

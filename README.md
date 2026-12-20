@@ -47,7 +47,7 @@ from the URL, so `en/hello.md` is served at `/en/blog/hello/`.
 
 ```
 src/
-├─ consts.ts                    site metadata, socials, announcement, music
+├─ consts.ts                    site metadata, socials, announcement
 ├─ content.config.ts            content collection schemas
 ├─ i18n/
 │  ├─ ui.ts                     locale list and every UI string
