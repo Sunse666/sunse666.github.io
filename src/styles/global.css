@@ -405,6 +405,40 @@ html[data-theme="dark"] {
   font-size: 1em;
   border-radius: 0;
 }
+.prose .astro-code .line {
+  display: inline-block;
+  width: 100%;
+}
+.prose .astro-code .line.highlighted {
+  background: color-mix(in oklch, var(--primary) 14%, transparent);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+.prose .astro-code .line.diff.add {
+  background: rgba(16, 185, 129, 0.14);
+  box-shadow: inset 3px 0 0 #10b981;
+}
+.prose .astro-code .line.diff.remove {
+  background: rgba(239, 68, 68, 0.14);
+  box-shadow: inset 3px 0 0 #ef4444;
+}
+.prose .astro-code .line.error {
+  background: rgba(239, 68, 68, 0.16);
+  box-shadow: inset 3px 0 0 #ef4444;
+}
+.prose .astro-code .line.warning {
+  background: rgba(245, 158, 11, 0.16);
+  box-shadow: inset 3px 0 0 #f59e0b;
+}
+.prose .astro-code.has-focused .line:not(.focused) {
+  opacity: 0.55;
+  filter: blur(0.4px);
+  transition: opacity 0.2s, filter 0.2s;
+}
+.prose .astro-code.has-focused:hover .line:not(.focused),
+.prose .astro-code.has-focused:focus-within .line:not(.focused) {
+  opacity: 1;
+  filter: none;
+}
 /* Shiki writes light colors inline and dark ones to --shiki-dark*;
    swap them in dark mode or code blocks stay white. */
 [data-theme="dark"] :where(.astro-code-themes) {

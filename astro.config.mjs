@@ -5,6 +5,13 @@ import rehypeKatex from "rehype-katex";
 import { SITE } from "./src/consts.ts";
 import rehypeFigure from "./src/plugins/rehype-figure.mjs";
 import rehypeExternalLinks from "./src/plugins/rehype-external-links.mjs";
+import {
+  transformerMetaHighlight,
+  transformerNotationDiff,
+  transformerNotationErrorLevel,
+  transformerNotationFocus,
+  transformerNotationHighlight,
+} from "@shikijs/transformers";
 
 export default defineConfig({
   // Root-path site, so no base. Shared with SITE.url in src/consts.ts.
@@ -24,6 +31,13 @@ export default defineConfig({
     shikiConfig: {
       themes: { light: "one-light", dark: "one-dark-pro" },
       wrap: false,
+      transformers: [
+        transformerNotationDiff(),
+        transformerNotationHighlight(),
+        transformerNotationFocus(),
+        transformerNotationErrorLevel(),
+        transformerMetaHighlight(),
+      ],
     },
   },
 });

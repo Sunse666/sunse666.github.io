@@ -177,6 +177,9 @@ sit next to the font files as `Inter-OFL.txt`, `JetBrainsMono-OFL.txt` and `ZenM
 
 ## Markdown
 
+- Code fences support Shiki line notations (`[!code highlight]`, `[!code ++]`, `[!code --]`,
+  `[!code focus]`, `[!code error]`, `[!code warning]`) and `js {2,4}` meta line highlighting via
+  `@shikijs/transformers` in `astro.config.mjs`.
 - A paragraph containing only an image with `alt` text becomes a `<figure>` with a caption
   (`src/plugins/rehype-figure.mjs`); images without `alt` stay plain `<img>`.
 - External links in prose open in a new tab (`target="_blank" rel="noopener noreferrer"`) and get
