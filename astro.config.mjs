@@ -3,6 +3,7 @@ import sitemap from "@astrojs/sitemap";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { SITE } from "./src/consts.ts";
+import rehypeFigure from "./src/plugins/rehype-figure.mjs";
 
 export default defineConfig({
   // Root-path site, so no base. Shared with SITE.url in src/consts.ts.
@@ -18,7 +19,7 @@ export default defineConfig({
   ],
   markdown: {
     remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex],
+    rehypePlugins: [rehypeKatex, rehypeFigure],
     shikiConfig: {
       themes: { light: "one-light", dark: "one-dark-pro" },
       wrap: false,
