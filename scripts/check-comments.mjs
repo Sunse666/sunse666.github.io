@@ -22,7 +22,7 @@ function scan(file) {
   let streak = 0;
   let start = 0;
 
-  const close = (n) => {
+  const close = () => {
     if (streak > 2) errors.push(`${relative(process.cwd(), file)}:${start}-${start + streak - 1}: comment block has ${streak} lines (max 2)`);
     streak = 0;
   };
