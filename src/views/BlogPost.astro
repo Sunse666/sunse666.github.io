@@ -2,10 +2,12 @@
 import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
+import License from "../components/License.astro";
 import { projectFacets } from "../utils/facets";
 import { getPosts, getTranslation, postSlug } from "../i18n/content";
 import { formatDate, readingTime } from "../utils/readingTime";
 import { useTranslations, localePath } from "../i18n/utils";
+import { SITE } from "../consts";
 import type { Lang } from "../i18n/ui";
 
 interface Props {
@@ -57,6 +59,13 @@ const alternates = [
     <div class="prose">
       <Content />
     </div>
+
+    <License
+      lang={lang}
+      title={post.data.title}
+      published={post.data.pubDate}
+      url={new URL(localePath(`/blog/${postSlug(post.id)}/`, lang), Astro.site ?? SITE.url).href}
+    />
   </article>
 
   <nav class="pager">

@@ -2,10 +2,12 @@
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
+import License from "../components/License.astro";
 import { projectFacets } from "../utils/facets";
 import { formatDate } from "../utils/readingTime";
 import { useTranslations, localePath } from "../i18n/utils";
 import { getPosts, projectTitle, projectSummary } from "../i18n/content";
+import { SITE } from "../consts";
 import type { Lang } from "../i18n/ui";
 
 interface Props {
@@ -101,6 +103,13 @@ const facets = await projectFacets(lang);
         </a>
       </div>
     )}
+
+    <License
+      lang={lang}
+      title={title}
+      published={updated}
+      url={new URL(localePath(`/projects/${project.id}/`, lang), Astro.site ?? SITE.url).href}
+    />
   </article>
 
   <nav class="pager">

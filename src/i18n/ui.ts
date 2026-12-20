@@ -56,6 +56,9 @@ const zh = {
   "label.build": "构建平台",
   "label.version": "站点版本",
   "label.license": "内容许可",
+  "label.author": "作者",
+  "label.published": "发布于",
+  "license.note": "本页内容采用 {license} 许可协议",
   "profile.hello": "你好，我是 {author}。",
 
   "stats.projects": "项目",
@@ -203,6 +206,9 @@ const en: Record<keyof typeof zh, string> = {
   "label.build": "Build",
   "label.version": "Version",
   "label.license": "License",
+  "label.author": "Author",
+  "label.published": "Published",
+  "license.note": "This page is licensed under {license}",
   "profile.hello": "Hello, I'm {author}.",
 
   "stats.projects": "Projects",

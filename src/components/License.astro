@@ -1,0 +1,93 @@
+---
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+import { SITE } from "../consts";
+import { formatDate } from "../utils/readingTime";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  published: Date;
+  url: string;
+}
+const { lang, title, published, url } = Astro.props;
+const t = useTranslations(lang);
+const licenseUrl = "https://creativecommons.org/licenses/by-nc-sa/4.0/";
+---
+
+<section class="license card" aria-label={t("label.license")}>
+  <a class="lic-title" href={url}>{title}</a>
+  <div class="lic-grid">
+    <div>
+      <span class="lic-k">{t("label.author")}</span>
+      <span class="lic-v">{SITE.author}</span>
+    </div>
+    <div>
+      <span class="lic-k">{t("label.published")}</span>
+      <span class="lic-v">{formatDate(published)}</span>
+    </div>
+    <div>
+      <span class="lic-k">{t("label.license")}</span>
+      <a class="lic-v lic-link" href={licenseUrl} target="_blank" rel="noopener nofollow">
+        {SITE.license}
+      </a>
+    </div>
+  </div>
+  <Icon name="license" size={120} />
+</section>
+
+<style>
+  .license {
+    position: relative;
+    margin-top: var(--gap);
+    padding: 1rem 1.15rem;
+    overflow: hidden;
+  }
+  .lic-title {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--fg);
+    margin-bottom: 0.55rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .lic-title:hover {
+    color: var(--primary);
+  }
+  .lic-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.6rem;
+    font-size: 0.74rem;
+  }
+  .lic-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+  .lic-k {
+    color: var(--dim);
+  }
+  .lic-v {
+    color: var(--muted);
+  }
+  .lic-link {
+    color: var(--primary);
+  }
+  .lic-link:hover {
+    text-decoration: underline;
+  }
+  .license > :global(svg) {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--fg);
+    opacity: 0.06;
+    pointer-events: none;
+  }
+</style>
