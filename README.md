@@ -70,6 +70,7 @@ Click the gear icon in the top right to open the appearance panel:
 - Light / dark / auto switch (auto follows the OS colour scheme)
 - 0–360 hue slider with live preview
 - Six presets (forest green / teal / sky blue / violet / rose / amber)
+- Reset to defaults button that clears the stored mode and hue
 
 Choices are stored in localStorage. Light is the default; auto mode follows the OS setting.
 

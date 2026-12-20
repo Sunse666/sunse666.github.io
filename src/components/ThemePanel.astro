@@ -51,7 +51,10 @@ const t = useTranslations(lang);
       </div>
     </div>
 
-    <p class="tip">{t("theme.tip")}</p>
+    <div class="foot">
+      <p class="tip">{t("theme.tip")}</p>
+      <button type="button" class="reset" id="theme-reset">{t("theme.reset")}</button>
+    </div>
   </div>
 </div>
 
@@ -129,6 +132,18 @@ const t = useTranslations(lang);
     b.addEventListener("click", () => setHue((b as HTMLElement).dataset.hue!))
   );
   slider?.addEventListener("input", () => setHue(slider.value));
+
+  // Clear stored mode and hue so the page returns to the site defaults.
+  function resetTheme() {
+    try {
+      localStorage.removeItem(KEY);
+      localStorage.removeItem(HUE_KEY);
+    } catch {}
+    setHue(String(DEFAULT_HUE), false);
+    setMode("light", false);
+  }
+
+  document.getElementById("theme-reset")?.addEventListener("click", resetTheme);
   let previouslyFocused: Element | null = null;
 
   function openPanel() {
@@ -320,10 +335,34 @@ const t = useTranslations(lang);
     transform: scale(1.12);
     box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px var(--c);
   }
-  .tip {
+  .foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
     margin-top: 0.9rem;
+  }
+  .tip {
+    flex: 1;
     font-size: 0.7rem;
     line-height: 1.6;
     color: var(--dim);
+  }
+  .reset {
+    flex: none;
+    padding: 0.25rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--tint);
+    transition: color 0.18s, background 0.18s;
+  }
+  .reset:hover {
+    color: var(--primary);
+    background: var(--btn-regular-bg-hover);
+  }
+  .reset:active {
+    background: var(--btn-regular-bg-active);
   }
 </style>
