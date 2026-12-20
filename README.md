@@ -177,6 +177,9 @@ sit next to the font files as `Inter-OFL.txt`, `JetBrainsMono-OFL.txt` and `ZenM
 
 ## Markdown
 
+- Blockquotes with GitHub-style alert markers (`[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`,
+  `[!CAUTION]`) render as callouts via `rehype-callouts`; the github theme CSS is imported by the
+  blog post and project detail views.
 - Code fences support Shiki line notations (`[!code highlight]`, `[!code ++]`, `[!code --]`,
   `[!code focus]`, `[!code error]`, `[!code warning]`) and `js {2,4}` meta line highlighting via
   `@shikijs/transformers` in `astro.config.mjs`.

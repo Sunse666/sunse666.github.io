@@ -522,3 +522,26 @@ html[data-theme="dark"] {
   opacity: 0.65;
   text-decoration: none;
 }
+.prose .callout {
+  margin: 1.7em 0;
+  padding: 0.8rem 1rem;
+  background: var(--tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.prose .callout-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.prose .callout-content > :first-child {
+  margin-top: 0.55rem;
+}
+.prose .callout-content p:last-child {
+  margin-bottom: 0;
+}
+[data-theme="dark"] .prose .callout {
+  border-left-color: var(--rc-color-dark, var(--rc-color-default));
+}
+[data-theme="dark"] .prose .callout-title {
+  color: var(--rc-color-dark, var(--rc-color-default));
+}

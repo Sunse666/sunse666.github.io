@@ -3,6 +3,7 @@ import sitemap from "@astrojs/sitemap";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { SITE } from "./src/consts.ts";
+import rehypeCallouts from "rehype-callouts";
 import rehypeFigure from "./src/plugins/rehype-figure.mjs";
 import rehypeExternalLinks from "./src/plugins/rehype-external-links.mjs";
 import {
@@ -27,7 +28,7 @@ export default defineConfig({
   ],
   markdown: {
     remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex, rehypeFigure, [rehypeExternalLinks, { siteUrl: SITE.url }]],
+    rehypePlugins: [rehypeKatex, rehypeCallouts, rehypeFigure, [rehypeExternalLinks, { siteUrl: SITE.url }]],
     shikiConfig: {
       themes: { light: "one-light", dark: "one-dark-pro" },
       wrap: false,

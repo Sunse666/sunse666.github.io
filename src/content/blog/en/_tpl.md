@@ -25,5 +25,8 @@ $$
 \int_0^1 x^2 \, dx = \frac{1}{3}
 $$
 
+> [!NOTE]
+> Callouts use GitHub alert markers: `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`.
+
 This file lives under `src/content/blog/en/`; the leading `en/` is stripped from the URL,
 so `en/hello.md` is served at `/en/blog/hello/`.

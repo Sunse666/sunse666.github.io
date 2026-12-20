@@ -22,6 +22,7 @@
     "@shikijs/transformers": "^4.6.0",
     "astro": "^6.4.8",
     "katex": "^0.16.47",
+    "rehype-callouts": "^2.2.0",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0"
   },
