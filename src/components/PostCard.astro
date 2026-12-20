@@ -148,7 +148,7 @@ const t = useTranslations(lang);
     position: relative;
     align-self: center;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 3 / 4;
     border-radius: 0.75rem;
     overflow: hidden;
     background: var(--cover-base);
@@ -210,3 +210,14 @@ const t = useTranslations(lang);
     }
   }
 </style>
+
+<script>
+  import { shuffled } from "../utils/shuffle";
+
+  // Shuffle cover images across the cards on every visit.
+  const covers = Array.from(document.querySelectorAll<HTMLImageElement>(".post .cover-img"));
+  const sources = shuffled(covers.map((img) => img.getAttribute("src") ?? ""));
+  covers.forEach((img, i) => {
+    if (sources[i]) img.setAttribute("src", sources[i]);
+  });
+</script>

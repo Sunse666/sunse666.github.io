@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { formatDate, readingTime } from "../src/utils/readingTime";
+import { shuffled } from "../src/utils/shuffle";
 import { localePath, useTranslations } from "../src/i18n/utils";
 
 describe("formatDate", () => {
@@ -43,5 +44,20 @@ describe("useTranslations", () => {
 
   it("falls back to the key name", () => {
     expect(useTranslations("zh")("nope.missing")).toBe("nope.missing");
+  });
+});
+
+describe("shuffled", () => {
+  it("returns a permutation without mutating the input", () => {
+    const input = [1, 2, 3, 4, 5];
+    const output = shuffled(input, () => 0);
+    expect(output).toHaveLength(5);
+    expect([...output].sort()).toEqual(input);
+    expect(input).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it("produces a different order for a different RNG", () => {
+    expect(shuffled(["a", "b", "c"], () => 0)).toEqual(["b", "c", "a"]);
+    expect(shuffled(["a", "b", "c"], () => 0.99)).toEqual(["a", "b", "c"]);
   });
 });

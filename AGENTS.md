@@ -49,7 +49,7 @@ Run `npm run lint:comments`, `npm run check` and `npm test` before pushing; CI r
 ## Content and Theme
 
 - Project frontmatter is validated by `src/content.config.ts`: `title`, `summary`, `lang`, `category`, `updated` are required; `repo`, `demo`, `embed` must be valid URLs; `featured` and `order` have defaults.
-- Covers are 1:1 images under `public/covers/`; a missing cover falls back to the hue-driven gradient.
+- Covers are 600×600 images under `public/covers/`, displayed in a 3:4 center-cropped frame and shuffled across cards per visit; a missing cover falls back to the gradient.
 - Every color is `oklch(... var(--hue))`; `DEFAULT_HUE` in `src/consts.ts` is the single source for the default hue.
 - Theme choices live in localStorage; light is the default.
 - Banner images come from `SITE.bannerImages`, picked client-side at random per visit; an empty array falls back to the hue gradient.

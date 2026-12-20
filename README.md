@@ -96,11 +96,12 @@ Choices are stored in localStorage. Light is the default; auto mode follows the 
   banner crops with `object-fit: cover`, so use a wide ratio around 21:9 and keep the
   subject out of the bottom third, which fades into the page background.
 - Covers: project cards read `cover` from frontmatter. Images live under `public/covers/`; a
-  card without one keeps the hue-driven gradient. The cover box is a 1:1 square
-  (`aspect-ratio: 1 / 1`) and the image is cropped from the center (`object-fit: cover` +
-  `object-position: center`). Use square or near-square images (roughly 1:1, e.g. 600×600):
-  the cards currently ship 600×600 crops cut from the original illustrations, so no further
-  clipping happens at display time.
+  card without one keeps the hue-driven gradient. The cover box is a 3:4 portrait
+  (`aspect-ratio: 3 / 4`) and the image is cropped from the center (`object-fit: cover` +
+  `object-position: center`). The cards ship 600×600 square crops of the original
+  illustrations, which the 3:4 frame crops at the sides. On desktop the cover images are
+  shuffled across the cards on every visit, so each card pairs with a random cover; without
+  JavaScript the frontmatter mapping stays.
 
 ## Adding a project
 
@@ -175,5 +176,6 @@ Site code and content (project write-ups, blog posts and other prose) are releas
 ## Notes
 
 - Astro is pinned to 6.x (local Node is 22.20.0; Astro 7 requires >= 22.23.4)
-- Project cards use `cover` image when present; otherwise the colored block is a CSS gradient
+- Project cards use `cover` image when present; otherwise the colored block is a CSS gradient.
+  Desktop cards shuffle the cover images across the card list on every visit (3:4 portrait frame)
 - Responsive: the right column collapses below 1280px, single column below 768px (see `BaseLayout.astro`)
