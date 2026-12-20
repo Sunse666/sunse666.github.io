@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { formatDate, readingTime } from "../src/utils/readingTime";
 import { shuffled } from "../src/utils/shuffle";
+import { markdownToText } from "../src/utils/search";
 import { localePath, useTranslations } from "../src/i18n/utils";
 
 describe("formatDate", () => {
@@ -59,5 +60,31 @@ describe("shuffled", () => {
   it("produces a different order for a different RNG", () => {
     expect(shuffled(["a", "b", "c"], () => 0)).toEqual(["b", "c", "a"]);
     expect(shuffled(["a", "b", "c"], () => 0.99)).toEqual(["a", "b", "c"]);
+  });
+});
+
+describe("markdownToText", () => {
+  it("keeps prose and drops markdown markers", () => {
+    const md = [
+      "# Heading One",
+      "",
+      "Some **bold**, _italic_ and a [link](https://example.com) plus `inline`.",
+      "",
+      "![cover](https://example.com/a.png)",
+      "",
+      "> quoted line",
+      "- list item",
+      "",
+      "```ts",
+      "const a = 1;",
+      "```",
+    ].join("\n");
+    expect(markdownToText(md)).toBe(
+      "Heading One Some bold, italic and a link plus inline. quoted line list item const a = 1;"
+    );
+  });
+
+  it("returns an empty string for empty input", () => {
+    expect(markdownToText("   ")).toBe("");
   });
 });
