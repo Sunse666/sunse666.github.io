@@ -22,8 +22,6 @@ const zh = {
   "nav.search": "搜索",
   "nav.appearance": "外观设置",
 
-  "footer.built": "用 Astro 构建 · 托管于 GitHub Pages",
-
   "card.notice": "公告",
   "notice.body":
     "这里是我的个人项目站，收录了 {count} 个开源项目：Windows 桌面工具、Android 应用、开发工具和底层库。大部分源码在 GitHub 上可以直接查看。",
@@ -187,8 +185,6 @@ const en: Record<keyof typeof zh, string> = {
   "nav.group.blog": "Content",
   "nav.search": "Search",
   "nav.appearance": "Appearance",
-
-  "footer.built": "Built with Astro · Hosted on GitHub Pages",
 
   "card.notice": "Notice",
   "notice.body":

@@ -190,10 +190,6 @@ const hreflangs =
     <Lightbox lang={lang} />
     <BackToTop lang={lang} />
     {headings.length > 0 && <FloatingToc headings={headings} lang={lang} />}
-
-    <footer class="site-foot">
-      <p>© {new Date().getFullYear()} {SITE.author} · {t("footer.built")}</p>
-    </footer>
   </body>
 </html>
 
@@ -202,7 +198,7 @@ const hreflangs =
     max-width: var(--page-width);
     width: 100%;
     margin: -3.5rem auto 0;
-    padding: 0 1rem;
+    padding: 0 1rem 2.5rem;
     display: grid;
     grid-template-columns: var(--sidebar) minmax(0, 1fr) var(--sidebar);
     gap: var(--gap);
@@ -224,33 +220,10 @@ const hreflangs =
     gap: var(--gap);
   }
 
-  .site-foot {
-    max-width: var(--page-width);
-    margin: 3rem auto 0;
-    padding: 1.5rem 1rem 2.5rem;
-    border-top: 1px solid var(--line-soft);
-    text-align: center;
-    font-size: 0.78rem;
-    color: var(--dim);
-  }
   /* Fullscreen wallpaper leaves the fixed banner visible behind the shell. */
   :global(html[data-wallpaper="fullscreen"]) .grid {
     margin-top: calc(var(--navbar-h) + 1.25rem);
-    padding-bottom: 1rem;
-  }
-  :global(html[data-wallpaper="fullscreen"]) .site-foot {
-    position: relative;
-    z-index: 10;
-    width: fit-content;
-    max-width: calc(100% - 2rem);
-    margin: 2.5rem auto 1.5rem;
-    padding: 0.75rem 1.25rem;
-    border-top: 0;
-    border-radius: 999px;
-    background: color-mix(in oklch, var(--card) 78%, transparent);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 1px 0 var(--line-soft);
-    color: var(--muted);
+    padding-bottom: 2.5rem;
   }
 
   /* Firefly caps the shell at 92vw on wide screens. */
@@ -276,7 +249,7 @@ const hreflangs =
     .grid {
       grid-template-columns: 1fr;
       margin-top: -2.5rem;
-      padding: 0 0.85rem;
+      padding: 0 0.85rem 2.5rem;
     }
     /* Content first on phones; widgets follow, profile cards last. */
     .col-main {
