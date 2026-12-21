@@ -319,3 +319,25 @@ test.describe("facet archive pages", () => {
   });
 });
 
+test.describe("web app manifest", () => {
+  test("pages link the manifest and all listed icons exist", async ({ page, request }) => {
+    await page.goto("/");
+    await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/manifest.webmanifest");
+    await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+      "href",
+      "/icons/apple-touch-icon.png"
+    );
+
+    const res = await request.get("/manifest.webmanifest");
+    expect(res.ok()).toBe(true);
+    const manifest = await res.json();
+    expect(manifest.start_url).toBe("/");
+    expect(manifest.display).toBe("standalone");
+    expect(manifest.icons.length).toBeGreaterThanOrEqual(3);
+    for (const icon of manifest.icons) {
+      const iconRes = await request.get(icon.src);
+      expect(iconRes.ok()).toBe(true);
+    }
+  });
+});
+

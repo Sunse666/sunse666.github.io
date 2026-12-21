@@ -232,6 +232,9 @@ Site code and content (project write-ups, blog posts and other prose) are releas
   posts, `/categories/` and `/categories/<slug>/` for projects, mirrored under `/en/`. Sidebar cards,
   blog tag pills and post tag chips link to these pages instead of query filters (`facetSlug`,
   `tagHref` and `categoryHref` in `src/utils/facets.ts`).
+- `public/manifest.webmanifest` exposes the site as an installable web app; icons live in
+  `public/icons/` (192, 512, maskable 512 and a 180px apple-touch-icon, rendered from
+  `favicon.svg`). `BaseLayout.astro` links the manifest and touch icon on every page.
 - Project cards use `cover` image when present; otherwise the colored block is a CSS gradient.
   Desktop cards shuffle the cover images across the card list on every visit (1:1 frame)
 - Responsive: sidebars are fluid (`clamp(13.5rem, 18vw, 17.5rem)`) so the center column keeps a

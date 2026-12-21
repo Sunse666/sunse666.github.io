@@ -107,6 +107,8 @@ const hreflangs =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     {!isErrorPage && <link rel="canonical" href={canonical} />}
     {isErrorPage && <meta name="robots" content="noindex" />}
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href={rssHref} />
