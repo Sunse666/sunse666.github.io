@@ -37,6 +37,8 @@ const t = useTranslations(lang);
       aria-live="polite"
       data-hint={t("search.hint")}
       data-empty={t("search.empty")}
+      data-recent-label={t("search.recent")}
+      data-clear-label={t("search.clearRecent")}
     >
       <p class="hint">{t("search.hint")}</p>
     </div>
@@ -52,6 +54,55 @@ const t = useTranslations(lang);
   const hint = results?.dataset.hint ?? "";
   const currentLang = document.documentElement.lang.startsWith("en") ? "en" : "zh";
   const empty = results?.dataset.empty ?? "";
+  const recentLabel = results?.dataset.recentLabel ?? "";
+  const clearLabel = results?.dataset.clearLabel ?? "";
+  const RECENT_KEY = "search-recent";
+  const RECENT_MAX = 5;
+
+  function readRecent(): string[] {
+    try {
+      const raw = JSON.parse(localStorage.getItem(RECENT_KEY) ?? "[]");
+      if (!Array.isArray(raw)) return [];
+      return raw.filter((v): v is string => typeof v === "string" && v.trim() !== "").slice(0, RECENT_MAX);
+    } catch {
+      return [];
+    }
+  }
+
+  function remember(query: string) {
+    const value = query.trim();
+    if (!value) return;
+    const next = [value, ...readRecent().filter((q) => q.toLowerCase() !== value.toLowerCase())].slice(
+      0,
+      RECENT_MAX
+    );
+    try {
+      localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+    } catch {}
+  }
+
+  function showIdle() {
+    if (!results) return;
+    activeIndex = -1;
+    input?.setAttribute("aria-expanded", "false");
+    input?.removeAttribute("aria-activedescendant");
+    const recent = readRecent();
+    if (recent.length === 0) {
+      results.innerHTML = `<p class="hint">${escapeHtml(hint)}</p>`;
+      return;
+    }
+    results.innerHTML = `
+      <div class="recent-head">
+        <span>${escapeHtml(recentLabel)}</span>
+        <button type="button" class="recent-clear" data-clear-recent>${escapeHtml(clearLabel)}</button>
+      </div>
+      ${recent
+        .map(
+          (q) =>
+            `<button type="button" class="recent-item" data-recent="${escapeHtml(q)}">${escapeHtml(q)}</button>`
+        )
+        .join("")}`;
+  }
 
   const escapeHtml = (value: string) =>
     value.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch] as string);
@@ -93,9 +144,7 @@ const t = useTranslations(lang);
   async function run(query: string) {
     const q = query.trim().toLowerCase();
     if (!q) {
-      if (results) results.innerHTML = `<p class="hint">${hint}</p>`;
-      input?.setAttribute("aria-expanded", "false");
-      input?.removeAttribute("aria-activedescendant");
+      showIdle();
       return;
     }
     const all = await load();
@@ -143,6 +192,7 @@ const t = useTranslations(lang);
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     input.value = "";
+    showIdle();
     input.focus();
     void load();
   }
@@ -177,6 +227,26 @@ const t = useTranslations(lang);
 
   openBtns.forEach((b) => b?.addEventListener("click", open));
   modal?.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", close));
+  results?.addEventListener("click", (e) => {
+    const target = e.target as HTMLElement;
+    if (target.closest("[data-clear-recent]")) {
+      try {
+        localStorage.removeItem(RECENT_KEY);
+      } catch {}
+      showIdle();
+      input?.focus();
+      return;
+    }
+    const recent = target.closest<HTMLElement>("[data-recent]");
+    if (recent && input) {
+      const q = recent.dataset.recent ?? "";
+      input.value = q;
+      input.focus();
+      void run(q);
+      return;
+    }
+    if (target.closest(".hit")) remember(input?.value ?? "");
+  });
   input?.addEventListener("input", (e) => {
     activeIndex = -1;
     run((e.target as HTMLInputElement).value);
@@ -199,6 +269,15 @@ const t = useTranslations(lang);
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       open();
+    }
+    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      const editable = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target?.isContentEditable;
+      if (!editable && modal?.hidden !== false) {
+        e.preventDefault();
+        open();
+      }
     }
     if (e.key === "Escape") close();
   });
@@ -270,6 +349,40 @@ const t = useTranslations(lang);
     text-align: center;
     font-size: 0.82rem;
     color: var(--dim);
+  }
+  .recent-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem 0.35rem;
+    font-size: 0.72rem;
+    color: var(--dim);
+  }
+  .recent-clear {
+    font-size: 0.72rem;
+    color: var(--dim);
+    border-radius: 6px;
+    padding: 0.1rem 0.35rem;
+    transition: color 0.18s, background 0.18s;
+  }
+  .recent-clear:hover {
+    color: var(--primary);
+    background: var(--tint);
+  }
+  .recent-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    color: var(--fg);
+    transition: background 0.15s, color 0.15s;
+  }
+  .recent-item:hover,
+  .recent-item:focus-visible {
+    background: var(--tint);
+    color: var(--primary);
   }
   .hit {
     display: flex;

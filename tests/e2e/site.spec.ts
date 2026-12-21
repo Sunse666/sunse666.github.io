@@ -81,6 +81,44 @@ test.describe("interactions", () => {
     await expect(hits.first()).toContainText("重建这个站点");
   });
 
+  test("slash opens search and recent queries are remembered and cleared", async ({ page }) => {
+    await page.goto("/");
+    await page.keyboard.press("/");
+    const input = page.locator("#search-input");
+    await expect(input).toBeVisible();
+    await expect(input).toBeFocused();
+
+    await input.fill("为什么是 Astro");
+    const hits = page.locator("#search-results .hit");
+    await expect(hits).toHaveCount(1);
+
+    // Keep the page in place so the test can reopen the dialog on the same document.
+    await page.evaluate(() => {
+      document.addEventListener("click", (e) => {
+        if ((e.target as HTMLElement).closest(".hit")) e.preventDefault();
+      });
+    });
+    await hits.first().click();
+    expect(await page.evaluate(() => localStorage.getItem("search-recent"))).toContain("为什么是 Astro");
+
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#search-modal")).toBeHidden();
+    await page.keyboard.press("/");
+    const recent = page.locator(".recent-item");
+    await expect(recent).toHaveCount(1);
+    await expect(recent.first()).toHaveText("为什么是 Astro");
+
+    await recent.first().click();
+    await expect(input).toHaveValue("为什么是 Astro");
+    await expect(hits).toHaveCount(1);
+
+    await input.fill("");
+    await expect(recent).toHaveCount(1);
+    await page.locator("[data-clear-recent]").click();
+    await expect(page.locator(".recent-item")).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem("search-recent"))).toBeNull();
+  });
+
   test("theme choice persists and reset restores light", async ({ page }) => {
     await page.goto("/");
     await page.locator("#theme-open").click();

@@ -84,6 +84,8 @@ const zh = {
   "search.empty": "没有找到相关内容",
   "search.typeProject": "项目",
   "search.typePost": "文章",
+  "search.recent": "最近搜索",
+  "search.clearRecent": "清除记录",
 
   "theme.light": "浅色",
   "theme.dark": "深色",
@@ -266,6 +268,8 @@ const en: Record<keyof typeof zh, string> = {
   "search.empty": "No results found",
   "search.typeProject": "Project",
   "search.typePost": "Post",
+  "search.recent": "Recent searches",
+  "search.clearRecent": "Clear history",
 
   "theme.light": "Light",
   "theme.dark": "Dark",

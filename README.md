@@ -139,7 +139,9 @@ updated: 2026-06-09
 `/search-index.json` is generated at build time and contains entries for both locales; the client
 filters by the current page language and scores by title, summary and keywords. Project and post
 markdown bodies are flattened to plain text and added to the keywords, so body-only terms are found.
-Open it with `Ctrl+K` (`⌘K` on Mac) or the search button in the navbar.
+Open it with `Ctrl+K` (`⌘K` on Mac), the `/` key outside form fields, or the search button in the
+navbar. Queries that lead to a clicked result are kept in `localStorage` (`search-recent`, up to
+five) and offered when the dialog opens again; the history can be cleared from the same panel.
 
 ## Deployment
 
