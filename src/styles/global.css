@@ -602,6 +602,15 @@ html[data-theme="dark"] {
   border-color: rgba(255, 255, 255, 0.14);
 }
 
+/* Immersive reading hides page chrome; BaseLayout narrows the grid. */
+html[data-reading="on"] .nav-wrap,
+html[data-reading="on"] .banner,
+html[data-reading="on"] .floating-toc,
+html[data-reading="on"] .col-left,
+html[data-reading="on"] .col-right {
+  display: none;
+}
+
 /* Native cross-document view transitions fade between pages without JavaScript. */
 @view-transition {
   navigation: auto;

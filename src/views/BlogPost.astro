@@ -8,6 +8,7 @@ import License from "../components/License.astro";
 import HeadingAnchors from "../components/HeadingAnchors.astro";
 import EncryptedPost from "../components/EncryptedPost.astro";
 import JsonLd from "../components/JsonLd.astro";
+import ReadingToggle from "../components/ReadingToggle.astro";
 import { articleLd, breadcrumbLd, jsonLdGraph } from "../utils/structured-data";
 import { projectFacets } from "../utils/facets";
 import { getPosts, getTranslation, postSlug } from "../i18n/content";
@@ -118,6 +119,7 @@ const jsonLd = jsonLdGraph(
       </a>
     ) : <span />}
   </nav>
+  <ReadingToggle lang={lang} />
 </BaseLayout>
 
 <style>

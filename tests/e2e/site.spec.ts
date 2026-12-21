@@ -113,6 +113,28 @@ test.describe("interactions", () => {
     expect(await page.evaluate(() => localStorage.getItem("reading-font-size"))).toBeNull();
   });
 
+  test("immersive reading hides chrome and exits with Escape", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/blog/hello-world/");
+    const toggle = page.locator("#reading-toggle");
+    await expect(toggle).toBeVisible();
+
+    await toggle.click();
+    await expect(page.locator("html")).toHaveAttribute("data-reading", "on");
+    await expect(page.locator(".nav-wrap")).toBeHidden();
+    await expect(page.locator(".banner")).toBeHidden();
+    await expect(page.locator(".col-left")).toBeHidden();
+    await expect(toggle).toBeVisible();
+    const width = await page.locator(".grid").evaluate((el) => el.getBoundingClientRect().width);
+    expect(width).toBeLessThanOrEqual(54 * 16 + 2);
+
+    await page.keyboard.press("Escape");
+    await expect(page.locator("html")).toHaveAttribute("data-reading", "off");
+    await expect(page.locator(".nav-wrap")).toBeVisible();
+    await expect(page.locator(".banner")).toBeVisible();
+    await expect(page.locator(".col-left")).toBeVisible();
+  });
+
   test("wallpaper mode switches to fullscreen and resets to banner", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");

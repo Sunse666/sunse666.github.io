@@ -7,6 +7,7 @@ import Icon from "../components/Icon.astro";
 import License from "../components/License.astro";
 import HeadingAnchors from "../components/HeadingAnchors.astro";
 import JsonLd from "../components/JsonLd.astro";
+import ReadingToggle from "../components/ReadingToggle.astro";
 import { breadcrumbLd, jsonLdGraph, projectLd } from "../utils/structured-data";
 import { projectFacets } from "../utils/facets";
 import { formatDate } from "../utils/readingTime";
@@ -151,4 +152,5 @@ const jsonLd = jsonLdGraph(
       </a>
     ) : <span />}
   </nav>
+  <ReadingToggle lang={lang} />
 </BaseLayout>
