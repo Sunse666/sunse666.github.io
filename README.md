@@ -201,6 +201,9 @@ sit next to the font files as `Inter-OFL.txt`, `JetBrainsMono-OFL.txt` and `ZenM
   multiple unlinked images in one article become a gallery with arrow-key navigation, captions
   from `alt` text, and `Escape` or backdrop click to close. Images wrapped in a link keep the
   link behavior.
+- Blog posts and project detail pages emit schema.org JSON-LD (`src/utils/structured-data.ts` +
+  `JsonLd.astro`): a `BlogPosting` or `SoftwareSourceCode` node plus a `BreadcrumbList`, rendered
+  into `<head>` as one `@graph`.
 - Add `password` (plus optional `passwordHint`) to a post's frontmatter to encrypt its body at
   build time (`src/utils/crypto.ts` + `EncryptedPost.astro`). The page ships the HTML as
   AES-256-GCM ciphertext only; the browser unlocks it with Web Crypto and caches the password in

@@ -6,6 +6,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
 import License from "../components/License.astro";
 import HeadingAnchors from "../components/HeadingAnchors.astro";
+import JsonLd from "../components/JsonLd.astro";
+import { breadcrumbLd, jsonLdGraph, projectLd } from "../utils/structured-data";
 import { projectFacets } from "../utils/facets";
 import { formatDate } from "../utils/readingTime";
 import { useTranslations, localePath } from "../i18n/utils";
@@ -33,6 +35,25 @@ const prev = idx > 0 ? all[idx - 1] : undefined;
 const next = idx < all.length - 1 ? all[idx + 1] : undefined;
 const facets = await projectFacets(lang);
 
+const site = Astro.site ?? SITE.url;
+const url = new URL(localePath(`/projects/${project.id}/`, lang), site).href;
+const jsonLd = jsonLdGraph(
+  projectLd({
+    name: title,
+    description: summary,
+    url,
+    updated,
+    repo,
+    language: stack,
+    image: project.data.cover ? new URL(project.data.cover, site).href : undefined,
+    lang,
+  }),
+  breadcrumbLd([
+    { name: SITE.title, url: new URL(localePath("/", lang), site).href },
+    { name: t("nav.projects"), url: new URL(localePath("/projects", lang), site).href },
+    { name: title, url },
+  ]),
+);
 ---
 
 <BaseLayout
@@ -45,7 +66,7 @@ const facets = await projectFacets(lang);
   profileStats={{ projects: all.length, posts: posts.length }}
   rightbar={false}
 >
-
+  <JsonLd slot="head" data={jsonLd} />
   <article class="card detail">
     <div class="head">
       <div class="meta">
@@ -112,7 +133,7 @@ const facets = await projectFacets(lang);
       lang={lang}
       title={title}
       published={updated}
-      url={new URL(localePath(`/projects/${project.id}/`, lang), Astro.site ?? SITE.url).href}
+      url={url}
     />
   </article>
 

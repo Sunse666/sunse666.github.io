@@ -7,6 +7,8 @@ import Icon from "../components/Icon.astro";
 import License from "../components/License.astro";
 import HeadingAnchors from "../components/HeadingAnchors.astro";
 import EncryptedPost from "../components/EncryptedPost.astro";
+import JsonLd from "../components/JsonLd.astro";
+import { articleLd, breadcrumbLd, jsonLdGraph } from "../utils/structured-data";
 import { projectFacets } from "../utils/facets";
 import { getPosts, getTranslation, postSlug } from "../i18n/content";
 import { formatDate, readingTime } from "../utils/readingTime";
@@ -37,6 +39,26 @@ const alternates = [
   ...(zhPost ? [{ hreflang: "zh-CN", href: `/blog/${postSlug(zhPost.id)}/` }] : []),
   ...(enPost ? [{ hreflang: "en", href: `/en/blog/${postSlug(enPost.id)}/` }] : []),
 ];
+
+const site = Astro.site ?? SITE.url;
+const url = new URL(localePath(`/blog/${postSlug(post.id)}/`, lang), site).href;
+const jsonLd = jsonLdGraph(
+  articleLd({
+    title: post.data.title,
+    description: post.data.description,
+    url,
+    image: new URL(post.data.cover ?? SITE.ogImage, site).href,
+    published: post.data.pubDate,
+    updated: post.data.updatedDate,
+    tags: post.data.tags,
+    lang,
+  }),
+  breadcrumbLd([
+    { name: SITE.title, url: new URL(localePath("/", lang), site).href },
+    { name: t("nav.blog"), url: new URL(localePath("/blog", lang), site).href },
+    { name: post.data.title, url },
+  ]),
+);
 ---
 
 <BaseLayout
@@ -52,6 +74,7 @@ const alternates = [
   alternates={alternates}
   ogType="article"
 >
+  <JsonLd slot="head" data={jsonLd} />
   <article class="card detail">
     <div class="head">
       <div class="meta">
@@ -77,7 +100,7 @@ const alternates = [
       lang={lang}
       title={post.data.title}
       published={post.data.pubDate}
-      url={new URL(localePath(`/blog/${postSlug(post.id)}/`, lang), Astro.site ?? SITE.url).href}
+      url={url}
     />
   </article>
 
