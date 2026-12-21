@@ -18,3 +18,12 @@ export function formatDate(d: Date): string {
   const day = String(d.getUTCDate()).padStart(2, "0");
   return `${y}-${m}-${day}`;
 }
+
+/** Age threshold in days after which a post gets an outdated notice. */
+export const STALE_DAYS = 180;
+
+/** Whether a post's last update is older than the stale threshold. */
+export function isStale(date: Date | undefined, now: Date = new Date()): boolean {
+  if (!date) return false;
+  return now.getTime() - date.getTime() > STALE_DAYS * 24 * 60 * 60 * 1000;
+}

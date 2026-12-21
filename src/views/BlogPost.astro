@@ -12,7 +12,7 @@ import ReadingToggle from "../components/ReadingToggle.astro";
 import { articleLd, breadcrumbLd, jsonLdGraph } from "../utils/structured-data";
 import { projectFacets } from "../utils/facets";
 import { getPosts, getTranslation, postSlug } from "../i18n/content";
-import { formatDate, readingTime } from "../utils/readingTime";
+import { formatDate, isStale, readingTime } from "../utils/readingTime";
 import { useTranslations, localePath } from "../i18n/utils";
 import { SITE } from "../consts";
 import type { Lang } from "../i18n/ui";
@@ -26,6 +26,8 @@ const t = useTranslations(lang);
 
 const { Content, headings } = await render(post);
 const locked = Boolean(post.data.password);
+const lastUpdated = post.data.updatedDate ?? post.data.pubDate;
+const stale = isStale(lastUpdated);
 const all = await getPosts(lang);
 const index = all.findIndex((p) => p.id === post.id);
 const newer = index > 0 ? all[index - 1] : undefined;
@@ -80,11 +82,16 @@ const jsonLd = jsonLdGraph(
     <div class="head">
       <div class="meta">
         <span class="chip"><Icon name="calendar" size={12} />{formatDate(post.data.pubDate)}</span>
+        {post.data.updatedDate && (
+          <span class="chip"><Icon name="clock" size={12} />{t("blog.updated", { date: formatDate(post.data.updatedDate) })}</span>
+        )}
         <span class="chip"><Icon name="clock" size={12} />{readingTime(post.body, lang)}</span>
         {locked && <span class="chip"><Icon name="lock" size={12} />{t("label.locked")}</span>}
         {post.data.tags.map((tag) => <span class="chip tag">#{tag}</span>)}
       </div>
     </div>
+
+    {stale && <p class="stale-note">{t("blog.stale", { date: formatDate(lastUpdated) })}</p>}
 
     <div class="prose">
       {locked && post.data.password ? (
@@ -150,6 +157,16 @@ const jsonLd = jsonLdGraph(
   .chip.tag {
     background: var(--primary-soft);
     color: var(--primary);
+  }
+  .stale-note {
+    margin: 0 0 1.4rem;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: var(--fg-label);
+    background: var(--tint);
+    border-left: 3px solid oklch(0.76 0.14 70);
+    border-radius: 0 6px 6px 0;
   }
   .pager {
     display: grid;

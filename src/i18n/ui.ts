@@ -136,6 +136,8 @@ const zh = {
   "blog.emptyFilter": "没有找到匹配的文章",
   "blog.older": "更早",
   "blog.newer": "更新",
+  "blog.updated": "更新于 {date}",
+  "blog.stale": "本文最后更新于 {date}，内容可能已经过时。",
 
   "archive.title": "归档",
   "archive.subtitle": "{count} 条内容，{tags} 个标签",
@@ -305,6 +307,8 @@ const en: Record<keyof typeof zh, string> = {
   "blog.emptyFilter": "No posts matched",
   "blog.older": "Older",
   "blog.newer": "Newer",
+  "blog.updated": "Updated {date}",
+  "blog.stale": "Last updated {date}. This post may be out of date.",
 
   "archive.title": "Archive",
   "archive.subtitle": "{count} entries across {tags} tags",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, readingTime } from "../src/utils/readingTime";
+import { formatDate, isStale, readingTime } from "../src/utils/readingTime";
 import { shuffled } from "../src/utils/shuffle";
 import { markdownToText } from "../src/utils/search";
 import { localePath, useTranslations } from "../src/i18n/utils";
@@ -11,6 +11,19 @@ describe("formatDate", () => {
 
   it("pads month and day", () => {
     expect(formatDate(new Date(Date.UTC(2026, 0, 5)))).toBe("2026-01-05");
+  });
+});
+
+describe("isStale", () => {
+  const now = new Date("2026-12-21T00:00:00.000Z");
+
+  it("flags posts older than the threshold and keeps newer ones fresh", () => {
+    expect(isStale(new Date("2026-01-01T00:00:00.000Z"), now)).toBe(true);
+    expect(isStale(new Date("2026-12-01T00:00:00.000Z"), now)).toBe(false);
+  });
+
+  it("returns false when there is no date", () => {
+    expect(isStale(undefined, now)).toBe(false);
   });
 });
 
