@@ -187,6 +187,9 @@ sit next to the font files as `Inter-OFL.txt`, `JetBrainsMono-OFL.txt` and `ZenM
   (`src/plugins/rehype-figure.mjs`); images without `alt` stay plain `<img>`.
 - External links in prose open in a new tab (`target="_blank" rel="noopener noreferrer"`) and get
   an `external-link` arrow marker; links to the site's own host are left unchanged.
+- ` ```mermaid ` fences render at build time into static SVG diagrams (`remark-mermaid.mjs` +
+  `rehype-mermaid.mjs`, powered by `@mermanjs/node`). Each diagram ships light and dark SVGs and
+  CSS shows the one matching the theme; invalid syntax falls back to an inline error block.
 - Inline single-dollar and block double-dollar math render at build time with KaTeX (`remark-math`
   and `rehype-katex` in `astro.config.mjs`); the KaTeX stylesheet is imported by the blog post and
   project detail views only.

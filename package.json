@@ -28,8 +28,13 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@mermanjs/node": "^0.13.1",
+    "@mermanjs/web": "^0.13.1",
     "@playwright/test": "^1.61.0",
+    "hast-util-from-html": "^2.1.0",
+    "hastscript": "^9.0.3",
     "typescript": "^6.0.3",
+    "unist-util-visit": "^5.2.0",
     "vitest": "^5.1.2"
   },
   "overrides": {

@@ -545,6 +545,62 @@ html[data-theme="dark"] {
 [data-theme="dark"] .prose .callout-title {
   color: var(--rc-color-dark, var(--rc-color-default));
 }
+/* Mermaid fences render at build time as paired light and dark SVGs. */
+.prose .mermaid-diagram {
+  margin: 1.7em 0;
+}
+.prose .mermaid-svg {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+.prose .mermaid-svg svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 460px;
+  border-radius: var(--radius-sm);
+}
+.prose .mermaid-svg-dark {
+  display: none;
+}
+[data-theme="dark"] .prose .mermaid-svg-light {
+  display: none;
+}
+[data-theme="dark"] .prose .mermaid-svg-dark {
+  display: flex;
+}
+.prose .mermaid-error {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  text-align: center;
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: var(--radius-sm);
+}
+.prose .mermaid-error p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+[data-theme="dark"] .prose .mermaid-error {
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.24);
+  border-color: rgba(252, 165, 165, 0.55);
+}
+.prose .mermaid-fallback-code {
+  margin: 0.6rem 0 0;
+  padding: 0.8rem;
+  text-align: left;
+  font-size: 0.82rem;
+  white-space: pre-wrap;
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+[data-theme="dark"] .prose .mermaid-fallback-code {
+  border-color: rgba(255, 255, 255, 0.14);
+}
 
 /* Native cross-document view transitions fade between pages without JavaScript. */
 @view-transition {

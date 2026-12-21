@@ -6,6 +6,8 @@ import { SITE } from "./src/consts.ts";
 import rehypeCallouts from "rehype-callouts";
 import rehypeFigure from "./src/plugins/rehype-figure.mjs";
 import rehypeExternalLinks from "./src/plugins/rehype-external-links.mjs";
+import { remarkMermaid } from "./src/plugins/remark-mermaid.mjs";
+import { rehypeMermaid } from "./src/plugins/rehype-mermaid.mjs";
 import {
   transformerMetaHighlight,
   transformerNotationDiff,
@@ -27,8 +29,8 @@ export default defineConfig({
     }),
   ],
   markdown: {
-    remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex, rehypeCallouts, rehypeFigure, [rehypeExternalLinks, { siteUrl: SITE.url }]],
+    remarkPlugins: [remarkMath, remarkMermaid],
+    rehypePlugins: [rehypeKatex, rehypeCallouts, rehypeMermaid, rehypeFigure, [rehypeExternalLinks, { siteUrl: SITE.url }]],
     shikiConfig: {
       themes: { light: "one-light", dark: "one-dark-pro" },
       wrap: false,

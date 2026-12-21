@@ -28,5 +28,12 @@ $$
 > [!NOTE]
 > Callouts use GitHub alert markers: `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`.
 
+Mermaid code fences render as diagrams at build time:
+
+```mermaid
+flowchart LR
+  A[Write] --> B[Build] --> C[Publish]
+```
+
 This file lives under `src/content/blog/en/`; the leading `en/` is stripped from the URL,
 so `en/hello.md` is served at `/en/blog/hello/`.

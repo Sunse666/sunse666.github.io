@@ -28,5 +28,12 @@ $$
 > [!NOTE]
 > Callouts use GitHub alert markers: `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`.
 
+Mermaid code fences render as diagrams at build time:
+
+```mermaid
+flowchart LR
+  A[Write] --> B[Build] --> C[Publish]
+```
+
 When done, set `draft` to `false`; the filename becomes the URL: `_tpl.md` → `/blog/_tpl/`.
 Rename the file to a meaningful slug first.
