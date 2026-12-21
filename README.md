@@ -184,6 +184,9 @@ sit next to the font files as `Inter-OFL.txt`, `JetBrainsMono-OFL.txt` and `ZenM
 - Code fences support Shiki line notations (`[!code highlight]`, `[!code ++]`, `[!code --]`,
   `[!code focus]`, `[!code error]`, `[!code warning]`) and `js {2,4}` meta line highlighting via
   `@shikijs/transformers` in `astro.config.mjs`.
+- Fences between `::: code-group labels=[npm, pnpm]` and `:::` marker paragraphs render as tabbed
+  panels (`src/plugins/rehype-code-group.mjs` + `CodeGroup.astro`); tabs switch on click or arrow
+  keys, and missing labels fall back to the fence language.
 - A paragraph containing only an image with `alt` text becomes a `<figure>` with a caption
   (`src/plugins/rehype-figure.mjs`); images without `alt` stay plain `<img>`.
 - External links in prose open in a new tab (`target="_blank" rel="noopener noreferrer"`) and get

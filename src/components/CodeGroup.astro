@@ -1,0 +1,108 @@
+---
+// Tabs for ::: code-group blocks; the markup is produced by rehype-code-group.
+---
+
+<script is:inline>
+  (() => {
+    const tabsOf = (group) => [...group.querySelectorAll(":scope > .code-group-tabs > .code-group-tab")];
+
+    const activate = (group, index) => {
+      const tabs = tabsOf(group);
+      if (index < 0 || index >= tabs.length) return;
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.tabIndex = on ? 0 : -1;
+      });
+      group.querySelectorAll(":scope > .code-group-panels > .code-group-panel").forEach((panel, i) => {
+        panel.hidden = i !== index;
+      });
+    };
+
+    document.addEventListener("click", (e) => {
+      const tab = e.target instanceof Element ? e.target.closest(".code-group-tab") : null;
+      if (!tab) return;
+      const group = tab.closest(".code-group");
+      if (!group) return;
+      activate(group, tabsOf(group).indexOf(tab));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const tab = e.target instanceof Element ? e.target.closest(".code-group-tab") : null;
+      if (!tab) return;
+      const group = tab.closest(".code-group");
+      if (!group) return;
+      const tabs = tabsOf(group);
+      const current = tabs.indexOf(tab);
+      let next = -1;
+      if (e.key === "ArrowRight") next = (current + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next < 0) return;
+      e.preventDefault();
+      activate(group, next);
+      tabs[next].focus();
+    });
+  })();
+</script>
+
+<style>
+  :global(.code-group) {
+    margin: 1.7em 0;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    overflow: hidden;
+  }
+  :global(.code-group-tabs) {
+    display: flex;
+    gap: 0.15rem;
+    padding: 0.3rem 0.5rem 0;
+    border-bottom: 1px solid var(--line-soft);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  :global(.code-group-tabs::-webkit-scrollbar) {
+    display: none;
+  }
+  :global(.code-group-tab) {
+    appearance: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    padding: 0.35rem 0.6rem 0.45rem;
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--dim);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  :global(.code-group-tab:hover) {
+    color: var(--fg-label);
+  }
+  :global(.code-group-tab[aria-selected="true"]) {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+  :global(.code-group-tab:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+    border-radius: 4px;
+  }
+  :global(.code-group-panel[hidden]) {
+    display: none;
+  }
+  :global(.prose .code-group-panel > pre) {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.code-group-tab) {
+      transition: none;
+    }
+  }
+</style>

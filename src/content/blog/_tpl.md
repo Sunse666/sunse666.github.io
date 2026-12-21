@@ -21,6 +21,21 @@ Body paragraph.
 console.log("hello");
 ```
 
+Group related fences into tabs with `::: code-group labels=[npm, pnpm]` markers (keep a blank line
+around each fence):
+
+::: code-group labels=[npm, pnpm]
+
+```bash
+npm install
+```
+
+```bash
+pnpm add
+```
+
+:::
+
 Inline math uses single dollars, like $E = mc^2$, and display math uses double dollars:
 
 $$
