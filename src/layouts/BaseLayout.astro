@@ -100,7 +100,7 @@ const hreflangs =
 ---
 
 <!doctype html>
-<html lang={lang === "en" ? "en" : "zh-CN"} style={`--hue:${DEFAULT_HUE}`}>
+<html lang={lang === "en" ? "en" : "zh-CN"} style={`--hue:${DEFAULT_HUE}`} data-wallpaper="banner">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -129,6 +129,8 @@ const hreflangs =
           document.documentElement.style.colorScheme = mode;
           const hue = localStorage.getItem("theme-hue");
           if (hue) document.documentElement.style.setProperty("--hue", hue);
+          const wallpaper = localStorage.getItem("wallpaper-mode");
+          document.documentElement.dataset.wallpaper = wallpaper === "fullscreen" ? "fullscreen" : "banner";
           const meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute("content", `hsl(${hue ?? DEFAULT_HUE} 12% ${mode === "dark" ? 10 : 96}%)`);
         } catch {
@@ -230,6 +232,25 @@ const hreflangs =
     text-align: center;
     font-size: 0.78rem;
     color: var(--dim);
+  }
+  /* Fullscreen wallpaper leaves the fixed banner visible behind the shell. */
+  :global(html[data-wallpaper="fullscreen"]) .grid {
+    margin-top: calc(var(--navbar-h) + 1.25rem);
+    padding-bottom: 1rem;
+  }
+  :global(html[data-wallpaper="fullscreen"]) .site-foot {
+    position: relative;
+    z-index: 10;
+    width: fit-content;
+    max-width: calc(100% - 2rem);
+    margin: 2.5rem auto 1.5rem;
+    padding: 0.75rem 1.25rem;
+    border-top: 0;
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--card) 78%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 var(--line-soft);
+    color: var(--muted);
   }
 
   /* Firefly caps the shell at 92vw on wide screens. */

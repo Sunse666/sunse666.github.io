@@ -96,6 +96,25 @@ test.describe("interactions", () => {
     const stored = await page.evaluate(() => localStorage.getItem("theme"));
     expect(stored).toBeNull();
   });
+
+  test("wallpaper mode switches to fullscreen and resets to banner", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    await page.locator("#theme-open").click();
+    await page.locator('#theme-panel [data-wallpaper="fullscreen"]').click();
+    await expect(page.locator("html")).toHaveAttribute("data-wallpaper", "fullscreen");
+    const banner = await page.locator(".banner").boundingBox();
+    expect(banner?.y ?? -1).toBe(0);
+    expect(banner?.height ?? 0).toBeGreaterThanOrEqual(880);
+
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-wallpaper", "fullscreen");
+    await page.locator("#theme-open").click();
+    await page.locator("#theme-reset").click();
+    await expect(page.locator("html")).toHaveAttribute("data-wallpaper", "banner");
+    const stored = await page.evaluate(() => localStorage.getItem("wallpaper-mode"));
+    expect(stored).toBeNull();
+  });
 });
 
 test.describe("navbar on scroll", () => {

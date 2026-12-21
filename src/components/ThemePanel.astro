@@ -51,6 +51,14 @@ const t = useTranslations(lang);
       </div>
     </div>
 
+    <div class="wallpaper">
+      <div class="hue-label"><span>{t("theme.wallpaper")}</span></div>
+      <div class="row-seg two">
+        <button type="button" data-wallpaper="banner" class="seg">{t("theme.wallpaper.banner")}</button>
+        <button type="button" data-wallpaper="fullscreen" class="seg">{t("theme.wallpaper.fullscreen")}</button>
+      </div>
+    </div>
+
     <div class="foot">
       <p class="tip">{t("theme.tip")}</p>
       <button type="button" class="reset" id="theme-reset">{t("theme.reset")}</button>
@@ -67,8 +75,10 @@ const t = useTranslations(lang);
   const hueVal = document.getElementById("hue-val");
   const KEY = "theme";
   const HUE_KEY = "theme-hue";
+  const WALLPAPER_KEY = "wallpaper-mode";
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   let storedMode = "light";
+  let wallpaperMode = root.dataset.wallpaper === "fullscreen" ? "fullscreen" : "banner";
 
   // "system" resolves to light or dark; the stored choice stays "system".
   function resolveMode(mode: string): "light" | "dark" {
@@ -104,6 +114,19 @@ const t = useTranslations(lang);
     }
   }
 
+  function setWallpaper(mode: string, persist = true) {
+    wallpaperMode = mode === "fullscreen" ? "fullscreen" : "banner";
+    root.dataset.wallpaper = wallpaperMode;
+    if (persist) {
+      try {
+        localStorage.setItem(WALLPAPER_KEY, wallpaperMode);
+      } catch {}
+    }
+    panel?.querySelectorAll("[data-wallpaper]").forEach((b) =>
+      b.classList.toggle("on", (b as HTMLElement).dataset.wallpaper === wallpaperMode)
+    );
+  }
+
   // Keep the browser chrome colour in step with the accent hue.
   function syncThemeColor() {
     const meta = document.querySelector('meta[name="theme-color"]');
@@ -119,6 +142,7 @@ const t = useTranslations(lang);
   const currentHue =
     savedHue ?? (getComputedStyle(root).getPropertyValue("--hue").trim() || String(DEFAULT_HUE));
   setHue(currentHue, false);
+  setWallpaper(wallpaperMode, false);
 
   panel?.querySelectorAll("[data-mode]").forEach((b) =>
     b.addEventListener("click", () => setMode((b as HTMLElement).dataset.mode!))
@@ -132,15 +156,20 @@ const t = useTranslations(lang);
     b.addEventListener("click", () => setHue((b as HTMLElement).dataset.hue!))
   );
   slider?.addEventListener("input", () => setHue(slider.value));
+  panel?.querySelectorAll("[data-wallpaper]").forEach((b) =>
+    b.addEventListener("click", () => setWallpaper((b as HTMLElement).dataset.wallpaper!))
+  );
 
-  // Clear stored mode and hue so the page returns to the site defaults.
+  // Clear stored mode, hue and wallpaper so the page returns to the site defaults.
   function resetTheme() {
     try {
       localStorage.removeItem(KEY);
       localStorage.removeItem(HUE_KEY);
+      localStorage.removeItem(WALLPAPER_KEY);
     } catch {}
     setHue(String(DEFAULT_HUE), false);
     setMode("light", false);
+    setWallpaper("banner", false);
   }
 
   document.getElementById("theme-reset")?.addEventListener("click", resetTheme);
@@ -212,6 +241,8 @@ const t = useTranslations(lang);
   .panel {
     position: relative;
     width: 17rem;
+    max-height: calc(100dvh - 5.5rem);
+    overflow-y: auto;
     padding: 1rem 1.1rem 1.1rem;
     background: var(--card);
     box-shadow: var(--shadow-lg);
@@ -244,6 +275,12 @@ const t = useTranslations(lang);
     padding: 0.25rem;
     border-radius: 9px;
     background: var(--tint);
+  }
+  .row-seg.two {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wallpaper {
+    margin-top: 1rem;
   }
   .seg {
     display: inline-flex;

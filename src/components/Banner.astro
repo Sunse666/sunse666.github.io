@@ -48,6 +48,21 @@ const firstImage = pool[0] ?? "";
   .banner.page ~ .grid {
     margin-top: -3.5rem;
   }
+  /* Fullscreen wallpaper mode pins the banner behind the scrolling content. */
+  :global(html[data-wallpaper="fullscreen"]) .banner {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    z-index: 0;
+    pointer-events: none;
+  }
+  :global(html[data-wallpaper="fullscreen"]) .banner-text,
+  :global(html[data-wallpaper="fullscreen"]) .banner-veil {
+    display: none;
+  }
+  :global(html[data-wallpaper="fullscreen"]) .banner-img {
+    object-position: center 35%;
+  }
   .banner.page .banner-text {
     inset: 0 0 6rem;
   }
