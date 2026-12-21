@@ -173,6 +173,26 @@ test.describe("interactions", () => {
     await expect(page.locator(".col-left")).toBeVisible();
   });
 
+  test("reading progress bar tracks page scroll", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 700 });
+    await page.goto("/blog/hello-world/");
+    const bar = page.locator("#reading-progress span");
+    await expect(bar).toHaveCount(1);
+    expect(await bar.evaluate((el) => (el as HTMLElement).style.transform)).toBe("scaleX(0)");
+
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForFunction(() => {
+      const el = document.querySelector<HTMLElement>("#reading-progress span");
+      return parseFloat(el?.style.transform.replace("scaleX(", "") ?? "0") >= 1;
+    });
+    await page.waitForTimeout(250);
+    const ratio = await bar.evaluate((el) => el.getBoundingClientRect().width / window.innerWidth);
+    expect(ratio).toBeGreaterThan(0.95);
+
+    await page.goto("/projects/");
+    await expect(page.locator("#reading-progress")).toHaveCount(0);
+  });
+
   test("wallpaper mode switches to fullscreen and resets to banner", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");

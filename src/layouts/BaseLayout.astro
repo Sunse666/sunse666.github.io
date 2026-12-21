@@ -17,6 +17,7 @@ import ImageFade from "../components/ImageFade.astro";
 import CodeCopy from "../components/CodeCopy.astro";
 import CodeGroup from "../components/CodeGroup.astro";
 import BackToTop from "../components/BackToTop.astro";
+import ReadingProgress from "../components/ReadingProgress.astro";
 import Toc from "../components/Toc.astro";
 import FloatingToc from "../components/FloatingToc.astro";
 import { DEFAULT_HUE, SITE } from "../consts";
@@ -41,6 +42,8 @@ interface Props {
   /** Toggle the left sidebar. */
   sidebar?: boolean;
   rightbar?: boolean;
+  /** Show the top reading progress bar on article pages. */
+  progress?: boolean;
   /** Markdown headings for the in-page table of contents. */
   headings?: { depth: number; slug: string; text: string }[];
   /** hreflang alternates; when omitted, both locales are assumed to exist. */
@@ -65,6 +68,7 @@ const {
   calendarMarks = [],
   sidebar = true,
   rightbar = true,
+  progress = false,
   headings = [],
   alternates,
   ogType = "website",
@@ -164,6 +168,7 @@ const hreflangs =
     <slot name="head" />
   </head>
   <body>
+    {progress && <ReadingProgress />}
     <Navbar active={active} lang={lang} otherHref={switchHref} />
     <Banner title={bannerTitle} subtitle={bannerSubtitle} variant={bannerVariant} />
 

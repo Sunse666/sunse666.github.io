@@ -209,6 +209,9 @@ sit next to the font files as `Inter-OFL.txt`, `JetBrainsMono-OFL.txt` and `ZenM
   from the original file by `imagePlaceholder` in `src/utils/lqip.ts`.
 - A post with `updatedDate` shows an extra date chip; once the last update is older than 180 days
   the page adds a stale-content notice above the body (`isStale` in `src/utils/readingTime.ts`).
+- Article and project detail pages show a 3px reading progress bar fixed to the top of the viewport
+  (`ReadingProgress.astro`); it scales with the page scroll and drops its transition under reduced
+  motion.
 - Blog posts and project detail pages emit schema.org JSON-LD (`src/utils/structured-data.ts` +
   `JsonLd.astro`): a `BlogPosting` or `SoftwareSourceCode` node plus a `BreadcrumbList`, rendered
   into `<head>` as one `@graph`.
