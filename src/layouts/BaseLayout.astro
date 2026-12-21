@@ -17,6 +17,7 @@ import ImageFade from "../components/ImageFade.astro";
 import CodeCopy from "../components/CodeCopy.astro";
 import CodeGroup from "../components/CodeGroup.astro";
 import BackToTop from "../components/BackToTop.astro";
+import ReadingToggle from "../components/ReadingToggle.astro";
 import ReadingProgress from "../components/ReadingProgress.astro";
 import Toc from "../components/Toc.astro";
 import FloatingToc from "../components/FloatingToc.astro";
@@ -44,6 +45,8 @@ interface Props {
   rightbar?: boolean;
   /** Show the top reading progress bar on article pages. */
   progress?: boolean;
+  /** Show the immersive reading toggle in the floating dock. */
+  reading?: boolean;
   /** Markdown headings for the in-page table of contents. */
   headings?: { depth: number; slug: string; text: string }[];
   /** hreflang alternates; when omitted, both locales are assumed to exist. */
@@ -69,6 +72,7 @@ const {
   sidebar = true,
   rightbar = true,
   progress = false,
+  reading = false,
   headings = [],
   alternates,
   ogType = "website",
@@ -205,8 +209,11 @@ const hreflangs =
     <CodeGroup />
     <Lightbox lang={lang} />
     <ImageFade />
-    <BackToTop lang={lang} />
-    {headings.length > 0 && <FloatingToc headings={headings} lang={lang} />}
+    <div class="float-dock">
+      {headings.length > 0 && <FloatingToc headings={headings} lang={lang} />}
+      {reading && <ReadingToggle lang={lang} />}
+      <BackToTop lang={lang} />
+    </div>
   </body>
 </html>
 
@@ -235,6 +242,23 @@ const hreflangs =
     display: flex;
     flex-direction: column;
     gap: var(--gap);
+  }
+  .float-dock {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  @media (max-width: 767px) {
+    .float-dock {
+      right: 1rem;
+      bottom: 1rem;
+      gap: 0.5rem;
+    }
   }
 
   /* Fullscreen wallpaper leaves the fixed banner visible behind the shell. */

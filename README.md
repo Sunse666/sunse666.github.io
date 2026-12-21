@@ -212,6 +212,9 @@ sit next to the font files as `Inter-OFL.txt`, `JetBrainsMono-OFL.txt` and `ZenM
 - Article and project detail pages show a 3px reading progress bar fixed to the top of the viewport
   (`ReadingProgress.astro`); it scales with the page scroll and drops its transition under reduced
   motion.
+- Floating controls on article pages share one bottom-right dock in `BaseLayout.astro`: the
+  reading toggle, floating TOC and back-to-top button stack vertically with a fixed gap so they
+  never overlap. Older/newer post and adjacent project pager links sit below the article card.
 - Blog posts and project detail pages emit schema.org JSON-LD (`src/utils/structured-data.ts` +
   `JsonLd.astro`): a `BlogPosting` or `SoftwareSourceCode` node plus a `BreadcrumbList`, rendered
   into `<head>` as one `@graph`.

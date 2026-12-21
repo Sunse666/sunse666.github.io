@@ -77,6 +77,7 @@ const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
     if (!btn) return;
     const sidebarShown = sidebarVisible();
     btn.classList.toggle("hide", sidebarShown);
+    wrapper?.classList.toggle("hide", sidebarShown);
     if (sidebarShown) close();
   }
 
@@ -116,10 +117,10 @@ const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 
 <style>
   .floating-toc {
-    position: fixed;
-    right: 1.5rem;
-    bottom: calc(1.5rem + 2.4rem + 0.75rem);
-    z-index: 61;
+    position: relative;
+  }
+  .floating-toc.hide {
+    display: none;
   }
   .floating-btn {
     display: grid;
@@ -250,11 +251,5 @@ const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
   }
   .toc-item.visible .dot {
     background: var(--primary);
-  }
-  @media (max-width: 767px) {
-    .floating-toc {
-      right: 1rem;
-      bottom: calc(1rem + 2.4rem + 0.6rem);
-    }
   }
 </style>

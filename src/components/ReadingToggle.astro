@@ -55,10 +55,7 @@ const t = useTranslations(lang);
 
 <style>
   #reading-toggle {
-    position: fixed;
-    right: 1.5rem;
-    bottom: 4.5rem;
-    z-index: 60;
+    position: relative;
     width: 2.4rem;
     height: 2.4rem;
     display: grid;
@@ -80,11 +77,5 @@ const t = useTranslations(lang);
   }
   #reading-toggle[aria-pressed="true"] .icon-exit {
     display: block;
-  }
-  @media (max-width: 767px) {
-    #reading-toggle {
-      right: 1rem;
-      bottom: 4rem;
-    }
   }
 </style>

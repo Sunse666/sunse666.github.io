@@ -173,6 +173,30 @@ test.describe("interactions", () => {
     await expect(page.locator(".col-left")).toBeVisible();
   });
 
+  test("floating controls stack without overlapping", async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 800 });
+    await page.goto("/blog/hello-world/");
+    const toc = page.locator("#floating-toc-btn");
+    const toggle = page.locator("#reading-toggle");
+    await expect(toc).toBeVisible();
+    await expect(toggle).toBeVisible();
+    const tocBox = await toc.boundingBox();
+    const toggleBox = await toggle.boundingBox();
+    expect(tocBox && toggleBox).toBeTruthy();
+    expect(tocBox!.y + tocBox!.height).toBeLessThanOrEqual(toggleBox!.y);
+    const centerToc = tocBox!.x + tocBox!.width / 2;
+    const centerToggle = toggleBox!.x + toggleBox!.width / 2;
+    expect(Math.abs(centerToc - centerToggle)).toBeLessThan(2);
+
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const top = page.locator("#to-top");
+    await expect(top).toHaveClass(/show/);
+    const topBox = await top.boundingBox();
+    expect(topBox!.y).toBeGreaterThanOrEqual(toggleBox!.y + toggleBox!.height);
+    await top.click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(50);
+  });
+
   test("reading progress bar tracks page scroll", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 700 });
     await page.goto("/blog/hello-world/");
