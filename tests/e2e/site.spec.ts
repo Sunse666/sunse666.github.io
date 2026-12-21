@@ -341,3 +341,37 @@ test.describe("web app manifest", () => {
   });
 });
 
+test.describe("feeds and llms.txt", () => {
+  test("atom feeds are localized and linked from pages", async ({ page, request }) => {
+    await page.goto("/");
+    await expect(page.locator('link[type="application/atom+xml"]')).toHaveAttribute("href", "/atom.xml");
+
+    const zh = await request.get("/atom.xml");
+    expect(zh.ok()).toBe(true);
+    expect(zh.headers()["content-type"]).toMatch(/xml/);
+    const zhXml = await zh.text();
+    expect(zhXml).toContain('<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">');
+    expect(zhXml).toContain("重建这个站点");
+    expect(zhXml).not.toContain("Rebuilding this site");
+
+    const en = await request.get("/en/atom.xml");
+    const enXml = await en.text();
+    expect(enXml).toContain('xml:lang="en"');
+    expect(enXml).toContain("Rebuilding this site");
+    expect(enXml).toContain("https://sunse666.github.io/en/blog/hello-world/");
+  });
+
+  test("llms.txt lists projects, posts and feeds", async ({ request }) => {
+    const res = await request.get("/llms.txt");
+    expect(res.ok()).toBe(true);
+    expect(res.headers()["content-type"]).toContain("text/plain");
+    const text = await res.text();
+    expect(text.startsWith("# Sunse666")).toBe(true);
+    expect(text).toContain("## Projects");
+    expect(text).toContain("[Quera](");
+    expect(text).toContain("## Posts");
+    expect(text).toContain("/blog/hello-world/");
+    expect(text).toContain("/atom.xml");
+  });
+});
+

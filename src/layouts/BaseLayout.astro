@@ -78,6 +78,7 @@ const isErrorPage = Astro.url.pathname.replace(/\/$/, "").endsWith("/404");
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
 const ogLocale = lang === "en" ? "en_US" : "zh_CN";
 const rssHref = localePath("/rss.xml", lang);
+const atomHref = localePath("/atom.xml", lang);
 // When a page exists in only one locale, send the language switch to that locale's blog index.
 const otherLang: Lang = lang === "en" ? "zh" : "en";
 const otherHreflang = otherLang === "en" ? "en" : "zh-CN";
@@ -112,6 +113,7 @@ const hreflangs =
     {!isErrorPage && <link rel="canonical" href={canonical} />}
     {isErrorPage && <meta name="robots" content="noindex" />}
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href={rssHref} />
+    <link rel="alternate" type="application/atom+xml" title={`${SITE.title} (Atom)`} href={atomHref} />
     {!isErrorPage &&
       hreflangs.map((alt) => (
         <link rel="alternate" hreflang={alt.hreflang} href={new URL(alt.href, siteBase).href} />
