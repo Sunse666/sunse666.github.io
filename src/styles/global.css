@@ -337,7 +337,7 @@ html[data-theme="dark"] {
 
 /* ── prose ────────────────────────────────────────────── */
 .prose {
-  font-size: 16px;
+  font-size: var(--reading-size, 16px);
   line-height: 1.9;
   color: var(--prose-body);
 }

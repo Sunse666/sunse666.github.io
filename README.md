@@ -75,7 +75,8 @@ Click the gear icon in the top right to open the appearance panel:
 - 0–360 hue slider with live preview
 - Six presets (forest green / teal / sky blue / violet / rose / amber)
 - Wallpaper mode switch between the `banner` header and a `fullscreen` fixed wallpaper
-- Reset to defaults button that clears the stored mode, hue and wallpaper
+- Text size stepper (14–20px) that scales article prose via the `--reading-size` variable
+- Reset to defaults button that clears the stored mode, hue, wallpaper and text size
 
 Choices are stored in localStorage. Light is the default; auto mode follows the OS setting.
 

@@ -59,6 +59,15 @@ const t = useTranslations(lang);
       </div>
     </div>
 
+    <div class="font-size">
+      <div class="hue-label"><span>{t("theme.fontSize")}</span></div>
+      <div class="row-seg font-seg">
+        <button type="button" class="seg" id="font-dec" aria-label={t("theme.fontSize.decrease")}>A−</button>
+        <div class="font-val" id="font-size-val">16px</div>
+        <button type="button" class="seg" id="font-inc" aria-label={t("theme.fontSize.increase")}>A+</button>
+      </div>
+    </div>
+
     <div class="foot">
       <p class="tip">{t("theme.tip")}</p>
       <button type="button" class="reset" id="theme-reset">{t("theme.reset")}</button>
@@ -76,9 +85,17 @@ const t = useTranslations(lang);
   const KEY = "theme";
   const HUE_KEY = "theme-hue";
   const WALLPAPER_KEY = "wallpaper-mode";
+  const FONT_KEY = "reading-font-size";
+  const FONT_MIN = 14;
+  const FONT_MAX = 20;
+  const FONT_DEFAULT = 16;
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   let storedMode = "light";
   let wallpaperMode = root.dataset.wallpaper === "fullscreen" ? "fullscreen" : "banner";
+  let fontSize = FONT_DEFAULT;
+  const fontVal = document.getElementById("font-size-val");
+  const fontDec = document.getElementById("font-dec") as HTMLButtonElement | null;
+  const fontInc = document.getElementById("font-inc") as HTMLButtonElement | null;
 
   // "system" resolves to light or dark; the stored choice stays "system".
   function resolveMode(mode: string): "light" | "dark" {
@@ -127,6 +144,20 @@ const t = useTranslations(lang);
     );
   }
 
+  // Font size lives on the root as a pixel variable consumed by .prose.
+  function setFontSize(px: number, persist = true) {
+    fontSize = Math.min(FONT_MAX, Math.max(FONT_MIN, Math.round(Number(px) || FONT_DEFAULT)));
+    root.style.setProperty("--reading-size", `${fontSize}px`);
+    if (fontVal) fontVal.textContent = `${fontSize}px`;
+    if (fontInc) fontInc.disabled = fontSize >= FONT_MAX;
+    if (fontDec) fontDec.disabled = fontSize <= FONT_MIN;
+    if (persist) {
+      try {
+        localStorage.setItem(FONT_KEY, String(fontSize));
+      } catch {}
+    }
+  }
+
   // Keep the browser chrome colour in step with the accent hue.
   function syncThemeColor() {
     const meta = document.querySelector('meta[name="theme-color"]');
@@ -143,6 +174,10 @@ const t = useTranslations(lang);
     savedHue ?? (getComputedStyle(root).getPropertyValue("--hue").trim() || String(DEFAULT_HUE));
   setHue(currentHue, false);
   setWallpaper(wallpaperMode, false);
+  setFontSize(Number(localStorage.getItem(FONT_KEY)) || FONT_DEFAULT, false);
+
+  fontDec?.addEventListener("click", () => setFontSize(fontSize - 1));
+  fontInc?.addEventListener("click", () => setFontSize(fontSize + 1));
 
   panel?.querySelectorAll("[data-mode]").forEach((b) =>
     b.addEventListener("click", () => setMode((b as HTMLElement).dataset.mode!))
@@ -160,16 +195,18 @@ const t = useTranslations(lang);
     b.addEventListener("click", () => setWallpaper((b as HTMLElement).dataset.wallpaper!))
   );
 
-  // Clear stored mode, hue and wallpaper so the page returns to the site defaults.
+  // Clear stored mode, hue, wallpaper and font size so the page returns to defaults.
   function resetTheme() {
     try {
       localStorage.removeItem(KEY);
       localStorage.removeItem(HUE_KEY);
       localStorage.removeItem(WALLPAPER_KEY);
+      localStorage.removeItem(FONT_KEY);
     } catch {}
     setHue(String(DEFAULT_HUE), false);
     setMode("light", false);
     setWallpaper("banner", false);
+    setFontSize(FONT_DEFAULT, false);
   }
 
   document.getElementById("theme-reset")?.addEventListener("click", resetTheme);
@@ -279,8 +316,24 @@ const t = useTranslations(lang);
   .row-seg.two {
     grid-template-columns: 1fr 1fr;
   }
-  .wallpaper {
+  .wallpaper,
+  .font-size {
     margin-top: 1rem;
+  }
+  .font-seg {
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .font-val {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--primary);
+  }
+  .font-seg .seg:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
   }
   .seg {
     display: inline-flex;

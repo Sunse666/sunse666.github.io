@@ -97,6 +97,22 @@ test.describe("interactions", () => {
     expect(stored).toBeNull();
   });
 
+  test("reading font size persists and resets", async ({ page }) => {
+    await page.goto("/blog/hello-world/");
+    await page.locator("#theme-open").click();
+    await page.locator("#font-inc").click();
+    await expect(page.locator("#font-size-val")).toHaveText("17px");
+    expect(await page.locator(".prose").evaluate((el) => getComputedStyle(el).fontSize)).toBe("17px");
+
+    await page.reload();
+    expect(await page.locator(".prose").evaluate((el) => getComputedStyle(el).fontSize)).toBe("17px");
+
+    await page.locator("#theme-open").click();
+    await page.locator("#theme-reset").click();
+    expect(await page.locator(".prose").evaluate((el) => getComputedStyle(el).fontSize)).toBe("16px");
+    expect(await page.evaluate(() => localStorage.getItem("reading-font-size"))).toBeNull();
+  });
+
   test("wallpaper mode switches to fullscreen and resets to banner", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");

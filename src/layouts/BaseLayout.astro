@@ -132,6 +132,10 @@ const hreflangs =
           if (hue) document.documentElement.style.setProperty("--hue", hue);
           const wallpaper = localStorage.getItem("wallpaper-mode");
           document.documentElement.dataset.wallpaper = wallpaper === "fullscreen" ? "fullscreen" : "banner";
+          const size = Number(localStorage.getItem("reading-font-size"));
+          if (size >= 14 && size <= 20) {
+            document.documentElement.style.setProperty("--reading-size", `${size}px`);
+          }
           const meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute("content", `hsl(${hue ?? DEFAULT_HUE} 12% ${mode === "dark" ? 10 : 96}%)`);
         } catch {
