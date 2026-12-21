@@ -5,6 +5,7 @@ import rehypeKatex from "rehype-katex";
 import { SITE } from "./src/consts.ts";
 import rehypeCallouts from "rehype-callouts";
 import rehypeFigure from "./src/plugins/rehype-figure.mjs";
+import rehypeImages from "./src/plugins/rehype-images.mjs";
 import rehypeCodeGroup from "./src/plugins/rehype-code-group.mjs";
 import rehypeExternalLinks from "./src/plugins/rehype-external-links.mjs";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.mjs";
@@ -31,7 +32,7 @@ export default defineConfig({
   ],
   markdown: {
     remarkPlugins: [remarkMath, remarkMermaid],
-    rehypePlugins: [rehypeKatex, rehypeCallouts, rehypeMermaid, rehypeFigure, rehypeCodeGroup, [rehypeExternalLinks, { siteUrl: SITE.url }]],
+    rehypePlugins: [rehypeKatex, rehypeCallouts, rehypeMermaid, rehypeFigure, rehypeImages, rehypeCodeGroup, [rehypeExternalLinks, { siteUrl: SITE.url }]],
     shikiConfig: {
       themes: { light: "one-light", dark: "one-dark-pro" },
       wrap: false,

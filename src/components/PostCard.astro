@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import { imagePlaceholder } from "../utils/lqip";
 import type { Lang } from "../i18n/ui";
 import { useTranslations } from "../i18n/utils";
 
@@ -23,6 +24,7 @@ interface Props {
 }
 const { title, description, href, date, category, tags = [], pinned, cover = "green", image, shuffleCovers = false, locked = false, lang } = Astro.props;
 const t = useTranslations(lang);
+const lqip = image ? await imagePlaceholder(image) : undefined;
 ---
 
 <a class={`post card cover-${cover}`} href={href} data-shuffle={shuffleCovers ? "true" : undefined}>
@@ -46,7 +48,7 @@ const t = useTranslations(lang);
     )}
   </div>
 
-  <div class="cover" aria-hidden="true">
+  <div class="cover" aria-hidden="true" style={lqip ? `background-image:url("${lqip}")` : undefined}>
     {image ? (
       <img class="cover-img" src={image} alt="" loading="lazy" decoding="async" />
     ) : (
@@ -156,14 +158,20 @@ const t = useTranslations(lang);
     aspect-ratio: 1 / 1;
     border-radius: 0.75rem;
     overflow: hidden;
-    background: var(--cover-base);
+    background-color: var(--cover-base);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
   }
   .cover-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
-    transition: transform 0.3s;
+    transition: transform 0.3s, opacity 0.35s ease;
+  }
+  .cover-img.img-pending {
+    opacity: 0;
   }
   .post:hover .cover-img {
     transform: scale(1.06);
@@ -219,8 +227,16 @@ const t = useTranslations(lang);
 
   // Shuffle project card covers on every visit; blog covers stay fixed.
   const covers = Array.from(document.querySelectorAll<HTMLImageElement>(".post[data-shuffle] .cover-img"));
-  const sources = shuffled(covers.map((img) => img.getAttribute("src") ?? ""));
+  const snapshots = covers.map((img) => ({
+    src: img.getAttribute("src") ?? "",
+    placeholder: img.closest<HTMLElement>(".cover")?.style.backgroundImage ?? "",
+  }));
+  const order = shuffled(covers.map((_, i) => i));
   covers.forEach((img, i) => {
-    if (sources[i]) img.setAttribute("src", sources[i]);
+    const source = snapshots[order[i]];
+    const cover = img.closest<HTMLElement>(".cover");
+    if (!source) return;
+    img.setAttribute("src", source.src);
+    if (cover) cover.style.backgroundImage = source.placeholder;
   });
 </script>

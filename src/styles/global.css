@@ -496,6 +496,10 @@ html[data-theme="dark"] {
   border-radius: var(--radius-sm);
   margin: 1.7em 0;
   cursor: zoom-in;
+  transition: opacity 0.35s ease;
+}
+.prose img.img-pending {
+  opacity: 0;
 }
 .prose a img {
   cursor: pointer;

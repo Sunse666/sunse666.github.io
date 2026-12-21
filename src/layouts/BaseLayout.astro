@@ -13,6 +13,7 @@ import Calendar from "../components/Calendar.astro";
 import Search from "../components/Search.astro";
 import ThemePanel from "../components/ThemePanel.astro";
 import Lightbox from "../components/Lightbox.astro";
+import ImageFade from "../components/ImageFade.astro";
 import CodeCopy from "../components/CodeCopy.astro";
 import CodeGroup from "../components/CodeGroup.astro";
 import BackToTop from "../components/BackToTop.astro";
@@ -198,6 +199,7 @@ const hreflangs =
     <CodeCopy lang={lang} />
     <CodeGroup />
     <Lightbox lang={lang} />
+    <ImageFade />
     <BackToTop lang={lang} />
     {headings.length > 0 && <FloatingToc headings={headings} lang={lang} />}
   </body>

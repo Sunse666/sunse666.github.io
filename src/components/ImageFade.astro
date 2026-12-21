@@ -1,0 +1,13 @@
+<script>
+  // Fade images in once loaded; covers show a blurred placeholder behind them.
+  const pending = "img-pending";
+  document.querySelectorAll<HTMLImageElement>(".cover-img, .prose img").forEach((img) => {
+    if (!img.complete) img.classList.add(pending);
+  });
+  const settle = (event: Event) => {
+    const el = event.target;
+    if (el instanceof HTMLImageElement && el.classList.contains(pending)) el.classList.remove(pending);
+  };
+  document.addEventListener("load", settle, true);
+  document.addEventListener("error", settle, true);
+</script>

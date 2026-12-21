@@ -204,6 +204,9 @@ sit next to the font files as `Inter-OFL.txt`, `JetBrainsMono-OFL.txt` and `ZenM
   multiple unlinked images in one article become a gallery with arrow-key navigation, captions
   from `alt` text, and `Escape` or backdrop click to close. Images wrapped in a link keep the
   link behavior.
+- Prose images get `loading="lazy"` and `decoding="async"` from `rehype-images.mjs`; `ImageFade.astro`
+  fades images in after load, and project card covers carry a tiny blurred webp placeholder built
+  from the original file by `imagePlaceholder` in `src/utils/lqip.ts`.
 - A post with `updatedDate` shows an extra date chip; once the last update is older than 180 days
   the page adds a stale-content notice above the body (`isStale` in `src/utils/readingTime.ts`).
 - Blog posts and project detail pages emit schema.org JSON-LD (`src/utils/structured-data.ts` +
