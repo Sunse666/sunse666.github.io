@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CategoryBar from "../components/CategoryBar.astro";
 import PostCard from "../components/PostCard.astro";
-import { projectFacets } from "../utils/facets";
+import { projectFacets, tagHref } from "../utils/facets";
 import { getPosts, postSlug } from "../i18n/content";
 import { formatDate } from "../utils/readingTime";
 import { useTranslations, localePath } from "../i18n/utils";
@@ -50,9 +50,10 @@ const covers = ["green", "blue", "purple", "amber"] as const;
       ...[...tagCount.entries()].map(([tag, n]) => ({
         label: tag,
         count: n,
-        href: `${localePath("/blog", lang)}?q=${encodeURIComponent(tag)}`,
+        href: tagHref(tag, lang),
       })),
     ]}
+    moreHref={localePath("/tags", lang)}
   />
 
   <p class="empty card" id="filter-empty" data-empty={t("blog.emptyFilter")} hidden></p>

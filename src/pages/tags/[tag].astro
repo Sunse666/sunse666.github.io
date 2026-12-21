@@ -1,0 +1,14 @@
+---
+import TagArchive from "../../views/TagArchive.astro";
+import { getPosts } from "../../i18n/content";
+import { facetSlug } from "../../utils/facets";
+
+export async function getStaticPaths() {
+  const posts = await getPosts("zh");
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+  return tags.map((tag) => ({ params: { tag: facetSlug(tag) }, props: { tag } }));
+}
+
+const { tag } = Astro.props;
+---
+<TagArchive lang="zh" tag={tag} />

@@ -1,6 +1,6 @@
 ---
 import type { Lang } from "../i18n/ui";
-import { useTranslations } from "../i18n/utils";
+import { localePath, useTranslations } from "../i18n/utils";
 
 interface Props {
   tags: { label: string; count: number; href: string }[];
@@ -15,7 +15,10 @@ const rest = tags.slice(shown.length);
 ---
 
 <div class="tags card" id="tagcloud">
-  <div class="card-title">{t("card.tags")}</div>
+  <div class="card-title">
+    <span>{t("card.tags")}</span>
+    <a class="more-link" href={localePath("/tags", lang)}>{t("label.more")}</a>
+  </div>
   <div class="cloud">
     {shown.map((t) => (
       <a href={t.href} class="tag">
@@ -74,6 +77,16 @@ const rest = tags.slice(shown.length);
 <style>
   .tags {
     padding: 1rem;
+  }
+  .more-link {
+    margin-left: auto;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--dim);
+    transition: color 0.18s;
+  }
+  .more-link:hover {
+    color: var(--primary);
   }
   .cloud {
     display: flex;

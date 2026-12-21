@@ -10,7 +10,7 @@ import EncryptedPost from "../components/EncryptedPost.astro";
 import JsonLd from "../components/JsonLd.astro";
 import ReadingToggle from "../components/ReadingToggle.astro";
 import { articleLd, breadcrumbLd, jsonLdGraph } from "../utils/structured-data";
-import { projectFacets } from "../utils/facets";
+import { projectFacets, tagHref } from "../utils/facets";
 import { getPosts, getTranslation, postSlug } from "../i18n/content";
 import { formatDate, isStale, readingTime } from "../utils/readingTime";
 import { useTranslations, localePath } from "../i18n/utils";
@@ -87,7 +87,9 @@ const jsonLd = jsonLdGraph(
         )}
         <span class="chip"><Icon name="clock" size={12} />{readingTime(post.body, lang)}</span>
         {locked && <span class="chip"><Icon name="lock" size={12} />{t("label.locked")}</span>}
-        {post.data.tags.map((tag) => <span class="chip tag">#{tag}</span>)}
+        {post.data.tags.map((tag) => (
+          <a class="chip tag" href={tagHref(tag, lang)}>#{tag}</a>
+        ))}
       </div>
     </div>
 
@@ -157,6 +159,11 @@ const jsonLd = jsonLdGraph(
   .chip.tag {
     background: var(--primary-soft);
     color: var(--primary);
+    transition: background 0.18s, color 0.18s;
+  }
+  .chip.tag:hover {
+    background: var(--primary);
+    color: var(--on-primary);
   }
   .stale-note {
     margin: 0 0 1.4rem;

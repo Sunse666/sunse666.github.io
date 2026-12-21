@@ -32,6 +32,30 @@ export function anchorId(label: string): string {
   return `cat-${hex}`;
 }
 
+/** URL-safe slug for a facet label; non-ASCII letters stay readable. */
+export function facetSlug(label: string): string {
+  const slug = label
+    .trim()
+    .toLowerCase()
+    .replace(/[\s/\\]+/g, "-")
+    .replace(/[^\p{Letter}\p{Number}-]+/gu, "")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+  return slug || "item";
+}
+
+/** Archive page URL for one blog tag in the given locale. */
+export function tagHref(tag: string, lang: Lang): string {
+  const prefix = lang === defaultLang ? "" : `/${lang}`;
+  return `${prefix}/tags/${facetSlug(tag)}/`;
+}
+
+/** Archive page URL for one raw project category in the given locale. */
+export function categoryHref(category: string, lang: Lang): string {
+  const prefix = lang === defaultLang ? "" : `/${lang}`;
+  return `${prefix}/categories/${facetSlug(category)}/`;
+}
+
 /** Category, tag and calendar data shared by the sidebars. */
 export async function projectFacets(lang: Lang = defaultLang) {
   const projects = await getCollection("projects");
@@ -46,7 +70,7 @@ export async function projectFacets(lang: Lang = defaultLang) {
     .map(([raw, count]) => ({
       label: categoryLabel(raw, lang),
       count,
-      href: `${prefix}/projects#${anchorId(raw)}`,
+      href: categoryHref(raw, lang),
     }));
 
   const langCount = new Map<string, number>();

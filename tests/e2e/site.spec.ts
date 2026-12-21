@@ -241,3 +241,43 @@ test.describe("article lightbox", () => {
   });
 });
 
+test.describe("facet archive pages", () => {
+  test("tag links open dedicated tag archives per locale", async ({ page }) => {
+    await page.goto("/blog/hello-world/");
+    await page.locator("a.chip.tag", { hasText: "#建站" }).click();
+    await expect(page).toHaveURL(/\/tags\/%E5%BB%BA%E7%AB%99\/$/);
+
+    const cards = page.locator(".post");
+    await expect(cards).toHaveCount(1);
+    await expect(cards.first()).toContainText("重建这个站点");
+
+    await page.goto("/tags/");
+    await expect(page.locator(".facet .pill")).toHaveCount(2);
+    await expect(page.locator('.facet .pill[href="/tags/astro/"]')).toBeVisible();
+
+    await page.goto("/en/tags/site/");
+    await expect(page.locator(".post")).toHaveCount(1);
+    await expect(page.locator(".post").first()).toContainText("Rebuilding this site");
+  });
+
+  test("category links open dedicated project archives in both locales", async ({ page }) => {
+    await page.goto("/");
+    await page.locator('.cats a[href="/categories/windows-桌面/"]').click();
+    await expect(page).toHaveURL(/\/categories\/windows-/);
+
+    const cards = page.locator(".post");
+    await expect(cards).toHaveCount(5);
+    const sources = await cards.evaluateAll((els) =>
+      els.map((el) => el.querySelector("img")?.getAttribute("src") ?? "")
+    );
+    expect(new Set(sources).size).toBe(5);
+
+    await page.goto("/categories/");
+    await expect(page.locator(".facet .pill")).toHaveCount(5);
+
+    await page.goto("/en/categories/android/");
+    await expect(page.locator(".post")).toHaveCount(2);
+    await expect(page.locator(".banner")).toContainText("Android");
+  });
+});
+

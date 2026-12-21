@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CategoryBar from "../components/CategoryBar.astro";
+import PostCard from "../components/PostCard.astro";
+import { projectFacets, tagHref } from "../utils/facets";
+import { getPosts, postSlug } from "../i18n/content";
+import { formatDate } from "../utils/readingTime";
+import { localePath, useTranslations } from "../i18n/utils";
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  tag: string;
+}
+const { lang, tag } = Astro.props;
+const t = useTranslations(lang);
+
+const all = await getPosts(lang);
+const posts = all.filter((p) => p.data.tags.includes(tag));
+const facets = await projectFacets(lang);
+const covers = ["green", "blue", "purple", "amber"] as const;
+const title = `#${tag}`;
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  active="nav.blog"
+  bannerTitle={title}
+  bannerSubtitle={t("tags.posts", { count: posts.length })}
+  profileStats={{ projects: facets.total, posts: all.length }}
+  categories={facets.categories}
+  tags={facets.tags}
+  calendarMarks={facets.calendarMarks}
+  rightbar={false}
+>
+  <CategoryBar
+    lang={lang}
+    home={{ href: localePath("/", lang) }}
+    items={[
+      { label: t("blog.all"), count: all.length, href: localePath("/blog", lang) },
+      { label: title, count: posts.length, href: tagHref(tag, lang), active: true },
+    ]}
+    moreHref={localePath("/tags", lang)}
+  />
+
+  <section class="list">
+    {posts.map((p, i) => (
+      <div class="entry">
+        <PostCard
+          lang={lang}
+          title={p.data.title}
+          description={p.data.description}
+          href={localePath(`/blog/${postSlug(p.id)}/`, lang)}
+          date={formatDate(p.data.pubDate)}
+          category={p.data.tags[0] ?? t("blog.fallbackCategory")}
+          tags={p.data.tags}
+          cover={covers[i % covers.length]}
+          image={p.data.cover}
+          locked={Boolean(p.data.password)}
+        />
+      </div>
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .entry {
+    display: block;
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+</style>

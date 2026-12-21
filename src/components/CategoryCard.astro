@@ -1,6 +1,6 @@
 ---
 import type { Lang } from "../i18n/ui";
-import { useTranslations } from "../i18n/utils";
+import { localePath, useTranslations } from "../i18n/utils";
 
 interface Props {
   items: { label: string; count: number; href: string }[];
@@ -11,7 +11,10 @@ const t = useTranslations(lang);
 ---
 
 <div class="cats card">
-  <div class="card-title">{t("card.categories")}</div>
+  <div class="card-title">
+    <span>{t("card.categories")}</span>
+    <a class="more-link" href={localePath("/categories", lang)}>{t("label.more")}</a>
+  </div>
   <ul>
     {items.map((it) => (
       <li>
@@ -27,6 +30,16 @@ const t = useTranslations(lang);
 <style>
   .cats {
     padding: 1rem;
+  }
+  .more-link {
+    margin-left: auto;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--dim);
+    transition: color 0.18s;
+  }
+  .more-link:hover {
+    color: var(--primary);
   }
   ul {
     list-style: none;

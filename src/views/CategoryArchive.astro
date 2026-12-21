@@ -1,0 +1,78 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CategoryBar from "../components/CategoryBar.astro";
+import PostCard from "../components/PostCard.astro";
+import { projectFacets } from "../utils/facets";
+import { getPosts, projectTitle, projectSummary } from "../i18n/content";
+import { formatDate } from "../utils/readingTime";
+import { localePath, useTranslations } from "../i18n/utils";
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  category: string;
+}
+const { lang, category } = Astro.props;
+const t = useTranslations(lang);
+
+const all = await getCollection("projects");
+const projects = all.filter((p) => p.data.category === category).sort((a, b) => a.data.order - b.data.order);
+const posts = await getPosts(lang);
+const facets = await projectFacets(lang);
+const covers = ["green", "blue", "purple", "amber"] as const;
+const label = facets.categoryLabel(category);
+---
+
+<BaseLayout
+  lang={lang}
+  title={label}
+  active="nav.projects"
+  bannerTitle={label}
+  bannerSubtitle={t("categories.projects", { count: projects.length })}
+  profileStats={{ projects: all.length, posts: posts.length }}
+  categories={facets.categories}
+  tags={facets.tags}
+  calendarMarks={facets.calendarMarks}
+  rightbar={false}
+>
+  <CategoryBar
+    lang={lang}
+    home={{ href: localePath("/", lang) }}
+    items={[
+      { label: t("projects.all"), count: all.length, href: localePath("/projects", lang) },
+      { label, count: projects.length, href: localePath("/categories", lang), active: true },
+    ]}
+    moreHref={localePath("/categories", lang)}
+  />
+
+  <section class="list">
+    {projects.map((p, i) => (
+      <div class="entry">
+        <PostCard
+          lang={lang}
+          title={projectTitle(p, lang)}
+          description={projectSummary(p, lang)}
+          href={localePath(`/projects/${p.id}/`, lang)}
+          date={p.data.updated ? formatDate(p.data.updated) : undefined}
+          category={label}
+          tags={[p.data.lang]}
+          shuffleCovers
+          cover={covers[i % covers.length]}
+          image={p.data.cover}
+        />
+      </div>
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .entry {
+    display: block;
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+</style>
