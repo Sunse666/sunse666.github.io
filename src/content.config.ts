@@ -12,6 +12,10 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     /** Optional cover image path under public/, e.g. "/covers/example.webp". */
     cover: z.string().optional(),
+    /** When set, the post body is encrypted and unlocked in the browser. */
+    password: z.string().optional(),
+    /** Optional clue shown on the lock screen; leaks nothing on its own. */
+    passwordHint: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

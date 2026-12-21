@@ -44,7 +44,12 @@ export async function GET() {
       title: p.data.title,
       desc: p.data.description,
       href: postLang(p.id) === "en" ? `/en/blog/${postSlug(p.id)}/` : `/blog/${postSlug(p.id)}/`,
-      keywords: [p.data.title, p.data.description, ...p.data.tags, markdownToText(p.body ?? "")].join(" "),
+      keywords: [
+        p.data.title,
+        p.data.description,
+        ...p.data.tags,
+        ...(p.data.password ? [] : [markdownToText(p.body ?? "")]),
+      ].join(" "),
       lang: postLang(p.id),
     })),
   ];

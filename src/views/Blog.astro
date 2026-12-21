@@ -71,6 +71,7 @@ const covers = ["green", "blue", "purple", "amber"] as const;
             tags={p.data.tags}
             cover={covers[i % covers.length]}
             image={p.data.cover}
+            locked={Boolean(p.data.password)}
           />
         </div>
       ))}

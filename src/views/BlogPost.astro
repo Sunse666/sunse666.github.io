@@ -6,6 +6,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
 import License from "../components/License.astro";
 import HeadingAnchors from "../components/HeadingAnchors.astro";
+import EncryptedPost from "../components/EncryptedPost.astro";
 import { projectFacets } from "../utils/facets";
 import { getPosts, getTranslation, postSlug } from "../i18n/content";
 import { formatDate, readingTime } from "../utils/readingTime";
@@ -21,6 +22,7 @@ const { lang, post } = Astro.props;
 const t = useTranslations(lang);
 
 const { Content, headings } = await render(post);
+const locked = Boolean(post.data.password);
 const all = await getPosts(lang);
 const index = all.findIndex((p) => p.id === post.id);
 const newer = index > 0 ? all[index - 1] : undefined;
@@ -46,7 +48,7 @@ const alternates = [
   bannerSubtitle={post.data.description}
   profileStats={{ projects: facets.total, posts: all.length }}
   rightbar={false}
-  headings={headings}
+  headings={locked ? [] : headings}
   alternates={alternates}
   ogType="article"
 >
@@ -55,12 +57,19 @@ const alternates = [
       <div class="meta">
         <span class="chip"><Icon name="calendar" size={12} />{formatDate(post.data.pubDate)}</span>
         <span class="chip"><Icon name="clock" size={12} />{readingTime(post.body, lang)}</span>
+        {locked && <span class="chip"><Icon name="lock" size={12} />{t("label.locked")}</span>}
         {post.data.tags.map((tag) => <span class="chip tag">#{tag}</span>)}
       </div>
     </div>
 
     <div class="prose">
-      <Content />
+      {locked && post.data.password ? (
+        <EncryptedPost password={post.data.password} slug={post.id} hint={post.data.passwordHint} lang={lang}>
+          <Content />
+        </EncryptedPost>
+      ) : (
+        <Content />
+      )}
     </div>
     <HeadingAnchors lang={lang} />
 

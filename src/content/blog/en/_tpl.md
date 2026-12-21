@@ -5,6 +5,8 @@ pubDate: 2026-01-01
 # updatedDate: 2026-01-02
 tags: ["topic"]
 # cover: /covers/example.webp
+# password: secret
+# passwordHint: Shown on the lock screen.
 draft: true
 ---
 

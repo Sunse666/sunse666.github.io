@@ -1,0 +1,224 @@
+---
+import { encryptContent } from "../utils/crypto";
+import Icon from "./Icon.astro";
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+  password: string;
+  /** Stable post identifier used as the sessionStorage cache key. */
+  slug: string;
+  hint?: string;
+  lang: Lang;
+}
+const { password, slug, hint = "", lang } = Astro.props;
+const t = useTranslations(lang);
+const html = await Astro.slots.render("default");
+const payload = html ? encryptContent(html, password) : "";
+---
+
+<div class="locked" data-locked data-payload={payload} data-slug={slug}>
+  <div class="lock-ui" data-lock-ui>
+    <div class="lock-icon"><Icon name="lock" size={34} /></div>
+    <h2>{t("locked.title")}</h2>
+    <p class="lead">{t("locked.desc")}</p>
+    {hint && <p class="hint">{t("locked.hint")}: {hint}</p>}
+    <form class="lock-form" data-lock-form>
+      <input
+        type="password"
+        data-lock-input
+        placeholder={t("locked.placeholder")}
+        aria-label={t("locked.placeholder")}
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="lock-submit">{t("locked.submit")}</button>
+    </form>
+    <p class="lock-error" data-lock-error role="alert" hidden>{t("locked.error")}</p>
+  </div>
+  <div class="lock-content" data-lock-content hidden></div>
+</div>
+
+<script>
+  const ITERATIONS = 100_000;
+  const SALT_LENGTH = 16;
+  const IV_LENGTH = 12;
+  const TAG_LENGTH = 16;
+
+  const root = document.querySelector<HTMLElement>("[data-locked]");
+  const payload = root?.dataset.payload ?? "";
+  const slug = root?.dataset.slug ?? "";
+
+  /** Decrypt the build-time payload with Web Crypto using the entered password. */
+  async function decrypt(password: string): Promise<string> {
+    const raw = Uint8Array.from(atob(payload), (ch) => ch.charCodeAt(0));
+    const salt = raw.slice(0, SALT_LENGTH);
+    const iv = raw.slice(SALT_LENGTH, SALT_LENGTH + IV_LENGTH);
+    const tag = raw.slice(SALT_LENGTH + IV_LENGTH, SALT_LENGTH + IV_LENGTH + TAG_LENGTH);
+    const cipher = raw.slice(SALT_LENGTH + IV_LENGTH + TAG_LENGTH);
+    const data = new Uint8Array(cipher.length + TAG_LENGTH);
+    data.set(cipher);
+    data.set(tag, cipher.length);
+    const material = await crypto.subtle.importKey(
+      "raw",
+      new TextEncoder().encode(password),
+      "PBKDF2",
+      false,
+      ["deriveKey"]
+    );
+    const key = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt, iterations: ITERATIONS, hash: "SHA-256" },
+      material,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["decrypt"]
+    );
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, data);
+    return new TextDecoder().decode(plain);
+  }
+
+  const ui = root?.querySelector<HTMLElement>("[data-lock-ui]");
+  const content = root?.querySelector<HTMLElement>("[data-lock-content]");
+  const form = root?.querySelector<HTMLFormElement>("[data-lock-form]");
+  const input = root?.querySelector<HTMLInputElement>("[data-lock-input]");
+  const error = root?.querySelector<HTMLElement>("[data-lock-error]");
+  const cacheKey = `post-password:${slug}`;
+
+  /** Swap the lock UI for the decrypted HTML and re-run page enhancements. */
+  function reveal(html: string) {
+    if (!content || !ui) return;
+    content.innerHTML = html;
+    content.hidden = false;
+    ui.hidden = true;
+    document.dispatchEvent(new Event("astro:page-load"));
+  }
+
+  async function unlock(password: string): Promise<boolean> {
+    try {
+      const html = await decrypt(password);
+      try {
+        sessionStorage.setItem(cacheKey, password);
+      } catch {}
+      reveal(html);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  if (root && payload) {
+    form?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const value = input?.value.trim() ?? "";
+      if (!value) return;
+      if (error) error.hidden = true;
+      if (!(await unlock(value))) {
+        if (error) error.hidden = false;
+        input?.select();
+      }
+    });
+
+    let cached: string | null = null;
+    try {
+      cached = sessionStorage.getItem(cacheKey);
+    } catch {}
+    if (cached) {
+      unlock(cached).then((ok) => {
+        if (ok) return;
+        try {
+          sessionStorage.removeItem(cacheKey);
+        } catch {}
+      });
+    }
+  }
+</script>
+
+<style>
+  .locked {
+    margin: 0.5rem 0 1rem;
+  }
+  .locked [hidden] {
+    display: none;
+  }
+  .lock-ui {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+  }
+  .lock-icon {
+    display: grid;
+    place-items: center;
+    width: 4.25rem;
+    height: 4.25rem;
+    border-radius: 50%;
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .lock-ui h2 {
+    margin: 0.45rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 650;
+    line-height: 1.3;
+    color: var(--fg-bright);
+  }
+  .lock-ui .lead {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .lock-ui .hint {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--dim);
+  }
+  .lock-form {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 22rem;
+    margin-top: 0.85rem;
+  }
+  .lock-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.55rem 0.75rem;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--fg);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .lock-form input:focus {
+    border-color: var(--primary-line);
+  }
+  .lock-submit {
+    padding: 0.55rem 1.1rem;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--on-primary);
+    background: var(--primary);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .lock-submit:hover {
+    opacity: 0.88;
+  }
+  .lock-error {
+    margin: 0.2rem 0 0;
+    font-size: 0.82rem;
+    color: #ef4444;
+  }
+</style>

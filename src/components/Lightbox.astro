@@ -193,11 +193,15 @@ const t = useTranslations(lang);
       open(img);
     });
 
-    document.querySelectorAll<HTMLImageElement>(".prose img").forEach((img) => {
-      if (img.closest("a") || img.hasAttribute("tabindex")) return;
-      img.tabIndex = 0;
-      img.setAttribute("role", "button");
-    });
+    const enhance = () => {
+      document.querySelectorAll<HTMLImageElement>(".prose img").forEach((img) => {
+        if (img.closest("a") || img.hasAttribute("tabindex")) return;
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+      });
+    };
+    enhance();
+    document.addEventListener("astro:page-load", enhance);
 
     dialog.querySelector("[data-lb-close]")?.addEventListener("click", () => dialog.close());
     dialog.querySelector("[data-lb-prev]")?.addEventListener("click", () => show(current - 1));
